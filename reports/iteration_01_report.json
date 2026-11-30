@@ -1,0 +1,133 @@
+{
+  "task_id": "task_01",
+  "run_id": "smoke_test_task_01",
+  "condition": "structured_report",
+  "seed": 42,
+  "iteration": 1,
+  "timestamp": "2026-11-30T06:22:24.113713+00:00",
+  "overall_passed": false,
+  "progress_score": 0.0,
+  "stages": [
+    {
+      "name": "syntax",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 1.2535,
+      "exit_code": 1,
+      "summary": "Syntax & import check failed with 1 error(s).",
+      "findings": [
+        {
+          "tool": "py_compile",
+          "category": "syntax",
+          "file": "app.py",
+          "line": 1,
+          "col": 1,
+          "rule": "SYNTAX_ERROR",
+          "severity": "error",
+          "message": "invalid syntax: ```python",
+          "symbol": null
+        }
+      ],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "{\"files_checked\": 1, \"findings\": [{\"file\": \"app.py\", \"line\": 1, \"col\": 1, \"rule\": \"SYNTAX_ERROR\", \"message\": \"invalid syntax: ```python\"}]}\n",
+      "stderr": "",
+      "metadata": {
+        "files_checked": 1
+      }
+    },
+    {
+      "name": "static",
+      "passed": false,
+      "skipped": true,
+      "duration_sec": 0.0,
+      "exit_code": 0,
+      "summary": "Skipped due to syntax/build failure.",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "",
+      "stderr": "",
+      "metadata": {}
+    },
+    {
+      "name": "tests",
+      "passed": false,
+      "skipped": true,
+      "duration_sec": 0.0,
+      "exit_code": 0,
+      "summary": "Skipped due to syntax/build failure.",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "",
+      "stderr": "",
+      "metadata": {}
+    },
+    {
+      "name": "security",
+      "passed": false,
+      "skipped": true,
+      "duration_sec": 0.0,
+      "exit_code": 0,
+      "summary": "Skipped due to syntax/build failure.",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "",
+      "stderr": "",
+      "metadata": {}
+    }
+  ],
+  "tests_total": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "coverage_percent": null,
+  "failing_tests": [],
+  "ranked_findings": [
+    {
+      "tool": "py_compile",
+      "category": "syntax",
+      "file": "app.py",
+      "line": 1,
+      "col": 1,
+      "rule": "SYNTAX_ERROR",
+      "severity": "error",
+      "message": "invalid syntax: ```python",
+      "symbol": null
+    }
+  ],
+  "graph_summary": {
+    "node_count": 1,
+    "edge_count": 0,
+    "files_indexed": 1,
+    "classes_indexed": 0,
+    "functions_indexed": 0,
+    "tests_indexed": 0,
+    "import_edges": 0,
+    "call_edges": 0,
+    "coverage_edges": 0
+  },
+  "suspect_regions": [
+    {
+      "rank": 1,
+      "node_id": "file:app.py",
+      "node_type": "file",
+      "file": "app.py",
+      "symbol": "app.py",
+      "start_line": 1,
+      "end_line": 342,
+      "score": 15.0,
+      "hop_distance": 0,
+      "reasons": [
+        "Syntax finding (py_compile SYNTAX_ERROR)"
+      ],
+      "related_tests": [],
+      "related_findings": [
+        "[py_compile/SYNTAX_ERROR] app.py:1: invalid syntax: ```python"
+      ],
+      "neighbors": []
+    }
+  ],
+  "diff": null
+}
