@@ -1,4 +1,4 @@
-# Verification Report - Iteration 02
+# Verification Report - Iteration 03
 
 - **Task**: `task_01`
 - **Run ID**: `task_01_structured_report_s42_20261130_141026_79360d6a` | **Condition**: `structured_report` | **Seed**: `42`
@@ -9,44 +9,44 @@
 - **Total Findings**: `1`
 
 ## 1. Verification Stages
-- **SYNTAX** [FAIL] (1.08s): Syntax & import check failed with 1 error(s).
+- **SYNTAX** [FAIL] (1.13s): Syntax & import check failed with 1 error(s).
 - **STATIC** [SKIPPED] (0.00s): Skipped due to syntax/build failure.
 - **TESTS** [SKIPPED] (0.00s): Skipped due to syntax/build failure.
 - **SECURITY** [SKIPPED] (0.00s): Skipped due to syntax/build failure.
 
-## 2. Diff vs. Iteration 01
+## 2. Diff vs. Iteration 02
 - **Has Regressions**: `False` | **Progress Delta**: `+0.0000`
 
 ## 3. Knowledge Graph & Localized Fault Regions
 - Graph indexed: `1` files, `0` classes, `50` functions, `0` tests (`0` import edges, `4` call edges, `0` test-coverage edges).
-### Suspect #1: `app.py` (`file` @ `app.py:1-345`) — score=15.0, hop=0
+### Suspect #1: `app.py` (`file` @ `app.py:1-346`) — score=15.0, hop=0
 - Evidence: Syntax finding (py_compile IMPORT_ERROR)
 - Structural neighbors: `--defines--> app.py:add_member`, `--defines--> app.py:answer_question`, `--defines--> app.py:api_list_comments`, `--defines--> app.py:api_list_members`, `--defines--> app.py:api_list_memberships`, `--defines--> app.py:api_list_my_attempts`
-### Suspect #2: `add_member` (`function` @ `app.py:96-100`) — score=0.408, hop=1
+### Suspect #2: `add_member` (`function` @ `app.py:97-101`) — score=0.408, hop=1
 - Evidence: 1-hop neighbor of app.py via defines
 - Structural neighbors: `<--defines-- app.py:app.py`
-### Suspect #3: `answer_question` (`function` @ `app.py:318-322`) — score=0.408, hop=1
+### Suspect #3: `answer_question` (`function` @ `app.py:319-323`) — score=0.408, hop=1
 - Evidence: 1-hop neighbor of app.py via defines
 - Structural neighbors: `<--defines-- app.py:app.py`
-### Suspect #4: `api_list_comments` (`function` @ `app.py:157-159`) — score=0.408, hop=1
+### Suspect #4: `api_list_comments` (`function` @ `app.py:158-160`) — score=0.408, hop=1
 - Evidence: 1-hop neighbor of app.py via defines
 - Structural neighbors: `<--defines-- app.py:app.py`
-### Suspect #5: `api_list_members` (`function` @ `app.py:108-110`) — score=0.408, hop=1
+### Suspect #5: `api_list_members` (`function` @ `app.py:109-111`) — score=0.408, hop=1
 - Evidence: 1-hop neighbor of app.py via defines
 - Structural neighbors: `<--defines-- app.py:app.py`
-### Suspect #6: `api_list_memberships` (`function` @ `app.py:124-126`) — score=0.408, hop=1
+### Suspect #6: `api_list_memberships` (`function` @ `app.py:125-127`) — score=0.408, hop=1
 - Evidence: 1-hop neighbor of app.py via defines
 - Structural neighbors: `<--defines-- app.py:app.py`
-### Suspect #7: `api_list_my_attempts` (`function` @ `app.py:340-342`) — score=0.408, hop=1
+### Suspect #7: `api_list_my_attempts` (`function` @ `app.py:341-343`) — score=0.408, hop=1
 - Evidence: 1-hop neighbor of app.py via defines
 - Structural neighbors: `<--defines-- app.py:app.py`
-### Suspect #8: `api_list_my_submissions` (`function` @ `app.py:330-332`) — score=0.408, hop=1
+### Suspect #8: `api_list_my_submissions` (`function` @ `app.py:331-333`) — score=0.408, hop=1
 - Evidence: 1-hop neighbor of app.py via defines
 - Structural neighbors: `<--defines-- app.py:app.py`
-### Suspect #9: `api_list_submissions_for_assignment` (`function` @ `app.py:335-337`) — score=0.408, hop=1
+### Suspect #9: `api_list_submissions_for_assignment` (`function` @ `app.py:336-338`) — score=0.408, hop=1
 - Evidence: 1-hop neighbor of app.py via defines
 - Structural neighbors: `<--defines-- app.py:app.py`
-### Suspect #10: `api_me` (`function` @ `app.py:64-68`) — score=0.408, hop=1
+### Suspect #10: `api_me` (`function` @ `app.py:65-69`) — score=0.408, hop=1
 - Evidence: 1-hop neighbor of app.py via defines
 - Structural neighbors: `<--defines-- app.py:app.py`
 

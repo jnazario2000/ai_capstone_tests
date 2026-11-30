@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify, redirect, url_for, session, render_te
 from repos import users_repo, courses_repo, memberships_repo, posts_repo, comments_repo, assignments_repo, uploads_repo, questions_repo, quizzes_repo, quiz_questions_repo, quiz_attempts_repo, quiz_answers_repo
 from util import hash_password, verify_password
 from datetime import datetime
+import os
 
 app = Flask(__name__)
 app.secret_key = 'your_secret_key'
