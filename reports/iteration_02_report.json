@@ -1,0 +1,330 @@
+{
+  "task_id": "task_01",
+  "run_id": "task_01_structured_report_s42_20261130_141026_79360d6a",
+  "condition": "structured_report",
+  "seed": 42,
+  "iteration": 2,
+  "timestamp": "2026-11-30T14:13:50.334053+00:00",
+  "overall_passed": false,
+  "progress_score": 0.0,
+  "stages": [
+    {
+      "name": "syntax",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 1.0752,
+      "exit_code": 1,
+      "summary": "Syntax & import check failed with 1 error(s).",
+      "findings": [
+        {
+          "tool": "py_compile",
+          "category": "syntax",
+          "file": "app.py",
+          "line": 2,
+          "col": null,
+          "rule": "IMPORT_ERROR",
+          "severity": "error",
+          "message": "ModuleNotFoundError: No module named 'repos'\nTraceback (most recent call last):\n  File \"<string>\", line 70, in <module>\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/app/app.py\", line 2, in <module>\n    from repos import users_repo, courses_repo, memberships_repo, posts_repo, comments_repo, assignments_repo, uploads_repo, questions_repo, quizzes_repo, quiz_questions_repo, quiz_attempts_repo, quiz_answers_repo\nModuleNotFoundError: No module named 'repos'\n",
+          "symbol": null
+        }
+      ],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "{\"files_checked\": 1, \"findings\": [{\"file\": \"app.py\", \"line\": 2, \"col\": null, \"rule\": \"IMPORT_ERROR\", \"message\": \"ModuleNotFoundError: No module named 'repos'\\nTraceback (most recent call last):\\n  File \\\"<string>\\\", line 70, in <module>\\n  File \\\"<frozen importlib._bootstrap_external>\\\", line 940, in exec_module\\n  File \\\"<frozen importlib._bootstrap>\\\", line 241, in _call_with_frames_removed\\n  File \\\"/app/app.py\\\", line 2, in <module>\\n    from repos import users_repo, courses_repo, memberships_repo, posts_repo, comments_repo, assignments_repo, uploads_repo, questions_repo, quizzes_repo, quiz_questions_repo, quiz_attempts_repo, quiz_answers_repo\\nModuleNotFoundError: No module named 'repos'\\n\"}]}\n",
+      "stderr": "",
+      "metadata": {
+        "files_checked": 1
+      }
+    },
+    {
+      "name": "static",
+      "passed": false,
+      "skipped": true,
+      "duration_sec": 0.0,
+      "exit_code": 0,
+      "summary": "Skipped due to syntax/build failure.",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "",
+      "stderr": "",
+      "metadata": {}
+    },
+    {
+      "name": "tests",
+      "passed": false,
+      "skipped": true,
+      "duration_sec": 0.0,
+      "exit_code": 0,
+      "summary": "Skipped due to syntax/build failure.",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "",
+      "stderr": "",
+      "metadata": {}
+    },
+    {
+      "name": "security",
+      "passed": false,
+      "skipped": true,
+      "duration_sec": 0.0,
+      "exit_code": 0,
+      "summary": "Skipped due to syntax/build failure.",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "",
+      "stderr": "",
+      "metadata": {}
+    }
+  ],
+  "tests_total": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "coverage_percent": null,
+  "failing_tests": [],
+  "ranked_findings": [
+    {
+      "tool": "py_compile",
+      "category": "syntax",
+      "file": "app.py",
+      "line": 2,
+      "col": null,
+      "rule": "IMPORT_ERROR",
+      "severity": "error",
+      "message": "ModuleNotFoundError: No module named 'repos'\nTraceback (most recent call last):\n  File \"<string>\", line 70, in <module>\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/app/app.py\", line 2, in <module>\n    from repos import users_repo, courses_repo, memberships_repo, posts_repo, comments_repo, assignments_repo, uploads_repo, questions_repo, quizzes_repo, quiz_questions_repo, quiz_attempts_repo, quiz_answers_repo\nModuleNotFoundError: No module named 'repos'\n",
+      "symbol": null
+    }
+  ],
+  "graph_summary": {
+    "node_count": 51,
+    "edge_count": 54,
+    "files_indexed": 1,
+    "classes_indexed": 0,
+    "functions_indexed": 50,
+    "tests_indexed": 0,
+    "import_edges": 0,
+    "call_edges": 4,
+    "coverage_edges": 0
+  },
+  "suspect_regions": [
+    {
+      "rank": 1,
+      "node_id": "file:app.py",
+      "node_type": "file",
+      "file": "app.py",
+      "symbol": "app.py",
+      "start_line": 1,
+      "end_line": 345,
+      "score": 15.0,
+      "hop_distance": 0,
+      "reasons": [
+        "Syntax finding (py_compile IMPORT_ERROR)"
+      ],
+      "related_tests": [],
+      "related_findings": [
+        "[py_compile/IMPORT_ERROR] app.py:2: ModuleNotFoundError: No module named 'repos'\nTraceback (most recent call last):\n  File \"<string>\", line 70, in <module>\n"
+      ],
+      "neighbors": [
+        "--defines--> app.py:add_member",
+        "--defines--> app.py:answer_question",
+        "--defines--> app.py:api_list_comments",
+        "--defines--> app.py:api_list_members",
+        "--defines--> app.py:api_list_memberships",
+        "--defines--> app.py:api_list_my_attempts",
+        "--defines--> app.py:api_list_my_submissions",
+        "--defines--> app.py:api_list_submissions_for_assignment",
+        "--defines--> app.py:api_me",
+        "--defines--> app.py:api_search_posts",
+        "--defines--> app.py:api_users",
+        "--defines--> app.py:configure_quiz_questions",
+        "--defines--> app.py:courses",
+        "--defines--> app.py:create_assignment",
+        "--defines--> app.py:create_comment"
+      ]
+    },
+    {
+      "rank": 2,
+      "node_id": "func:app.py:add_member",
+      "node_type": "function",
+      "file": "app.py",
+      "symbol": "add_member",
+      "start_line": 96,
+      "end_line": 100,
+      "score": 0.408,
+      "hop_distance": 1,
+      "reasons": [
+        "1-hop neighbor of app.py via defines"
+      ],
+      "related_tests": [],
+      "related_findings": [],
+      "neighbors": [
+        "<--defines-- app.py:app.py"
+      ]
+    },
+    {
+      "rank": 3,
+      "node_id": "func:app.py:answer_question",
+      "node_type": "function",
+      "file": "app.py",
+      "symbol": "answer_question",
+      "start_line": 318,
+      "end_line": 322,
+      "score": 0.408,
+      "hop_distance": 1,
+      "reasons": [
+        "1-hop neighbor of app.py via defines"
+      ],
+      "related_tests": [],
+      "related_findings": [],
+      "neighbors": [
+        "<--defines-- app.py:app.py"
+      ]
+    },
+    {
+      "rank": 4,
+      "node_id": "func:app.py:api_list_comments",
+      "node_type": "function",
+      "file": "app.py",
+      "symbol": "api_list_comments",
+      "start_line": 157,
+      "end_line": 159,
+      "score": 0.408,
+      "hop_distance": 1,
+      "reasons": [
+        "1-hop neighbor of app.py via defines"
+      ],
+      "related_tests": [],
+      "related_findings": [],
+      "neighbors": [
+        "<--defines-- app.py:app.py"
+      ]
+    },
+    {
+      "rank": 5,
+      "node_id": "func:app.py:api_list_members",
+      "node_type": "function",
+      "file": "app.py",
+      "symbol": "api_list_members",
+      "start_line": 108,
+      "end_line": 110,
+      "score": 0.408,
+      "hop_distance": 1,
+      "reasons": [
+        "1-hop neighbor of app.py via defines"
+      ],
+      "related_tests": [],
+      "related_findings": [],
+      "neighbors": [
+        "<--defines-- app.py:app.py"
+      ]
+    },
+    {
+      "rank": 6,
+      "node_id": "func:app.py:api_list_memberships",
+      "node_type": "function",
+      "file": "app.py",
+      "symbol": "api_list_memberships",
+      "start_line": 124,
+      "end_line": 126,
+      "score": 0.408,
+      "hop_distance": 1,
+      "reasons": [
+        "1-hop neighbor of app.py via defines"
+      ],
+      "related_tests": [],
+      "related_findings": [],
+      "neighbors": [
+        "<--defines-- app.py:app.py"
+      ]
+    },
+    {
+      "rank": 7,
+      "node_id": "func:app.py:api_list_my_attempts",
+      "node_type": "function",
+      "file": "app.py",
+      "symbol": "api_list_my_attempts",
+      "start_line": 340,
+      "end_line": 342,
+      "score": 0.408,
+      "hop_distance": 1,
+      "reasons": [
+        "1-hop neighbor of app.py via defines"
+      ],
+      "related_tests": [],
+      "related_findings": [],
+      "neighbors": [
+        "<--defines-- app.py:app.py"
+      ]
+    },
+    {
+      "rank": 8,
+      "node_id": "func:app.py:api_list_my_submissions",
+      "node_type": "function",
+      "file": "app.py",
+      "symbol": "api_list_my_submissions",
+      "start_line": 330,
+      "end_line": 332,
+      "score": 0.408,
+      "hop_distance": 1,
+      "reasons": [
+        "1-hop neighbor of app.py via defines"
+      ],
+      "related_tests": [],
+      "related_findings": [],
+      "neighbors": [
+        "<--defines-- app.py:app.py"
+      ]
+    },
+    {
+      "rank": 9,
+      "node_id": "func:app.py:api_list_submissions_for_assignment",
+      "node_type": "function",
+      "file": "app.py",
+      "symbol": "api_list_submissions_for_assignment",
+      "start_line": 335,
+      "end_line": 337,
+      "score": 0.408,
+      "hop_distance": 1,
+      "reasons": [
+        "1-hop neighbor of app.py via defines"
+      ],
+      "related_tests": [],
+      "related_findings": [],
+      "neighbors": [
+        "<--defines-- app.py:app.py"
+      ]
+    },
+    {
+      "rank": 10,
+      "node_id": "func:app.py:api_me",
+      "node_type": "function",
+      "file": "app.py",
+      "symbol": "api_me",
+      "start_line": 64,
+      "end_line": 68,
+      "score": 0.408,
+      "hop_distance": 1,
+      "reasons": [
+        "1-hop neighbor of app.py via defines"
+      ],
+      "related_tests": [],
+      "related_findings": [],
+      "neighbors": [
+        "<--defines-- app.py:app.py"
+      ]
+    }
+  ],
+  "diff": {
+    "previous_iteration": 1,
+    "newly_failing_tests": [],
+    "newly_passing_tests": [],
+    "persisting_failing_tests": [],
+    "newly_introduced_findings": [],
+    "resolved_findings": [],
+    "coverage_delta": null,
+    "progress_delta": 0.0,
+    "has_regressions": false
+  }
+}
