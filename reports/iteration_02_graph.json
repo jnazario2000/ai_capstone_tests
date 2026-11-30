@@ -1,0 +1,24 @@
+{
+  "summary": {
+    "node_count": 1,
+    "edge_count": 0,
+    "files_indexed": 1,
+    "classes_indexed": 0,
+    "functions_indexed": 0,
+    "tests_indexed": 0,
+    "import_edges": 0,
+    "call_edges": 0,
+    "coverage_edges": 0
+  },
+  "nodes": [
+    {
+      "id": "file:app.py",
+      "type": "file",
+      "file": "app.py",
+      "symbol": "app.py",
+      "start_line": 1,
+      "end_line": 342
+    }
+  ],
+  "edges": []
+}

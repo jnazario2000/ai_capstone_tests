@@ -1,4 +1,4 @@
-# Verification Report - Iteration 01
+# Verification Report - Iteration 02
 
 - **Task**: `task_01`
 - **Run ID**: `smoke_test_task_01` | **Condition**: `structured_report` | **Seed**: `42`
@@ -9,10 +9,13 @@
 - **Total Findings**: `1`
 
 ## 1. Verification Stages
-- **SYNTAX** [FAIL] (1.25s): Syntax & import check failed with 1 error(s).
+- **SYNTAX** [FAIL] (1.88s): Syntax & import check failed with 1 error(s).
 - **STATIC** [SKIPPED] (0.00s): Skipped due to syntax/build failure.
 - **TESTS** [SKIPPED] (0.00s): Skipped due to syntax/build failure.
 - **SECURITY** [SKIPPED] (0.00s): Skipped due to syntax/build failure.
+
+## 2. Diff vs. Iteration 01
+- **Has Regressions**: `False` | **Progress Delta**: `+0.0000`
 
 ## 3. Knowledge Graph & Localized Fault Regions
 - Graph indexed: `1` files, `0` classes, `0` functions, `0` tests (`0` import edges, `0` call edges, `0` test-coverage edges).
