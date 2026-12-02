@@ -1,4 +1,4 @@
-from __future> import annotations
+from __future__ import annotations
 import sys
 from board import Board
 from entities import PacMan, Ghost, VALID_DIRECTIONS
