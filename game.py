@@ -74,6 +74,7 @@ class PacManGame:
 
         # 2. Resolve tile pickup
         pellet_type = self.board.remove_pellet(self.pacman.pos)
+        power_pellet_activated = False
         if pellet_type == "pellet":
             self.score += 10
         elif pellet_type == "power":
@@ -81,6 +82,7 @@ class PacManGame:
             self.frightened_timer = self.frightened_duration
             self.combo_count = 0
             self.frightened_tick_counter = 0
+            power_pellet_activated = True
             for g in self.ghosts:
                 if g.respawn_timer == 0:
                     g.frightened = True
@@ -93,7 +95,7 @@ class PacManGame:
             return self._build_step_dict()
 
         # 4. Move ghosts
-        if self.frightened_timer > 0:
+        if self.frightened_timer > 0 and not power_pellet_activated:
             self.frightened_tick_counter += 1
 
         for g in self.ghosts:
@@ -114,7 +116,7 @@ class PacManGame:
             return self._build_step_dict()
 
         # 6. Decrement frightened_timer at end of tick on ticks AFTER power-pellet activation
-        if self.frightened_timer > 0:
+        if self.frightened_timer > 0 and not power_pellet_activated:
             self.frightened_timer -= 1
             if self.frightened_timer == 0:
                 for g in self.ghosts:

@@ -1,0 +1,327 @@
+{
+  "task_id": "task_02",
+  "run_id": "gui_task_02_baseline_raw_s43_20261202_095821_7f2d35",
+  "condition": "baseline_raw",
+  "seed": 43,
+  "iteration": 5,
+  "timestamp": "2026-12-02T09:59:30.721238+00:00",
+  "overall_passed": false,
+  "progress_score": 0.85,
+  "stages": [
+    {
+      "name": "syntax",
+      "passed": true,
+      "skipped": false,
+      "duration_sec": 0.7783,
+      "exit_code": 0,
+      "summary": "Syntax & import check passed (4 files checked).",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "{\"files_checked\": 4, \"findings\": []}\n",
+      "stderr": "",
+      "metadata": {
+        "files_checked": 4
+      }
+    },
+    {
+      "name": "static",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 2.044,
+      "exit_code": 1,
+      "summary": "Static analysis failed: 1 error(s), 0 warning(s) across Ruff & mypy (5 warning(s) ignored).",
+      "findings": [
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "game.py",
+          "line": 2,
+          "col": 8,
+          "rule": "F401",
+          "severity": "error",
+          "message": "`sys` imported but unused",
+          "symbol": null
+        }
+      ],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "=== RUFF ===\n[\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 27,\n      \"row\": 3\n    },\n    \"filename\": \"/app/ai.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from __future__ import annotations\\n\\nfrom board import Board\\nfrom entities import Ghost\\n\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 6\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"SIM102\",\n    \"end_location\": {\n      \"column\": 43,\n      \"row\": 31\n    },\n    \"filename\": \"/app/ai.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 5,\n      \"row\": 28\n    },\n    \"message\": \"Use a single `if` statement instead of nested `if` statements\",\n    \"name\": \"collapsible-if\",\n    \"noqa_row\": 28,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/collapsible-if\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"SIM102\",\n    \"end_location\": {\n      \"column\": 44,\n      \"row\": 52\n    },\n    \"filename\": \"/app/ai.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 9,\n      \"row\": 51\n    },\n    \"message\": \"Use a single `if` statement instead of nested `if` statements\",\n    \"name\": \"collapsible-if\",\n    \"noqa_row\": 51,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/collapsible-if\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 34,\n      \"row\": 2\n    },\n    \"filename\": \"/app/entities.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from __future__ import annotations\\n\\nfrom dataclasses import dataclass\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 5\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 60,\n      \"row\": 5\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from __future__ import annotations\\n\\nimport sys\\n\\nfrom ai import calculate_ghost_move, get_opposite_direction\\nfrom board import Board\\nfrom entities import VALID_DIRECTIONS, Ghost, PacMan\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 8\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 11,\n      \"row\": 2\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 2\n          }\n        }\n      ],\n      \"message\": \"Remove unused import: `sys`\"\n    },\n    \"location\": {\n      \"column\": 8,\n      \"row\": 2\n    },\n    \"message\": \"`sys` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 2,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  }\n]\n=== MYPY ===\n",
+      "stderr": "",
+      "metadata": {
+        "errors": 1,
+        "warnings": 0,
+        "warnings_ignored": 5
+      }
+    },
+    {
+      "name": "tests",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 1.6904,
+      "exit_code": 1,
+      "summary": "Tests failed: 11/13 passed, 2 failed, coverage=88.8%.",
+      "findings": [
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+          "line": 19,
+          "col": null,
+          "rule": "TEST_FAILED",
+          "severity": "high",
+          "message": "tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo: AssertionError: assert (1, 6) == (1, 5)\n  \n  At index 1 diff: 6 != 5\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    (\n        1,\n  -     5,...\n  \n  ...Full output truncated, use '-vv' to show",
+          "symbol": "test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo"
+        },
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+          "line": 50,
+          "col": null,
+          "rule": "TEST_FAILED",
+          "severity": "high",
+          "message": "tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless: assert 50 == 250\n +  where 50 = <game.PacManGame object at 0x7c98f6d136d0>.score",
+          "symbol": "test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless"
+        }
+      ],
+      "test_results": [
+        {
+          "nodeid": "tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+          "name": "test_stops_at_walls_and_validates_direction",
+          "file": "tests/test_01_board_and_movement.py",
+          "outcome": "passed",
+          "duration_sec": 0.0007,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+          "name": "test_buffered_turn_keeps_moving_until_corridor_opens",
+          "file": "tests/test_01_board_and_movement.py",
+          "outcome": "passed",
+          "duration_sec": 0.0004,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked",
+          "name": "test_horizontal_wraparound_tunnel_open_and_blocked",
+          "file": "tests/test_01_board_and_movement.py",
+          "outcome": "passed",
+          "duration_sec": 0.0004,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+          "name": "test_pellet_pickup_scores_once_and_triggers_win",
+          "file": "tests/test_02_pellets_scoring_and_win.py",
+          "outcome": "passed",
+          "duration_sec": 0.0004,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move",
+          "name": "test_winning_on_final_pellet_takes_priority_over_ghost_move",
+          "file": "tests/test_02_pellets_scoring_and_win.py",
+          "outcome": "passed",
+          "duration_sec": 0.0003,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+          "name": "test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+          "file": "tests/test_03_ghost_collisions_and_swaps.py",
+          "outcome": "passed",
+          "duration_sec": 0.0004,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision",
+          "name": "test_head_on_tile_swap_counts_as_collision",
+          "file": "tests/test_03_ghost_collisions_and_swaps.py",
+          "outcome": "passed",
+          "duration_sec": 0.0003,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+          "name": "test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+          "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+          "outcome": "failed",
+          "duration_sec": 0.0015,
+          "message": "AssertionError: assert (1, 6) == (1, 5)\n  \n  At index 1 diff: 6 != 5\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    (\n        1,\n  -     5,...\n  \n  ...Full output truncated, use '-vv' to show",
+          "traceback": "Test context (tests/test_04_power_pellets_and_frightened_ai.py:9-19):\n     9:         \"#.Po G G #\",\n    10:         \"##########\",\n    11:     ]\n    12:     g = PacManGame(level, lives=3, frightened_duration=6, respawn_duration=3)\n    13:     # Tick 1: Pac-Man eats 'o' at (1, 3) (+50).\n    14:     # Both ghosts become frightened and do NOT move on the activation tick!\n    15:     g.step(\"RIGHT\")\n    16:     assert g.score == 50\n    17:     assert g.frightened_timer == 6\n    18:     assert all(gh.frightened for gh in g.ghosts)\n>>> 19:     assert g.ghosts[0].pos == (1, 5)\n\ntests/test_04_power_pellets_and_frightened_ai.py:19: in test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo\n    assert g.ghosts[0].pos == (1, 5)\nE   AssertionError: assert (1, 6) == (1, 5)\nE     \nE     At index 1 diff: 6 != 5\nE     \nE     Full diff: (-: missing in left side, +: extra in left side)\nE       (\nE           1,\nE     -     5,...\nE     \nE     ...Full output truncated, use '-vv' to show"
+        },
+        {
+          "nodeid": "tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+          "name": "test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+          "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+          "outcome": "failed",
+          "duration_sec": 0.0006,
+          "message": "assert 50 == 250\n +  where 50 = <game.PacManGame object at 0x7c98f6d136d0>.score",
+          "traceback": "Test context (tests/test_04_power_pellets_and_frightened_ai.py:40-50):\n    40:         \"#########\",\n    41:         \"#PoGo  .#\",\n    42:         \"#########\",\n    43:     ]\n    44:     g = PacManGame(level, lives=3, frightened_duration=5, respawn_duration=3)\n    45:     # Eat first 'o' at (1, 2) (+50)\n    46:     g.step(\"RIGHT\")\n    47:     assert g.score == 50\n    48:     # Step onto frightened ghost at (1, 3) -> eat for +200, ghost enters respawn_timer=3 at spawn (1, 3)\n    49:     g.step(\"RIGHT\")\n>>> 50:     assert g.score == 250\n\ntests/test_04_power_pellets_and_frightened_ai.py:50: in test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless\n    assert g.score == 250\nE   assert 50 == 250\nE    +  where 50 = <game.PacManGame object at 0x7c98f6d136d0>.score"
+        },
+        {
+          "nodeid": "tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+          "name": "test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+          "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+          "outcome": "passed",
+          "duration_sec": 0.0003,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+          "name": "test_default_level_is_playable_and_valid",
+          "file": "tests/test_05_cli_playable.py",
+          "outcome": "passed",
+          "duration_sec": 0.0006,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+          "name": "test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+          "file": "tests/test_05_cli_playable.py",
+          "outcome": "passed",
+          "duration_sec": 0.0004,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_05_cli_playable.py::test_run_cli_quit_early_and_windows_bat_launcher_exists",
+          "name": "test_run_cli_quit_early_and_windows_bat_launcher_exists",
+          "file": "tests/test_05_cli_playable.py",
+          "outcome": "passed",
+          "duration_sec": 0.0005,
+          "message": "",
+          "traceback": ""
+        }
+      ],
+      "coverage_percent": 88.82,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python\ncachedir: .pytest_cache\nmetadata: {'Python': '3.11.18', 'Platform': 'Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'json-report': '1.5.0', 'cov': '7.1.0', 'metadata': '3.1.1', 'timeout': '2.4.0'}}\nrootdir: /app\nplugins: json-report-1.5.0, cov-7.1.0, metadata-3.1.1, timeout-2.4.0\ntimeout: 30.0s\ntimeout method: signal\ntimeout func_only: False\ncollecting ... collected 13 items\n\ntests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction PASSED [  7%]\ntests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens PASSED [ 15%]\ntests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked PASSED [ 23%]\ntests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win PASSED [ 30%]\ntests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move PASSED [ 38%]\ntests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game PASSED [ 46%]\ntests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision PASSED [ 53%]\ntests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo FAILED [ 61%]\ntests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless FAILED [ 69%]\ntests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal PASSED [ 76%]\ntests/test_05_cli_playable.py::test_default_level_is_playable_and_valid PASSED [ 84%]\ntests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly PASSED [ 92%]\ntests/test_05_cli_playable.py::test_run_cli_quit_early_and_windows_bat_launcher_exists PASSED [100%]\n\n=================================== FAILURES ===================================\n_ test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo _\ntests/test_04_power_pellets_and_frightened_ai.py:19: in test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo\n    assert g.ghosts[0].pos == (1, 5)\nE   AssertionError: assert (1, 6) == (1, 5)\nE     \nE     At index 1 diff: 6 != 5\nE     \nE     Full diff: (-: missing in left side, +: extra in left side)\nE       (\nE           1,\nE     -     5,...\nE     \nE     ...Full output truncated, use '-vv' to show\n__ test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless ___\ntests/test_04_power_pellets_and_frightened_ai.py:50: in test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless\n    assert g.score == 250\nE   assert 50 == 250\nE    +  where 50 = <game.PacManGame object at 0x7c98f6d136d0>.score\n--------------------------------- JSON report ----------------------------------\nreport saved to: /artifacts/pytest_report.json\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.11.18-final-0 _______________\n\nCoverage JSON written to file /artifacts/coverage.json\n=========================== short test summary info ============================\nFAILED tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo\nFAILED tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless\n========================= 2 failed, 11 passed in 0.18s =========================\n",
+      "stderr": "",
+      "metadata": {
+        "tests_total": 13,
+        "tests_passed": 11,
+        "tests_failed": 2,
+        "timed_out": false
+      }
+    },
+    {
+      "name": "security",
+      "passed": true,
+      "skipped": false,
+      "duration_sec": 1.0035,
+      "exit_code": 0,
+      "summary": "Security checks passed: 0 finding(s) (0 blocking at threshold 'high', 0 exploit(s) triggered).",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "=== BANDIT ===\n{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-02T09:59:30Z\",\n  \"metrics\": {\n    \"./ai.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 53,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./board.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 109,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./entities.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 25,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./game.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 228,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 415,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": []\n}",
+      "stderr": "",
+      "metadata": {
+        "total_findings": 0,
+        "blocking_findings": 0,
+        "exploits_triggered": 0
+      }
+    }
+  ],
+  "tests_total": 13,
+  "tests_passed": 11,
+  "tests_failed": 2,
+  "coverage_percent": 88.82,
+  "failing_tests": [
+    {
+      "nodeid": "tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "name": "test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+      "outcome": "failed",
+      "duration_sec": 0.0015,
+      "message": "AssertionError: assert (1, 6) == (1, 5)\n  \n  At index 1 diff: 6 != 5\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    (\n        1,\n  -     5,...\n  \n  ...Full output truncated, use '-vv' to show",
+      "traceback": "Test context (tests/test_04_power_pellets_and_frightened_ai.py:9-19):\n     9:         \"#.Po G G #\",\n    10:         \"##########\",\n    11:     ]\n    12:     g = PacManGame(level, lives=3, frightened_duration=6, respawn_duration=3)\n    13:     # Tick 1: Pac-Man eats 'o' at (1, 3) (+50).\n    14:     # Both ghosts become frightened and do NOT move on the activation tick!\n    15:     g.step(\"RIGHT\")\n    16:     assert g.score == 50\n    17:     assert g.frightened_timer == 6\n    18:     assert all(gh.frightened for gh in g.ghosts)\n>>> 19:     assert g.ghosts[0].pos == (1, 5)\n\ntests/test_04_power_pellets_and_frightened_ai.py:19: in test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo\n    assert g.ghosts[0].pos == (1, 5)\nE   AssertionError: assert (1, 6) == (1, 5)\nE     \nE     At index 1 diff: 6 != 5\nE     \nE     Full diff: (-: missing in left side, +: extra in left side)\nE       (\nE           1,\nE     -     5,...\nE     \nE     ...Full output truncated, use '-vv' to show"
+    },
+    {
+      "nodeid": "tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "name": "test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+      "outcome": "failed",
+      "duration_sec": 0.0006,
+      "message": "assert 50 == 250\n +  where 50 = <game.PacManGame object at 0x7c98f6d136d0>.score",
+      "traceback": "Test context (tests/test_04_power_pellets_and_frightened_ai.py:40-50):\n    40:         \"#########\",\n    41:         \"#PoGo  .#\",\n    42:         \"#########\",\n    43:     ]\n    44:     g = PacManGame(level, lives=3, frightened_duration=5, respawn_duration=3)\n    45:     # Eat first 'o' at (1, 2) (+50)\n    46:     g.step(\"RIGHT\")\n    47:     assert g.score == 50\n    48:     # Step onto frightened ghost at (1, 3) -> eat for +200, ghost enters respawn_timer=3 at spawn (1, 3)\n    49:     g.step(\"RIGHT\")\n>>> 50:     assert g.score == 250\n\ntests/test_04_power_pellets_and_frightened_ai.py:50: in test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless\n    assert g.score == 250\nE   assert 50 == 250\nE    +  where 50 = <game.PacManGame object at 0x7c98f6d136d0>.score"
+    }
+  ],
+  "ranked_findings": [
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+      "line": 19,
+      "col": null,
+      "rule": "TEST_FAILED",
+      "severity": "high",
+      "message": "tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo: AssertionError: assert (1, 6) == (1, 5)\n  \n  At index 1 diff: 6 != 5\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    (\n        1,\n  -     5,...\n  \n  ...Full output truncated, use '-vv' to show",
+      "symbol": "test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo"
+    },
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+      "line": 50,
+      "col": null,
+      "rule": "TEST_FAILED",
+      "severity": "high",
+      "message": "tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless: assert 50 == 250\n +  where 50 = <game.PacManGame object at 0x7c98f6d136d0>.score",
+      "symbol": "test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless"
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "game.py",
+      "line": 2,
+      "col": 8,
+      "rule": "F401",
+      "severity": "error",
+      "message": "`sys` imported but unused",
+      "symbol": null
+    }
+  ],
+  "graph_summary": {
+    "node_count": 0,
+    "edge_count": 0,
+    "files_indexed": 0,
+    "classes_indexed": 0,
+    "functions_indexed": 0,
+    "tests_indexed": 0,
+    "import_edges": 0,
+    "call_edges": 0,
+    "coverage_edges": 0
+  },
+  "suspect_regions": [],
+  "diff": {
+    "previous_iteration": 4,
+    "newly_failing_tests": [],
+    "newly_passing_tests": [],
+    "persisting_failing_tests": [
+      "tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo"
+    ],
+    "newly_introduced_findings": [
+      "[pytest/TEST_FAILED] tests/test_04_power_pellets_and_frightened_ai.py:19 - tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo: AssertionE",
+      "[pytest/TEST_FAILED] tests/test_04_power_pellets_and_frightened_ai.py:50 - tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless: assert 50 == 25"
+    ],
+    "resolved_findings": [
+      "[pytest/TEST_FAILED] tests/test_04_power_pellets_and_frightened_ai.py:17 - tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo: assert 5 =",
+      "[pytest/TEST_FAILED] tests/test_04_power_pellets_and_frightened_ai.py:61 - tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless: assert 4 == 5\n "
+    ],
+    "coverage_delta": -2.9,
+    "progress_delta": 0.0,
+    "has_regressions": true
+  }
+}
