@@ -1,0 +1,113 @@
+{
+  "task_id": "task_02",
+  "run_id": "gui_task_02_baseline_raw_s43_20261202_095821_7f2d35",
+  "condition": "baseline_raw",
+  "seed": 43,
+  "iteration": 1,
+  "timestamp": "2026-12-02T09:58:37.212942+00:00",
+  "overall_passed": false,
+  "progress_score": 0.0,
+  "stages": [
+    {
+      "name": "syntax",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 0.5648,
+      "exit_code": 1,
+      "summary": "Syntax & import check failed with 1 error(s).",
+      "findings": [
+        {
+          "tool": "py_compile",
+          "category": "syntax",
+          "file": "ai.py",
+          "line": 23,
+          "col": 21,
+          "rule": "SYNTAX_ERROR",
+          "severity": "error",
+          "message": "expected ':': ) -> tuple[int, int], str | None:",
+          "symbol": null
+        }
+      ],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "{\"files_checked\": 4, \"findings\": [{\"file\": \"ai.py\", \"line\": 23, \"col\": 21, \"rule\": \"SYNTAX_ERROR\", \"message\": \"expected ':': ) -> tuple[int, int], str | None:\"}]}\n",
+      "stderr": "",
+      "metadata": {
+        "files_checked": 4
+      }
+    },
+    {
+      "name": "static",
+      "passed": false,
+      "skipped": true,
+      "duration_sec": 0.0,
+      "exit_code": 0,
+      "summary": "Skipped due to syntax/build failure.",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "",
+      "stderr": "",
+      "metadata": {}
+    },
+    {
+      "name": "tests",
+      "passed": false,
+      "skipped": true,
+      "duration_sec": 0.0,
+      "exit_code": 0,
+      "summary": "Skipped due to syntax/build failure.",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "",
+      "stderr": "",
+      "metadata": {}
+    },
+    {
+      "name": "security",
+      "passed": false,
+      "skipped": true,
+      "duration_sec": 0.0,
+      "exit_code": 0,
+      "summary": "Skipped due to syntax/build failure.",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "",
+      "stderr": "",
+      "metadata": {}
+    }
+  ],
+  "tests_total": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "coverage_percent": null,
+  "failing_tests": [],
+  "ranked_findings": [
+    {
+      "tool": "py_compile",
+      "category": "syntax",
+      "file": "ai.py",
+      "line": 23,
+      "col": 21,
+      "rule": "SYNTAX_ERROR",
+      "severity": "error",
+      "message": "expected ':': ) -> tuple[int, int], str | None:",
+      "symbol": null
+    }
+  ],
+  "graph_summary": {
+    "node_count": 0,
+    "edge_count": 0,
+    "files_indexed": 0,
+    "classes_indexed": 0,
+    "functions_indexed": 0,
+    "tests_indexed": 0,
+    "import_edges": 0,
+    "call_edges": 0,
+    "coverage_edges": 0
+  },
+  "suspect_regions": [],
+  "diff": null
+}
