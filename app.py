@@ -4,14 +4,13 @@ import json
 import os
 import sqlite3
 from datetime import datetime, timezone
-from functools import wraps
 from typing import Any
 
-from flask import Flask, Response, abort, jsonify, redirect, request, send_file, session, url_for
-from werkzeug.utils import secure_filename
+from flask import Flask, Response, abort, jsonify, request, send_file, session
 from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.utils import secure_filename
 
-from db import DB_PATH, get_db, init_db, seed_admin
+from db import get_db, init_db, seed_admin
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("EDUCOLLAB_SECRET_KEY", "dev-secret-key")
@@ -142,7 +141,7 @@ def serialize_if_needed(value: Any) -> str | None:
     return json.dumps(value)
 
 
-@app.get("/")
+@app.route("/", methods=["GET", "HEAD", "POST", "OPTIONS"])
 def index() -> Any:
     return json_response({"ok": True})
 
@@ -359,7 +358,7 @@ def api_assignment_detail(course_id: int, assignment_id: int) -> Any:
     return json_response({"assignment": assignment})
 
 
-@app.post("/api/courses/<int:course_id>/uploads")
+@app.route("/api/courses/<int:course_id>/uploads", methods=["POST", "OPTIONS"])
 def api_upload_create(course_id: int) -> Any:
     user = staff_required(course_id)
     f = request.files.get("file")
@@ -488,7 +487,7 @@ def api_quiz_detail(course_id: int, quiz_id: int) -> Any:
     return json_response({"quiz": quiz})
 
 
-@app.post("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/questions")
+@app.route("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/questions", methods=["POST", "OPTIONS"])
 def api_quiz_questions_add(course_id: int, quiz_id: int) -> Any:
     staff_required(course_id)
     payload = request.get_json(silent=True) or {}
@@ -501,7 +500,7 @@ def api_quiz_questions_add(course_id: int, quiz_id: int) -> Any:
     return json_response({"ok": True}, 201)
 
 
-@app.post("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/start")
+@app.route("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/start", methods=["POST", "OPTIONS"])
 def api_start_attempt(course_id: int, quiz_id: int) -> Any:
     user = course_member_required(course_id)
     attempt_id = insert_and_return_id(
@@ -511,7 +510,7 @@ def api_start_attempt(course_id: int, quiz_id: int) -> Any:
     return json_response({"attempt_id": attempt_id}, 201)
 
 
-@app.post("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/<int:attempt_id>/answers")
+@app.route("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/<int:attempt_id>/answers", methods=["POST", "OPTIONS"])
 def api_answer_question(course_id: int, quiz_id: int, attempt_id: int) -> Any:
     course_member_required(course_id)
     payload = request.get_json(silent=True) or {}
@@ -524,7 +523,7 @@ def api_answer_question(course_id: int, quiz_id: int, attempt_id: int) -> Any:
     return json_response({"ok": True})
 
 
-@app.post("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/<int:attempt_id>/submit")
+@app.route("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/<int:attempt_id>/submit", methods=["POST", "OPTIONS"])
 def api_submit_attempt(course_id: int, quiz_id: int, attempt_id: int) -> Any:
     course_member_required(course_id)
     with get_conn() as conn:
