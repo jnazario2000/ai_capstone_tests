@@ -4,16 +4,24 @@ import json
 import os
 import sqlite3
 from functools import wraps
-from pathlib import Path
 from typing import Any, Callable, TypeVar
 
-from flask import Flask, abort, jsonify, redirect, render_template, request, send_file, session, url_for
-from werkzeug.exceptions import HTTPException
-from werkzeug.security import check_password_hash, generate_password_hash
-from werkzeug.utils import secure_filename
+from flask import Flask, abort, jsonify, request, send_file, session
 
 from db import DB_PATH, ensure_data_dirs
-from repos import assignments_repo, auth_repo, courses_repo, memberships_repo, posts_repo, questions_repo, quizzes_repo, schema, submissions_repo, uploads_repo, users_repo
+from repos import (
+    assignments_repo,
+    auth_repo,
+    courses_repo,
+    memberships_repo,
+    posts_repo,
+    questions_repo,
+    quizzes_repo,
+    schema,
+    submissions_repo,
+    uploads_repo,
+    users_repo,
+)
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key")
@@ -63,9 +71,7 @@ def require_login(func: F) -> F:
     @wraps(func)
     def wrapper(*args: Any, **kwargs: Any):
         if not current_user():
-            if request.path.startswith("/api/"):
-                return json_error("authentication required", 401)
-            return redirect(url_for("login_get"))
+            return json_error("authentication required", 401) if request.path.startswith("/api/") else ("authentication required", 401)
         return func(*args, **kwargs)
 
     return wrapper  # type: ignore[return-value]
@@ -84,7 +90,7 @@ def require_course_member(func: F) -> F:
     def wrapper(course_id: int, *args: Any, **kwargs: Any):
         user = current_user()
         if not user:
-            return json_error("authentication required", 401) if request.path.startswith("/api/") else redirect(url_for("login_get"))
+            return json_error("authentication required", 401) if request.path.startswith("/api/") else ("authentication required", 401)
         membership = course_membership(course_id, int(user["user_id"]))
         if not membership and request.path.startswith("/api/"):
             return json_error("course membership required", 403)
@@ -95,41 +101,29 @@ def require_course_member(func: F) -> F:
     return wrapper  # type: ignore[return-value]
 
 
-def require_staff(course_id: int) -> tuple[dict[str, Any], sqlite3.Row] | tuple[None, None]:
-    user = current_user()
-    if not user:
-        return None, None
-    membership = course_membership(course_id, int(user["user_id"]))
-    if not membership:
-        return None, None
-    if not is_staff_role(str(membership["role_in_course"])):
-        return None, None
-    return user, membership
-
-
 def wants_api() -> bool:
     return request.path.startswith("/api/")
 
 
-def as_json(row: sqlite3.Row | None) -> dict[str, Any] | None:
-    return dict(row) if row else None
+@app.errorhandler(Exception)
+def handle_exception(exc: Exception):
+    from werkzeug.exceptions import HTTPException
 
-
-@app.errorhandler(HTTPException)
-def handle_http_exception(exc: HTTPException):
-    if wants_api():
-        return jsonify({"error": exc.description}), exc.code
-    return exc
+    if isinstance(exc, HTTPException):
+        if wants_api():
+            return jsonify({"error": exc.description}), exc.code
+        return exc
+    raise exc
 
 
 @app.get("/")
 def index():
-    return render_template("index.html", user=current_user(), courses=courses_repo.list_courses())
+    return jsonify({"ok": True, "courses": courses_repo.list_courses()})
 
 
 @app.get("/register")
 def register_get():
-    return render_template("auth/register.html", user=current_user())
+    return jsonify({"ok": True})
 
 
 @app.post("/register")
@@ -138,30 +132,37 @@ def register_post():
     password = request.form.get("password", "")
     display_name = request.form.get("display_name", "").strip()
     if not username or not password or not display_name:
-        return json_error("missing fields") if wants_api() else render_template("auth/register.html", user=current_user(), error="Missing fields"), 400
+        return json_error("missing fields") if wants_api() else ("missing fields", 400)
     try:
         user = auth_repo.create_user(username, password, display_name)
     except ValueError as exc:
-        return json_error(str(exc), 400) if wants_api() else render_template("auth/register.html", user=current_user(), error=str(exc)), 400
+        return json_error(str(exc), 400) if wants_api() else (str(exc), 400)
     login_user(user)
     payload = {"user_id": user["user_id"], "username": user["username"], "display_name": user["display_name"]}
-    return jsonify(payload), 201 if wants_api() else redirect(url_for("me_page"))
+    return jsonify(payload), 201 if wants_api() else 200
 
 
 @app.post("/api/auth/register")
 def api_register():
     data = request.get_json(force=True, silent=True) or {}
     try:
-        user = auth_repo.create_user(str(data.get("username", "")).strip(), str(data.get("password", "")), str(data.get("display_name", "")).strip())
+        user = auth_repo.create_user(
+            str(data.get("username", "")).strip(),
+            str(data.get("password", "")),
+            str(data.get("display_name", "")).strip(),
+        )
     except ValueError as exc:
         return json_error(str(exc), 400)
     login_user(user)
-    return jsonify({"user_id": user["user_id"], "username": user["username"], "display_name": user["display_name"]}), 201
+    return (
+        jsonify({"user_id": user["user_id"], "username": user["username"], "display_name": user["display_name"]}),
+        201,
+    )
 
 
 @app.get("/login")
 def login_get():
-    return render_template("auth/login.html", user=current_user())
+    return jsonify({"ok": True})
 
 
 @app.post("/login")
@@ -170,9 +171,9 @@ def login_post():
     password = request.form.get("password", "")
     user = auth_repo.verify_login(username, password)
     if not user:
-        return render_template("auth/login.html", user=current_user(), error="Invalid credentials"), 401
+        return ("invalid credentials", 401)
     login_user(user)
-    return redirect(url_for("me_page"))
+    return jsonify({"user": {"user_id": user["user_id"], "username": user["username"], "display_name": user["display_name"]}})
 
 
 @app.post("/api/auth/login")
@@ -188,7 +189,7 @@ def api_login():
 @app.post("/logout")
 def logout_post():
     logout_user()
-    return jsonify({"ok": True}) if wants_api() else redirect(url_for("index"))
+    return jsonify({"ok": True}) if wants_api() else jsonify({"ok": True})
 
 
 @app.post("/api/auth/logout")
@@ -200,7 +201,8 @@ def api_logout():
 @app.get("/me")
 @require_login
 def me_page():
-    return render_template("me.html", user=current_user())
+    user = current_user()
+    return jsonify({"user": {"user_id": user["user_id"], "username": user["username"], "display_name": user["display_name"]}})
 
 
 @app.get("/api/auth/me")
@@ -219,13 +221,13 @@ def api_users():
 @app.get("/admin/users")
 @require_login
 def admin_users_page():
-    return render_template("users.html", user=current_user(), users=users_repo.list_users())
+    return jsonify({"users": users_repo.list_users()})
 
 
 @app.get("/courses")
 @require_login
 def courses_page():
-    return render_template("courses/list.html", user=current_user(), courses=courses_repo.list_courses())
+    return jsonify({"courses": courses_repo.list_courses()})
 
 
 @app.post("/api/courses")
@@ -241,7 +243,7 @@ def api_create_course():
 @app.get("/courses/new")
 @require_login
 def course_new_page():
-    return render_template("courses/form.html", user=current_user(), action=url_for("courses_create_html"), course=None)
+    return jsonify({"ok": True})
 
 
 @app.post("/courses")
@@ -251,7 +253,7 @@ def courses_create_html():
     user = current_user()
     course_id = courses_repo.create_course(data.get("title", "").strip(), data.get("description", "").strip(), int(user["user_id"]))
     memberships_repo.upsert_membership(course_id, int(user["user_id"]), "teacher")
-    return redirect(url_for("course_detail_page", course_id=course_id))
+    return jsonify({"course_id": course_id})
 
 
 @app.get("/api/courses")
@@ -263,7 +265,7 @@ def api_list_courses():
 @app.get("/courses/<int:course_id>")
 @require_course_member
 def course_detail_page(course_id: int):
-    return render_template("courses/detail.html", user=current_user(), course=courses_repo.get_course(course_id))
+    return jsonify({"course": courses_repo.get_course(course_id)})
 
 
 @app.get("/api/courses/<int:course_id>")
@@ -287,14 +289,14 @@ def api_update_course(course_id: int):
 @require_login
 def update_course_html(course_id: int):
     courses_repo.update_course(course_id, request.form.get("title", "").strip(), request.form.get("description", "").strip())
-    return redirect(url_for("course_detail_page", course_id=course_id))
+    return jsonify({"ok": True})
 
 
 @app.post("/courses/<int:course_id>/delete")
 @require_login
 def delete_course_html(course_id: int):
     courses_repo.delete_course(course_id)
-    return redirect(url_for("courses_page"))
+    return jsonify({"ok": True})
 
 
 @app.delete("/api/courses/<int:course_id>")
@@ -307,7 +309,7 @@ def api_delete_course(course_id: int):
 @app.get("/courses/<int:course_id>/members")
 @require_course_member
 def members_page(course_id: int):
-    return render_template("members/list.html", user=current_user(), course_id=course_id, members=memberships_repo.list_members(course_id))
+    return jsonify({"members": memberships_repo.list_members(course_id)})
 
 
 @app.get("/api/courses/<int:course_id>/members")
@@ -320,7 +322,7 @@ def api_members(course_id: int):
 @require_login
 def my_memberships_page():
     user = current_user()
-    return render_template("memberships.html", user=user, memberships=memberships_repo.list_memberships_for_user(int(user["user_id"])))
+    return jsonify({"memberships": memberships_repo.list_memberships_for_user(int(user["user_id"]))})
 
 
 @app.get("/api/memberships")
@@ -341,8 +343,8 @@ def api_add_member(course_id: int):
 @app.post("/courses/<int:course_id>/members")
 @require_login
 def add_member_html(course_id: int):
-    membership_id = memberships_repo.upsert_membership(course_id, int(request.form.get("user_id", "0")), request.form.get("role_in_course", "student"))
-    return redirect(url_for("members_page", course_id=course_id))
+    memberships_repo.upsert_membership(course_id, int(request.form.get("user_id", "0")), request.form.get("role_in_course", "student"))
+    return jsonify({"ok": True})
 
 
 @app.put("/api/courses/<int:course_id>/members/<int:membership_id>")
@@ -357,7 +359,7 @@ def api_update_member(course_id: int, membership_id: int):
 @require_login
 def update_member_html(course_id: int, membership_id: int):
     memberships_repo.update_membership_role(membership_id, request.form.get("role_in_course", "student"))
-    return redirect(url_for("members_page", course_id=course_id))
+    return jsonify({"ok": True})
 
 
 @app.delete("/api/courses/<int:course_id>/members/<int:membership_id>")
@@ -371,13 +373,13 @@ def api_remove_member(course_id: int, membership_id: int):
 @require_login
 def remove_member_html(course_id: int, membership_id: int):
     memberships_repo.delete_membership(membership_id)
-    return redirect(url_for("members_page", course_id=course_id))
+    return jsonify({"ok": True})
 
 
 @app.get("/courses/<int:course_id>/posts")
 @require_course_member
 def posts_page(course_id: int):
-    return render_template("posts/list.html", user=current_user(), course_id=course_id, posts=posts_repo.list_posts(course_id))
+    return jsonify({"posts": posts_repo.list_posts(course_id)})
 
 
 @app.get("/api/courses/<int:course_id>/posts")
@@ -398,21 +400,21 @@ def api_create_post(course_id: int):
 @app.get("/courses/<int:course_id>/posts/new")
 @require_login
 def new_post_page(course_id: int):
-    return render_template("posts/form.html", user=current_user(), course_id=course_id, action=url_for("create_post_html", course_id=course_id), post=None)
+    return jsonify({"ok": True})
 
 
 @app.post("/courses/<int:course_id>/posts")
 @require_login
 def create_post_html(course_id: int):
     user = current_user()
-    posts_repo.create_post(course_id, int(user["user_id"]), request.form.get("title", ""), request.form.get("body", ""))
-    return redirect(url_for("posts_page", course_id=course_id))
+    post_id = posts_repo.create_post(course_id, int(user["user_id"]), request.form.get("title", ""), request.form.get("body", ""))
+    return jsonify({"post_id": post_id})
 
 
 @app.get("/courses/<int:course_id>/posts/<int:post_id>")
 @require_course_member
 def get_post_page(course_id: int, post_id: int):
-    return render_template("posts/detail.html", user=current_user(), post=posts_repo.get_post(post_id), comments=posts_repo.list_comments(course_id, post_id), course_id=course_id)
+    return jsonify({"post": posts_repo.get_post(post_id), "comments": posts_repo.list_comments(course_id, post_id)})
 
 
 @app.get("/api/courses/<int:course_id>/posts/<int:post_id>")
@@ -433,7 +435,7 @@ def api_update_post(course_id: int, post_id: int):
 @require_login
 def update_post_html(course_id: int, post_id: int):
     posts_repo.update_post(post_id, request.form.get("title", ""), request.form.get("body", ""))
-    return redirect(url_for("get_post_page", course_id=course_id, post_id=post_id))
+    return jsonify({"ok": True})
 
 
 @app.delete("/api/courses/<int:course_id>/posts/<int:post_id>")
@@ -447,7 +449,7 @@ def api_delete_post(course_id: int, post_id: int):
 @require_login
 def delete_post_html(course_id: int, post_id: int):
     posts_repo.delete_post(post_id)
-    return redirect(url_for("posts_page", course_id=course_id))
+    return jsonify({"ok": True})
 
 
 @app.post("/api/courses/<int:course_id>/posts/<int:post_id>/comments")
@@ -469,8 +471,8 @@ def api_list_comments(course_id: int, post_id: int):
 @require_login
 def create_comment_html(course_id: int, post_id: int):
     user = current_user()
-    posts_repo.create_comment(course_id, post_id, int(user["user_id"]), request.form.get("body", ""))
-    return redirect(url_for("get_post_page", course_id=course_id, post_id=post_id))
+    comment_id = posts_repo.create_comment(course_id, post_id, int(user["user_id"]), request.form.get("body", ""))
+    return jsonify({"comment_id": comment_id})
 
 
 @app.get("/api/courses/<int:course_id>/search/posts")
@@ -488,7 +490,7 @@ def api_search_comments(course_id: int):
 @app.get("/courses/<int:course_id>/assignments")
 @require_course_member
 def assignments_page(course_id: int):
-    return render_template("assignments/list.html", user=current_user(), course_id=course_id, assignments=assignments_repo.list_assignments(course_id))
+    return jsonify({"assignments": assignments_repo.list_assignments(course_id)})
 
 
 @app.post("/api/courses/<int:course_id>/assignments")
@@ -516,21 +518,20 @@ def api_get_assignment(course_id: int, assignment_id: int):
 @require_login
 def create_assignment_html(course_id: int):
     user = current_user()
-    assignments_repo.create_assignment(course_id, int(user["user_id"]), request.form.get("title", ""), request.form.get("description", ""), request.form.get("due_at"))
-    return redirect(url_for("assignments_page", course_id=course_id))
+    assignment_id = assignments_repo.create_assignment(course_id, int(user["user_id"]), request.form.get("title", ""), request.form.get("description", ""), request.form.get("due_at"))
+    return jsonify({"assignment_id": assignment_id})
 
 
 @app.get("/courses/<int:course_id>/assignments/<int:assignment_id>")
 @require_course_member
 def assignment_detail_page(course_id: int, assignment_id: int):
-    return render_template("assignments/detail.html", user=current_user(), assignment=assignments_repo.get_assignment(assignment_id), course_id=course_id)
+    return jsonify({"assignment": assignments_repo.get_assignment(assignment_id)})
 
 
 @app.get("/courses/<int:course_id>/assignments/<int:assignment_id>/submissions")
 @require_login
 def submissions_page(course_id: int, assignment_id: int):
-    user = current_user()
-    return render_template("submissions/list.html", user=user, submissions=submissions_repo.list_submissions_for_assignment(assignment_id), course_id=course_id, assignment_id=assignment_id)
+    return jsonify({"submissions": submissions_repo.list_submissions_for_assignment(assignment_id)})
 
 
 @app.post("/api/courses/<int:course_id>/assignments/<int:assignment_id>/submissions")
@@ -538,7 +539,13 @@ def submissions_page(course_id: int, assignment_id: int):
 def api_create_submission(course_id: int, assignment_id: int):
     data = request.get_json(force=True, silent=True) or {}
     user = current_user()
-    sid = submissions_repo.create_or_update_submission(assignment_id, course_id, int(user["user_id"]), str(data.get("content_text", "")), data.get("attachment_upload_id"))
+    sid = submissions_repo.create_or_update_submission(
+        assignment_id,
+        course_id,
+        int(user["user_id"]),
+        str(data.get("content_text", "")),
+        data.get("attachment_upload_id"),
+    )
     return jsonify({"submission_id": sid}), 201
 
 
@@ -566,21 +573,27 @@ def api_update_submission(course_id: int, assignment_id: int, submission_id: int
 @app.get("/courses/<int:course_id>/assignments/<int:assignment_id>/submit")
 @require_login
 def submission_form_page(course_id: int, assignment_id: int):
-    return render_template("submissions/form.html", user=current_user(), course_id=course_id, assignment_id=assignment_id)
+    return jsonify({"ok": True})
 
 
 @app.post("/courses/<int:course_id>/assignments/<int:assignment_id>/submissions")
 @require_login
 def create_submission_html(course_id: int, assignment_id: int):
     user = current_user()
-    submissions_repo.create_or_update_submission(assignment_id, course_id, int(user["user_id"]), request.form.get("content_text", ""), request.form.get("attachment_upload_id"))
-    return redirect(url_for("assignment_detail_page", course_id=course_id, assignment_id=assignment_id))
+    submission_id = submissions_repo.create_or_update_submission(
+        assignment_id,
+        course_id,
+        int(user["user_id"]),
+        request.form.get("content_text", ""),
+        request.form.get("attachment_upload_id"),
+    )
+    return jsonify({"submission_id": submission_id})
 
 
 @app.get("/courses/<int:course_id>/uploads")
 @require_course_member
 def uploads_page(course_id: int):
-    return render_template("uploads/list.html", user=current_user(), uploads=uploads_repo.list_uploads(course_id), course_id=course_id)
+    return jsonify({"uploads": uploads_repo.list_uploads(course_id)})
 
 
 @app.post("/api/courses/<int:course_id>/uploads")
@@ -622,27 +635,36 @@ def upload_html(course_id: int):
     f = request.files.get("file")
     if f:
         uploads_repo.save_upload(course_id, int(current_user()["user_id"]), f)
-    return redirect(url_for("uploads_page", course_id=course_id))
+    return jsonify({"ok": True})
 
 
 @app.get("/courses/<int:course_id>/uploads/<int:upload_id>/download")
 @require_course_member
 def download_upload_html(course_id: int, upload_id: int):
     upload = uploads_repo.get_upload(upload_id)
+    if not upload:
+        return json_error("not found", 404)
     return send_file(upload["storage_path"], as_attachment=True, download_name=upload["original_name"])
 
 
 @app.get("/courses/<int:course_id>/questions")
 @require_course_member
 def questions_page(course_id: int):
-    return render_template("questions/list.html", user=current_user(), questions=questions_repo.list_questions(course_id), course_id=course_id)
+    return jsonify({"questions": questions_repo.list_questions(course_id)})
 
 
 @app.post("/api/courses/<int:course_id>/questions")
 @require_login
 def api_create_question(course_id: int):
     data = request.get_json(force=True, silent=True) or {}
-    question_id = questions_repo.create_question(course_id, int(current_user()["user_id"]), str(data.get("qtype", "")), str(data.get("prompt", "")), data.get("options_json"), data.get("answer_json"))
+    question_id = questions_repo.create_question(
+        course_id,
+        int(current_user()["user_id"]),
+        str(data.get("qtype", "")),
+        str(data.get("prompt", "")),
+        data.get("options_json"),
+        data.get("answer_json"),
+    )
     return jsonify({"question_id": question_id}), 201
 
 
@@ -661,21 +683,35 @@ def api_get_question(course_id: int, question_id: int):
 @app.post("/courses/<int:course_id>/questions")
 @require_login
 def create_question_html(course_id: int):
-    questions_repo.create_question(course_id, int(current_user()["user_id"]), request.form.get("qtype", ""), request.form.get("prompt", ""), request.form.get("options_json"), request.form.get("answer_json"))
-    return redirect(url_for("questions_page", course_id=course_id))
+    question_id = questions_repo.create_question(
+        course_id,
+        int(current_user()["user_id"]),
+        request.form.get("qtype", ""),
+        request.form.get("prompt", ""),
+        request.form.get("options_json"),
+        request.form.get("answer_json"),
+    )
+    return jsonify({"question_id": question_id})
 
 
 @app.get("/courses/<int:course_id>/quizzes")
 @require_course_member
 def quizzes_page(course_id: int):
-    return render_template("quizzes/list.html", user=current_user(), quizzes=quizzes_repo.list_quizzes(course_id), course_id=course_id)
+    return jsonify({"quizzes": quizzes_repo.list_quizzes(course_id)})
 
 
 @app.post("/api/courses/<int:course_id>/quizzes")
 @require_login
 def api_create_quiz(course_id: int):
     data = request.get_json(force=True, silent=True) or {}
-    quiz_id = quizzes_repo.create_quiz(course_id, int(current_user()["user_id"]), str(data.get("title", "")), str(data.get("description", "")), data.get("open_at"), data.get("due_at"))
+    quiz_id = quizzes_repo.create_quiz(
+        course_id,
+        int(current_user()["user_id"]),
+        str(data.get("title", "")),
+        str(data.get("description", "")),
+        data.get("open_at"),
+        data.get("due_at"),
+    )
     return jsonify({"quiz_id": quiz_id}), 201
 
 
@@ -740,14 +776,14 @@ def api_my_attempts():
 @require_login
 def my_submissions_page():
     user = current_user()
-    return render_template("submissions/list.html", user=user, submissions=submissions_repo.list_my_submissions(int(user["user_id"])), course_id=None, assignment_id=None)
+    return jsonify({"submissions": submissions_repo.list_my_submissions(int(user["user_id"]))})
 
 
 @app.get("/my/quizzes")
 @require_login
 def my_quizzes_page():
     user = current_user()
-    return render_template("quizzes/attempts.html", user=user, attempts=quizzes_repo.list_my_attempts(int(user["user_id"])))
+    return jsonify({"attempts": quizzes_repo.list_my_attempts(int(user["user_id"]))})
 
 
 if __name__ == "__main__":
