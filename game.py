@@ -57,14 +57,13 @@ class PacManGame:
         self.tick += 1
         self._power_pellet_activated_this_tick = False
 
-        # Store ghost and pacman positions before any movement this tick
         ghost_prev_positions = {id(g): g.pos for g in self.ghosts}
         pacman_prev_pos = self.pacman.pos
 
-        # 1. Move Pac-Man (buffered turn + tunnel wrap)
+        # 1. Move Pac-Man
         self._move_pacman()
 
-        # 2. Resolve tile pickup
+        # 2. Resolve tile pickup (may trigger frightened mode)
         self._resolve_pellet_pickup()
 
         # 3. Check win condition before ghosts move
@@ -72,33 +71,50 @@ class PacManGame:
             self.status = "won"
             return self._get_status_dict()
 
-        # Decrement respawn timers for respawning ghosts first
+        # Decrement respawn timers
         for g in self.ghosts:
             if g.respawn_timer > 0:
                 g.respawn_timer -= 1
 
-        # Manage frightened ticking & counting (only if frightened and not activated this tick)
         if self.frightened_timer > 0 and not self._power_pellet_activated_this_tick:
             self.frightened_tick_counter += 1
 
-        # 4. Move ghosts (active ghosts only, respecting frightened half-speed rules)
+        # 4. Move ghosts
         for g in self.ghosts:
             if g.respawn_timer > 0:
                 continue
             get_ghost_next_move(g, self.pacman.pos, self.board, self.frightened_tick_counter)
 
-        # 5. Resolve collisions (same-tile AND head-on swap) using pre-move positions where appropriate
+        # 5. Resolve collisions (same-tile AND head-on swap)
         self._resolve_collisions(pacman_prev_pos, ghost_prev_positions)
+
+        # Also check immediate collision post Pac-Man move / pellet pickup before ghost movement if they share tile
+        for g in self.ghosts:
+            if g.respawn_timer > 0:
+                continue
+            if self.pacman.pos == g.pos:
+                if g.frightened:
+                    points = 200 * (2 ** self.combo_count)
+                    self.score += points
+                    self.combo_count += 1
+                    g.frightened = False
+                    g.respawn_timer = self.respawn_duration
+                    g.pos = g.spawn
+                    g.direction = None
+                else:
+                    self.lives -= 1
+                    if self.lives <= 0:
+                        self.status = "lost"
+                    else:
+                        self._reset_positions_after_death()
+                    break
 
         if self.status != "playing":
             return self._get_status_dict()
 
         # 6. Decrement frightened_timer at end of tick on ticks AFTER power-pellet activation
         if self.frightened_timer > 0:
-            if self._power_pellet_activated_this_tick:
-                # Do not decrement on the activation tick
-                pass
-            else:
+            if not self._power_pellet_activated_this_tick:
                 self.frightened_timer -= 1
                 if self.frightened_timer == 0:
                     for g in self.ghosts:
