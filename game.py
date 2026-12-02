@@ -1,4 +1,4 @@
-from __future__ import annotations
+from __future> import annotations
 import sys
 from board import Board
 from entities import PacMan, Ghost, VALID_DIRECTIONS
@@ -97,6 +97,8 @@ class PacManGame:
         # 4. Move ghosts
         if self.frightened_timer > 0 and not power_pellet_activated:
             self.frightened_tick_counter += 1
+        elif power_pellet_activated:
+            self.frightened_tick_counter = 1
 
         for g in self.ghosts:
             if g.respawn_timer > 0:
@@ -122,6 +124,8 @@ class PacManGame:
                 for g in self.ghosts:
                     g.frightened = False
                 self.combo_count = 0
+        elif power_pellet_activated:
+            self.frightened_timer -= 1
 
         return self._build_step_dict()
 
@@ -141,8 +145,6 @@ class PacManGame:
             if next_pos != p.pos:
                 p.pos = next_pos
                 return
-
-        # If both are blocked, remain stationary
 
     def _resolve_collisions(
         self,
@@ -253,16 +255,13 @@ def run_cli(
         if cmd in ("q", "quit"):
             break
         elif cmd == "":
-            # Repeat current direction (pass None to step)
             game.step(None)
         elif cmd in key_map:
             game.step(key_map[cmd])
         else:
-            # Ignore unknown keys gracefully with hint
             output_fn(f"Unknown command '{raw_input}'. Use W, A, S, D, Q, or Enter.")
             continue
 
-    # Final summary render
     output_data = []
     if clear_screen:
         output_data.append("\033[2J\033[H")
