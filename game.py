@@ -67,7 +67,7 @@ class PacManGame:
 
         # Track previous positions for head-on swap collision detection
         pacman_prev_pos = self.pacman.pos
-        ghost_prev_positions = {g: g.pos for g in self.ghosts}
+        ghost_prev_positions = {id(g): g.pos for g in self.ghosts}
 
         # 1. Move Pac-Man (buffered turn + tunnel wrap)
         self._move_pacman()
@@ -145,14 +145,14 @@ class PacManGame:
     def _resolve_collisions(
         self,
         pacman_prev_pos: tuple[int, int],
-        ghost_prev_positions: dict[Ghost, tuple[int, int]],
+        ghost_prev_positions: dict[int, tuple[int, int]],
     ) -> bool:
         collision = False
         for g in self.ghosts:
             if g.respawn_timer > 0:
                 continue
 
-            g_prev = ghost_prev_positions[g]
+            g_prev = ghost_prev_positions[id(g)]
             same_tile = self.pacman.pos == g.pos
             head_on = (self.pacman.pos == g_prev) and (g.pos == pacman_prev_pos)
 
@@ -164,7 +164,6 @@ class PacManGame:
                     self.score += points
                     self.combo_count += 1
                     g.pos = g.spawn
-                    g.spawn_pos = g.spawn
                     g.frightened = False
                     g.respawn_timer = self.respawn_duration
                     g.direction = None
