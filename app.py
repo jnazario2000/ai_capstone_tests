@@ -128,8 +128,10 @@ def wants_json() -> bool:
     return request.path.startswith("/api/") or "application/json" in request.headers.get("Accept", "")
 
 
-def api_error(message: str, status: int = 400) -> Response | tuple[Response, int]:
-    return jsonify({"error": message}), status
+def api_error(message: str, status: int = 400) -> Response:
+    resp = jsonify({"error": message})
+    resp.status_code = status
+    return resp
 
 
 def require_login() -> dict[str, Any] | Response:
@@ -253,9 +255,11 @@ def render_or_json(template_name: str, **context: Any):
 
 
 @app.errorhandler(HTTPException)
-def handle_http_exception(exc: HTTPException) -> Response | tuple[Response, int]:
+def handle_http_exception(exc: HTTPException) -> Response:
     if wants_json():
-        return jsonify({"error": exc.description}), exc.code or 500
+        resp = jsonify({"error": exc.description})
+        resp.status_code = exc.code or 500
+        return resp
     return exc.get_response()
 
 
