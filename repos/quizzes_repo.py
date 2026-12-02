@@ -15,7 +15,10 @@ def create_quiz(course_id: int, created_by: int, title: str, description: str, o
             (course_id, created_by, title, description, open_at, due_at, now_iso(), now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        lastrowid = cur.lastrowid
+        if lastrowid is None:
+            raise RuntimeError("failed to create quiz")
+        return int(lastrowid)
 
 
 def get_quiz(quiz_id: int) -> dict[str, Any] | None:

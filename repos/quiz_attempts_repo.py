@@ -15,7 +15,10 @@ def create_attempt(quiz_id: int, course_id: int, student_id: int) -> int:
             (quiz_id, course_id, student_id, now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        lastrowid = cur.lastrowid
+        if lastrowid is None:
+            raise RuntimeError("failed to create quiz attempt")
+        return int(lastrowid)
 
 
 def get_attempt(attempt_id: int) -> dict[str, Any] | None:
@@ -45,7 +48,10 @@ def create_or_replace_answer(attempt_id: int, question_id: int, answer_json: str
             (attempt_id, question_id, answer_json, now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        lastrowid = cur.lastrowid
+        if lastrowid is None:
+            raise RuntimeError("failed to create quiz answer")
+        return int(lastrowid)
 
 
 def submit_attempt(attempt_id: int) -> None:

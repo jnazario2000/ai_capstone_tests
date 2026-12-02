@@ -15,7 +15,10 @@ def create_question(course_id: int, created_by: int, qtype: str, prompt: str, op
             (course_id, created_by, qtype, prompt, options_json, answer_json, now_iso(), now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        lastrowid = cur.lastrowid
+        if lastrowid is None:
+            raise RuntimeError("failed to create question")
+        return int(lastrowid)
 
 
 def get_question(question_id: int) -> dict[str, Any] | None:

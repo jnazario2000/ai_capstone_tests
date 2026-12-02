@@ -30,7 +30,10 @@ def create_user(username: str, password: str, display_name: str) -> int:
             (username, hash_password(password), display_name, now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        lastrowid = cur.lastrowid
+        if lastrowid is None:
+            raise RuntimeError("failed to create user")
+        return int(lastrowid)
 
 
 def get_user_by_id(user_id: int) -> dict[str, Any] | None:

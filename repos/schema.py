@@ -3,7 +3,6 @@ from __future__ import annotations
 import os
 import sqlite3
 from datetime import datetime, timezone
-from typing import Iterable
 
 from db import DB_PATH, UPLOAD_DIR
 

@@ -18,7 +18,10 @@ def create_upload_record(course_id: int, uploaded_by: int, original_name: str, s
             (course_id, uploaded_by, original_name, storage_path, now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        lastrowid = cur.lastrowid
+        if lastrowid is None:
+            raise RuntimeError("failed to create upload record")
+        return int(lastrowid)
 
 
 def get_upload(upload_id: int) -> dict[str, Any] | None:

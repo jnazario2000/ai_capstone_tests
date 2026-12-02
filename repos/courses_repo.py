@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import sqlite3
 from typing import Any
 
 from .schema import connect, now_iso
@@ -16,7 +15,10 @@ def create_course(title: str, description: str, created_by: int) -> int:
             (title, description, created_by, now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        lastrowid = cur.lastrowid
+        if lastrowid is None:
+            raise RuntimeError("failed to create course")
+        return int(lastrowid)
 
 
 def get_course(course_id: int) -> dict[str, Any] | None:

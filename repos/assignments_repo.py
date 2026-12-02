@@ -15,7 +15,10 @@ def create_assignment(course_id: int, created_by: int, title: str, description: 
             (course_id, created_by, title, description, due_at, now_iso(), now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        lastrowid = cur.lastrowid
+        if lastrowid is None:
+            raise RuntimeError("failed to create assignment")
+        return int(lastrowid)
 
 
 def get_assignment(assignment_id: int) -> dict[str, Any] | None:

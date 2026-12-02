@@ -37,7 +37,10 @@ def add_or_replace_membership(course_id: int, user_id: int, role_in_course: str)
                 (course_id, user_id, role_in_course, now_iso()),
             )
             conn.commit()
-            return int(cur.lastrowid)
+            lastrowid = cur.lastrowid
+            if lastrowid is None:
+                raise RuntimeError("failed to create membership")
+            return int(lastrowid)
         conn.execute(
             """
             UPDATE memberships

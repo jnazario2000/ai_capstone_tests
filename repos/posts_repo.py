@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import sqlite3
 from typing import Any
 
 from .schema import connect, now_iso
@@ -16,7 +15,10 @@ def create_post(course_id: int, author_id: int, title: str, body: str) -> int:
             (course_id, author_id, title, body, now_iso(), now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        lastrowid = cur.lastrowid
+        if lastrowid is None:
+            raise RuntimeError("failed to create post")
+        return int(lastrowid)
 
 
 def get_post(post_id: int) -> dict[str, Any] | None:

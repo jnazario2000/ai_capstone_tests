@@ -7,36 +7,39 @@ from .schema import connect, now_iso
 
 def create_submission(assignment_id: int, course_id: int, student_id: int, content_text: str, attachment_upload_id: int | None) -> int:
     with connect() as conn:
-        cur = conn.execute(
+        existing = conn.execute(
+            "SELECT submission_id, created_at FROM submissions WHERE assignment_id = ? AND student_id = ?",
+            (assignment_id, student_id),
+        ).fetchone()
+        if existing is None:
+            cur = conn.execute(
+                """
+                INSERT INTO submissions(
+                    assignment_id, course_id, student_id, content_text,
+                    attachment_upload_id, created_at, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (assignment_id, course_id, student_id, content_text, attachment_upload_id, now_iso(), now_iso()),
+            )
+            conn.commit()
+            lastrowid = cur.lastrowid
+            if lastrowid is None:
+                raise RuntimeError("failed to create submission")
+            return int(lastrowid)
+
+        submission_id = int(existing["submission_id"])
+        created_at = str(existing["created_at"])
+        conn.execute(
             """
-            INSERT OR REPLACE INTO submissions(
-                submission_id, assignment_id, course_id, student_id, content_text,
-                attachment_upload_id, created_at, updated_at
-            )
-            VALUES (
-                COALESCE(
-                    (SELECT submission_id FROM submissions WHERE assignment_id = ? AND student_id = ?),
-                    NULL
-                ),
-                ?, ?, ?, ?, ?, COALESCE((SELECT created_at FROM submissions WHERE assignment_id = ? AND student_id = ?), ?), ?
-            )
+            UPDATE submissions
+            SET course_id = ?, content_text = ?, attachment_upload_id = ?, created_at = ?, updated_at = ?
+            WHERE submission_id = ?
             """,
-            (
-                assignment_id,
-                student_id,
-                assignment_id,
-                course_id,
-                student_id,
-                content_text,
-                attachment_upload_id,
-                assignment_id,
-                student_id,
-                now_iso(),
-                now_iso(),
-            ),
+            (course_id, content_text, attachment_upload_id, created_at, now_iso(), submission_id),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        return submission_id
 
 
 def get_submission(submission_id: int) -> dict[str, Any] | None:
