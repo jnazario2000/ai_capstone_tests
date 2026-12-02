@@ -5,7 +5,7 @@ from dataclasses import dataclass
 VALID_DIRECTIONS = {"UP", "DOWN", "LEFT", "RIGHT", None}
 
 
-@dataclass
+@dataclass(unsafe_hash=True)
 class PacMan:
     pos: tuple[int, int]
     spawn: tuple[int, int]
@@ -18,7 +18,7 @@ class PacMan:
         self.pending_direction = None
 
 
-@dataclass
+@dataclass(unsafe_hash=True)
 class Ghost:
     pos: tuple[int, int]
     spawn: tuple[int, int]
@@ -28,7 +28,6 @@ class Ghost:
 
     def reset(self) -> None:
         self.pos = self.spawn
-        self.spawn_pos = self.spawn
         self.direction = None
         self.frightened = False
         self.respawn_timer = 0
