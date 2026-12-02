@@ -1,4 +1,4 @@
-# Verification Report - Iteration 04
+# Verification Report - Iteration 05
 
 - **Task**: `task_02`
 - **Run ID**: `gui_task_02_baseline_raw_s42_20261202_075415_14ebd9` | **Condition**: `baseline_raw` | **Seed**: `42`
@@ -9,25 +9,14 @@
 - **Total Findings**: `9`
 
 ## 1. Verification Stages
-- **SYNTAX** [PASS] (0.70s): Syntax & import check passed (2 files checked).
-- **STATIC** [FAIL] (1.98s): Static analysis failed: 3 error(s), 0 warning(s) across Ruff & mypy (35 warning(s) ignored).
-- **TESTS** [FAIL] (1.64s): Tests failed: 7/13 passed, 6 failed, coverage=88.9%.
-- **SECURITY** [PASS] (0.96s): Security checks passed: 0 finding(s) (0 blocking at threshold 'high', 0 exploit(s) triggered).
+- **SYNTAX** [PASS] (0.74s): Syntax & import check passed (2 files checked).
+- **STATIC** [FAIL] (1.95s): Static analysis failed: 3 error(s), 0 warning(s) across Ruff & mypy (35 warning(s) ignored).
+- **TESTS** [FAIL] (1.59s): Tests failed: 7/13 passed, 6 failed, coverage=88.9%.
+- **SECURITY** [PASS] (0.95s): Security checks passed: 0 finding(s) (0 blocking at threshold 'high', 0 exploit(s) triggered).
 
-## 2. Diff vs. Iteration 03
-- **Has Regressions**: `True` | **Progress Delta**: `+0.2050`
-- **Coverage Delta**: `+10.54%`
-- **Fixes (Newly Passing Tests)**:
-  - `tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked`
-  - `tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move`
-  - `tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game`
-  - `tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid`
-- **Newly Introduced Findings (4)**:
-  - [mypy/attr-defined] game.py:128 - "PacMan" has no attribute "prev_pos"
-  - [pytest/TEST_FAILED] tests/test_01_board_and_movement.py:27 - tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction: AssertionError: assert (1, 2) == (1, 3)
-  - [pytest/TEST_FAILED] tests/test_04_power_pellets_and_frightened_ai.py:17 - tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_co
-  - [pytest/TEST_FAILED] tests/test_04_power_pellets_and_frightened_ai.py:61 - tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless: 
-- **Resolved Findings**: `9`
+## 2. Diff vs. Iteration 04
+- **Has Regressions**: `False` | **Progress Delta**: `+0.0000`
+- **Coverage Delta**: `+0.00%`
 
 ## 3. Failing Tests & Tracebacks
 ### `tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction` [FAILED] (0.00s)
@@ -107,7 +96,7 @@ Test context (tests/test_02_pellets_scoring_and_win.py:19-29):
 tests/test_02_pellets_scoring_and_win.py:29: in test_pellet_pickup_scores_once_and_triggers_win
     assert g.score == 20
 E   assert 10 == 20
-E    +  where 10 = <game.PacManGame object at 0x721c6ff43250>.score
+E    +  where 10 = <game.PacManGame object at 0x73f076acd150>.score
 ```
 ### `tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo` [FAILED] (0.00s)
 - Summary: assert 5 == 6
@@ -128,7 +117,7 @@ Test context (tests/test_04_power_pellets_and_frightened_ai.py:7-17):
 tests/test_04_power_pellets_and_frightened_ai.py:17: in test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo
     assert g.frightened_timer == 6
 E   assert 5 == 6
-E    +  where 5 = <game.PacManGame object at 0x721c6f9e1110>.frightened_timer
+E    +  where 5 = <game.PacManGame object at 0x73f076ad5a50>.frightened_timer
 ```
 ### `tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless` [FAILED] (0.00s)
 - Summary: assert 4 == 5
@@ -149,7 +138,7 @@ Test context (tests/test_04_power_pellets_and_frightened_ai.py:51-61):
 tests/test_04_power_pellets_and_frightened_ai.py:61: in test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless
     assert g.frightened_timer == 5
 E   assert 4 == 5
-E    +  where 4 = <game.PacManGame object at 0x721c6f9e3fd0>.frightened_timer
+E    +  where 4 = <game.PacManGame object at 0x73f076ace0d0>.frightened_timer
 ```
 ### `tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly` [FAILED] (0.00s)
 - Summary: assert 10 == 20
@@ -169,7 +158,7 @@ Test context (tests/test_05_cli_playable.py:56-65):
 tests/test_05_cli_playable.py:65: in test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly
     assert game.score == 20
 E   assert 10 == 20
-E    +  where 10 = <game.PacManGame object at 0x721c6f9d3710>.score
+E    +  where 10 = <game.PacManGame object at 0x73f076ad6510>.score
 ```
 
 ## 5. Ranked Findings (Syntax / Security / Static)
