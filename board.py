@@ -41,8 +41,6 @@ class Board:
                     new_row_chars.append(' ')
             cleaned_grid.append("".join(new_row_chars))
         self.grid = cleaned_grid
-        if not self.ghost_spawns:
-            self.ghost_spawns.append(self.pacman_spawn)
 
     def is_wall(self, pos: Tuple[int, int]) -> bool:
         r, c = pos

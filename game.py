@@ -81,7 +81,6 @@ class PacManGame:
                 self.pacman.pending_direction = None
                 moved = True
             else:
-                # If pending direction is blocked, keep it buffered or check current direction
                 pass
 
         # If not moved with pending, try current direction
@@ -165,6 +164,7 @@ class PacManGame:
                     ghost.pos = ghost.spawn
                     ghost.prev_pos = ghost.spawn
                     ghost.direction = None
+                    break
                 else:
                     collision_occurred = True
                     break
