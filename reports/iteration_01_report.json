@@ -1,0 +1,168 @@
+{
+  "task_id": "task_01",
+  "run_id": "gui_task_01_structured_report_s43_20261202_122459_934512",
+  "condition": "structured_report",
+  "seed": 43,
+  "iteration": 1,
+  "timestamp": "2026-12-02T12:25:58.292801+00:00",
+  "overall_passed": false,
+  "progress_score": 0.0,
+  "stages": [
+    {
+      "name": "syntax",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 0.9049,
+      "exit_code": 1,
+      "summary": "Syntax & import check failed with 1 error(s).",
+      "findings": [
+        {
+          "tool": "py_compile",
+          "category": "syntax",
+          "file": "app.py",
+          "line": 12,
+          "col": null,
+          "rule": "IMPORT_ERROR",
+          "severity": "error",
+          "message": "ModuleNotFoundError: No module named 'repos'\nTraceback (most recent call last):\n  File \"<string>\", line 70, in <module>\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/app/app.py\", line 12, in <module>\n    from repos import schema\nModuleNotFoundError: No module named 'repos'\n",
+          "symbol": null
+        }
+      ],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "{\"files_checked\": 2, \"findings\": [{\"file\": \"app.py\", \"line\": 12, \"col\": null, \"rule\": \"IMPORT_ERROR\", \"message\": \"ModuleNotFoundError: No module named 'repos'\\nTraceback (most recent call last):\\n  File \\\"<string>\\\", line 70, in <module>\\n  File \\\"<frozen importlib._bootstrap_external>\\\", line 940, in exec_module\\n  File \\\"<frozen importlib._bootstrap>\\\", line 241, in _call_with_frames_removed\\n  File \\\"/app/app.py\\\", line 12, in <module>\\n    from repos import schema\\nModuleNotFoundError: No module named 'repos'\\n\"}]}\n",
+      "stderr": "",
+      "metadata": {
+        "files_checked": 2
+      }
+    },
+    {
+      "name": "static",
+      "passed": false,
+      "skipped": true,
+      "duration_sec": 0.0,
+      "exit_code": 0,
+      "summary": "Skipped due to syntax/build failure.",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "",
+      "stderr": "",
+      "metadata": {}
+    },
+    {
+      "name": "tests",
+      "passed": false,
+      "skipped": true,
+      "duration_sec": 0.0,
+      "exit_code": 0,
+      "summary": "Skipped due to syntax/build failure.",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "",
+      "stderr": "",
+      "metadata": {}
+    },
+    {
+      "name": "security",
+      "passed": false,
+      "skipped": true,
+      "duration_sec": 0.0,
+      "exit_code": 0,
+      "summary": "Skipped due to syntax/build failure.",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "",
+      "stderr": "",
+      "metadata": {}
+    }
+  ],
+  "tests_total": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "coverage_percent": null,
+  "failing_tests": [],
+  "ranked_findings": [
+    {
+      "tool": "py_compile",
+      "category": "syntax",
+      "file": "app.py",
+      "line": 12,
+      "col": null,
+      "rule": "IMPORT_ERROR",
+      "severity": "error",
+      "message": "ModuleNotFoundError: No module named 'repos'\nTraceback (most recent call last):\n  File \"<string>\", line 70, in <module>\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/app/app.py\", line 12, in <module>\n    from repos import schema\nModuleNotFoundError: No module named 'repos'\n",
+      "symbol": null
+    }
+  ],
+  "graph_summary": {
+    "node_count": 145,
+    "edge_count": 260,
+    "files_indexed": 2,
+    "classes_indexed": 0,
+    "functions_indexed": 143,
+    "tests_indexed": 0,
+    "import_edges": 1,
+    "call_edges": 116,
+    "coverage_edges": 0
+  },
+  "suspect_regions": [
+    {
+      "rank": 1,
+      "node_id": "file:app.py",
+      "node_type": "file",
+      "file": "app.py",
+      "symbol": "app.py",
+      "start_line": 1,
+      "end_line": 1186,
+      "score": 15.0,
+      "hop_distance": 0,
+      "reasons": [
+        "Syntax finding (py_compile IMPORT_ERROR)"
+      ],
+      "related_tests": [],
+      "related_findings": [
+        "[py_compile/IMPORT_ERROR] app.py:12: ModuleNotFoundError: No module named 'repos'\nTraceback (most recent call last):\n  File \"<string>\", line 70, in <module>\n"
+      ],
+      "neighbors": [
+        "--defines--> app.py:add_member_page",
+        "--defines--> app.py:add_quiz_question_page",
+        "--defines--> app.py:admin_users_page",
+        "--defines--> app.py:answer_question_page",
+        "--defines--> app.py:api_add_member",
+        "--defines--> app.py:api_add_quiz_question",
+        "--defines--> app.py:api_answer_question",
+        "--defines--> app.py:api_create_assignment",
+        "--defines--> app.py:api_create_comment",
+        "--defines--> app.py:api_create_course",
+        "--defines--> app.py:api_create_post",
+        "--defines--> app.py:api_create_question",
+        "--defines--> app.py:api_create_quiz",
+        "--defines--> app.py:api_create_submission",
+        "--defines--> app.py:api_delete_assignment"
+      ]
+    },
+    {
+      "rank": 2,
+      "node_id": "file:db.py",
+      "node_type": "file",
+      "file": "db.py",
+      "symbol": "db.py",
+      "start_line": 1,
+      "end_line": 7,
+      "score": 0.688,
+      "hop_distance": 1,
+      "reasons": [
+        "1-hop neighbor of app.py via imports"
+      ],
+      "related_tests": [],
+      "related_findings": [],
+      "neighbors": [
+        "<--imports-- app.py:app.py"
+      ]
+    }
+  ],
+  "diff": null
+}

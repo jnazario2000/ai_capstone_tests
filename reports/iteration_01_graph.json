@@ -1,0 +1,2477 @@
+{
+  "summary": {
+    "node_count": 145,
+    "edge_count": 260,
+    "files_indexed": 2,
+    "classes_indexed": 0,
+    "functions_indexed": 143,
+    "tests_indexed": 0,
+    "import_edges": 1,
+    "call_edges": 116,
+    "coverage_edges": 0
+  },
+  "nodes": [
+    {
+      "id": "file:app.py",
+      "type": "file",
+      "file": "app.py",
+      "symbol": "app.py",
+      "start_line": 1,
+      "end_line": 1186
+    },
+    {
+      "id": "file:db.py",
+      "type": "file",
+      "file": "db.py",
+      "symbol": "db.py",
+      "start_line": 1,
+      "end_line": 7
+    },
+    {
+      "id": "func:app.py:add_member_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "add_member_page",
+      "start_line": 343,
+      "end_line": 347
+    },
+    {
+      "id": "func:app.py:add_quiz_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "add_quiz_question_page",
+      "start_line": 722,
+      "end_line": 724
+    },
+    {
+      "id": "func:app.py:admin_users_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "admin_users_page",
+      "start_line": 271,
+      "end_line": 272
+    },
+    {
+      "id": "func:app.py:answer_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "answer_question_page",
+      "start_line": 747,
+      "end_line": 749
+    },
+    {
+      "id": "func:app.py:api_add_member",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_add_member",
+      "start_line": 848,
+      "end_line": 851
+    },
+    {
+      "id": "func:app.py:api_add_quiz_question",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_add_quiz_question",
+      "start_line": 1114,
+      "end_line": 1117
+    },
+    {
+      "id": "func:app.py:api_answer_question",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_answer_question",
+      "start_line": 1137,
+      "end_line": 1140
+    },
+    {
+      "id": "func:app.py:api_create_assignment",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_create_assignment",
+      "start_line": 970,
+      "end_line": 974
+    },
+    {
+      "id": "func:app.py:api_create_comment",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_create_comment",
+      "start_line": 922,
+      "end_line": 926
+    },
+    {
+      "id": "func:app.py:api_create_course",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_create_course",
+      "start_line": 812,
+      "end_line": 817
+    },
+    {
+      "id": "func:app.py:api_create_post",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_create_post",
+      "start_line": 886,
+      "end_line": 890
+    },
+    {
+      "id": "func:app.py:api_create_question",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_create_question",
+      "start_line": 1042,
+      "end_line": 1046
+    },
+    {
+      "id": "func:app.py:api_create_quiz",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_create_quiz",
+      "start_line": 1078,
+      "end_line": 1082
+    },
+    {
+      "id": "func:app.py:api_create_submission",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_create_submission",
+      "start_line": 1158,
+      "end_line": 1162
+    },
+    {
+      "id": "func:app.py:api_delete_assignment",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_delete_assignment",
+      "start_line": 999,
+      "end_line": 1001
+    },
+    {
+      "id": "func:app.py:api_delete_comment",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_delete_comment",
+      "start_line": 945,
+      "end_line": 947
+    },
+    {
+      "id": "func:app.py:api_delete_course",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_delete_course",
+      "start_line": 841,
+      "end_line": 843
+    },
+    {
+      "id": "func:app.py:api_delete_member",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_delete_member",
+      "start_line": 873,
+      "end_line": 875
+    },
+    {
+      "id": "func:app.py:api_delete_post",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_delete_post",
+      "start_line": 915,
+      "end_line": 917
+    },
+    {
+      "id": "func:app.py:api_delete_question",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_delete_question",
+      "start_line": 1071,
+      "end_line": 1073
+    },
+    {
+      "id": "func:app.py:api_delete_quiz",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_delete_quiz",
+      "start_line": 1107,
+      "end_line": 1109
+    },
+    {
+      "id": "func:app.py:api_delete_upload",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_delete_upload",
+      "start_line": 1035,
+      "end_line": 1037
+    },
+    {
+      "id": "func:app.py:api_download_upload",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_download_upload",
+      "start_line": 1028,
+      "end_line": 1030
+    },
+    {
+      "id": "func:app.py:api_get_assignment",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_get_assignment",
+      "start_line": 985,
+      "end_line": 986
+    },
+    {
+      "id": "func:app.py:api_get_course",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_get_course",
+      "start_line": 827,
+      "end_line": 828
+    },
+    {
+      "id": "func:app.py:api_get_post",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_get_post",
+      "start_line": 901,
+      "end_line": 902
+    },
+    {
+      "id": "func:app.py:api_get_question",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_get_question",
+      "start_line": 1057,
+      "end_line": 1058
+    },
+    {
+      "id": "func:app.py:api_get_quiz",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_get_quiz",
+      "start_line": 1093,
+      "end_line": 1094
+    },
+    {
+      "id": "func:app.py:api_json",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_json",
+      "start_line": 766,
+      "end_line": 767
+    },
+    {
+      "id": "func:app.py:api_list_assignment_submissions",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_list_assignment_submissions",
+      "start_line": 1175,
+      "end_line": 1176
+    },
+    {
+      "id": "func:app.py:api_list_assignments",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_list_assignments",
+      "start_line": 979,
+      "end_line": 980
+    },
+    {
+      "id": "func:app.py:api_list_comments",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_list_comments",
+      "start_line": 931,
+      "end_line": 932
+    },
+    {
+      "id": "func:app.py:api_list_courses",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_list_courses",
+      "start_line": 821,
+      "end_line": 822
+    },
+    {
+      "id": "func:app.py:api_list_members",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_list_members",
+      "start_line": 856,
+      "end_line": 857
+    },
+    {
+      "id": "func:app.py:api_list_posts",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_list_posts",
+      "start_line": 895,
+      "end_line": 896
+    },
+    {
+      "id": "func:app.py:api_list_questions",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_list_questions",
+      "start_line": 1051,
+      "end_line": 1052
+    },
+    {
+      "id": "func:app.py:api_list_quizzes",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_list_quizzes",
+      "start_line": 1087,
+      "end_line": 1088
+    },
+    {
+      "id": "func:app.py:api_list_uploads",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_list_uploads",
+      "start_line": 1022,
+      "end_line": 1023
+    },
+    {
+      "id": "func:app.py:api_login",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_login",
+      "start_line": 782,
+      "end_line": 788
+    },
+    {
+      "id": "func:app.py:api_logout",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_logout",
+      "start_line": 792,
+      "end_line": 794
+    },
+    {
+      "id": "func:app.py:api_me",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_me",
+      "start_line": 798,
+      "end_line": 802
+    },
+    {
+      "id": "func:app.py:api_my_attempts",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_my_attempts",
+      "start_line": 1180,
+      "end_line": 1182
+    },
+    {
+      "id": "func:app.py:api_my_memberships",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_my_memberships",
+      "start_line": 879,
+      "end_line": 881
+    },
+    {
+      "id": "func:app.py:api_my_submissions",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_my_submissions",
+      "start_line": 1151,
+      "end_line": 1153
+    },
+    {
+      "id": "func:app.py:api_register",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_register",
+      "start_line": 771,
+      "end_line": 778
+    },
+    {
+      "id": "func:app.py:api_remove_quiz_question",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_remove_quiz_question",
+      "start_line": 1122,
+      "end_line": 1124
+    },
+    {
+      "id": "func:app.py:api_search_comments",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_search_comments",
+      "start_line": 960,
+      "end_line": 965
+    },
+    {
+      "id": "func:app.py:api_search_posts",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_search_posts",
+      "start_line": 952,
+      "end_line": 955
+    },
+    {
+      "id": "func:app.py:api_start_attempt",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_start_attempt",
+      "start_line": 1129,
+      "end_line": 1132
+    },
+    {
+      "id": "func:app.py:api_submit_attempt",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_submit_attempt",
+      "start_line": 1145,
+      "end_line": 1147
+    },
+    {
+      "id": "func:app.py:api_update_assignment",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_update_assignment",
+      "start_line": 991,
+      "end_line": 994
+    },
+    {
+      "id": "func:app.py:api_update_comment",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_update_comment",
+      "start_line": 937,
+      "end_line": 940
+    },
+    {
+      "id": "func:app.py:api_update_course",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_update_course",
+      "start_line": 833,
+      "end_line": 836
+    },
+    {
+      "id": "func:app.py:api_update_member",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_update_member",
+      "start_line": 862,
+      "end_line": 868
+    },
+    {
+      "id": "func:app.py:api_update_post",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_update_post",
+      "start_line": 907,
+      "end_line": 910
+    },
+    {
+      "id": "func:app.py:api_update_question",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_update_question",
+      "start_line": 1063,
+      "end_line": 1066
+    },
+    {
+      "id": "func:app.py:api_update_quiz",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_update_quiz",
+      "start_line": 1099,
+      "end_line": 1102
+    },
+    {
+      "id": "func:app.py:api_update_submission",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_update_submission",
+      "start_line": 1167,
+      "end_line": 1170
+    },
+    {
+      "id": "func:app.py:api_upload_file",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_upload_file",
+      "start_line": 1006,
+      "end_line": 1017
+    },
+    {
+      "id": "func:app.py:api_users",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_users",
+      "start_line": 807,
+      "end_line": 808
+    },
+    {
+      "id": "func:app.py:create_assignment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_assignment_page",
+      "start_line": 493,
+      "end_line": 496
+    },
+    {
+      "id": "func:app.py:create_comment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_comment_page",
+      "start_line": 431,
+      "end_line": 434
+    },
+    {
+      "id": "func:app.py:create_course_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_course_page",
+      "start_line": 289,
+      "end_line": 293
+    },
+    {
+      "id": "func:app.py:create_post_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_post_page",
+      "start_line": 392,
+      "end_line": 395
+    },
+    {
+      "id": "func:app.py:create_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_question_page",
+      "start_line": 630,
+      "end_line": 633
+    },
+    {
+      "id": "func:app.py:create_quiz_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_quiz_page",
+      "start_line": 683,
+      "end_line": 686
+    },
+    {
+      "id": "func:app.py:create_submission_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_submission_page",
+      "start_line": 539,
+      "end_line": 542
+    },
+    {
+      "id": "func:app.py:current_user",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "current_user",
+      "start_line": 120,
+      "end_line": 124
+    },
+    {
+      "id": "func:app.py:delete_assignment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_assignment_page",
+      "start_line": 524,
+      "end_line": 526
+    },
+    {
+      "id": "func:app.py:delete_comment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_comment_page",
+      "start_line": 448,
+      "end_line": 450
+    },
+    {
+      "id": "func:app.py:delete_course_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_course_page",
+      "start_line": 321,
+      "end_line": 323
+    },
+    {
+      "id": "func:app.py:delete_post_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_post_page",
+      "start_line": 423,
+      "end_line": 425
+    },
+    {
+      "id": "func:app.py:delete_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_question_page",
+      "start_line": 661,
+      "end_line": 663
+    },
+    {
+      "id": "func:app.py:delete_quiz_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_quiz_page",
+      "start_line": 714,
+      "end_line": 716
+    },
+    {
+      "id": "func:app.py:delete_upload_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_upload_page",
+      "start_line": 608,
+      "end_line": 610
+    },
+    {
+      "id": "func:app.py:download_upload_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "download_upload_page",
+      "start_line": 600,
+      "end_line": 602
+    },
+    {
+      "id": "func:app.py:edit_assignment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "edit_assignment_page",
+      "start_line": 509,
+      "end_line": 510
+    },
+    {
+      "id": "func:app.py:edit_course_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "edit_course_page",
+      "start_line": 306,
+      "end_line": 307
+    },
+    {
+      "id": "func:app.py:edit_post_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "edit_post_page",
+      "start_line": 408,
+      "end_line": 409
+    },
+    {
+      "id": "func:app.py:edit_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "edit_question_page",
+      "start_line": 646,
+      "end_line": 647
+    },
+    {
+      "id": "func:app.py:edit_quiz_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "edit_quiz_page",
+      "start_line": 699,
+      "end_line": 700
+    },
+    {
+      "id": "func:app.py:ensure_db",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "ensure_db",
+      "start_line": 116,
+      "end_line": 117
+    },
+    {
+      "id": "func:app.py:get_assignment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "get_assignment_page",
+      "start_line": 502,
+      "end_line": 503
+    },
+    {
+      "id": "func:app.py:get_course_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "get_course_page",
+      "start_line": 299,
+      "end_line": 300
+    },
+    {
+      "id": "func:app.py:get_post_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "get_post_page",
+      "start_line": 401,
+      "end_line": 402
+    },
+    {
+      "id": "func:app.py:get_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "get_question_page",
+      "start_line": 639,
+      "end_line": 640
+    },
+    {
+      "id": "func:app.py:get_quiz_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "get_quiz_page",
+      "start_line": 692,
+      "end_line": 693
+    },
+    {
+      "id": "func:app.py:index",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "index",
+      "start_line": 221,
+      "end_line": 224
+    },
+    {
+      "id": "func:app.py:init_db_and_seed",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "init_db_and_seed",
+      "start_line": 110,
+      "end_line": 112
+    },
+    {
+      "id": "func:app.py:json_error",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "json_error",
+      "start_line": 139,
+      "end_line": 140
+    },
+    {
+      "id": "func:app.py:list_assignment_submissions_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "list_assignment_submissions_page",
+      "start_line": 556,
+      "end_line": 557
+    },
+    {
+      "id": "func:app.py:list_assignments_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "list_assignments_page",
+      "start_line": 479,
+      "end_line": 480
+    },
+    {
+      "id": "func:app.py:list_courses_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "list_courses_page",
+      "start_line": 277,
+      "end_line": 278
+    },
+    {
+      "id": "func:app.py:list_members_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "list_members_page",
+      "start_line": 329,
+      "end_line": 330
+    },
+    {
+      "id": "func:app.py:list_posts_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "list_posts_page",
+      "start_line": 378,
+      "end_line": 379
+    },
+    {
+      "id": "func:app.py:list_questions_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "list_questions_page",
+      "start_line": 616,
+      "end_line": 617
+    },
+    {
+      "id": "func:app.py:list_quizzes_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "list_quizzes_page",
+      "start_line": 669,
+      "end_line": 670
+    },
+    {
+      "id": "func:app.py:list_uploads_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "list_uploads_page",
+      "start_line": 569,
+      "end_line": 570
+    },
+    {
+      "id": "func:app.py:login_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "login_page",
+      "start_line": 245,
+      "end_line": 254
+    },
+    {
+      "id": "func:app.py:login_user",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "login_user",
+      "start_line": 127,
+      "end_line": 128
+    },
+    {
+      "id": "func:app.py:logout_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "logout_page",
+      "start_line": 258,
+      "end_line": 260
+    },
+    {
+      "id": "func:app.py:logout_user",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "logout_user",
+      "start_line": 131,
+      "end_line": 132
+    },
+    {
+      "id": "func:app.py:me_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "me_page",
+      "start_line": 265,
+      "end_line": 266
+    },
+    {
+      "id": "func:app.py:membership_for",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "membership_for",
+      "start_line": 155,
+      "end_line": 156
+    },
+    {
+      "id": "func:app.py:my_memberships_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "my_memberships_page",
+      "start_line": 371,
+      "end_line": 372
+    },
+    {
+      "id": "func:app.py:my_quizzes_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "my_quizzes_page",
+      "start_line": 762,
+      "end_line": 763
+    },
+    {
+      "id": "func:app.py:my_submissions_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "my_submissions_page",
+      "start_line": 562,
+      "end_line": 563
+    },
+    {
+      "id": "func:app.py:new_assignment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_assignment_page",
+      "start_line": 486,
+      "end_line": 487
+    },
+    {
+      "id": "func:app.py:new_course_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_course_page",
+      "start_line": 283,
+      "end_line": 284
+    },
+    {
+      "id": "func:app.py:new_member_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_member_page",
+      "start_line": 336,
+      "end_line": 337
+    },
+    {
+      "id": "func:app.py:new_post_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_post_page",
+      "start_line": 385,
+      "end_line": 386
+    },
+    {
+      "id": "func:app.py:new_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_question_page",
+      "start_line": 623,
+      "end_line": 624
+    },
+    {
+      "id": "func:app.py:new_quiz_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_quiz_page",
+      "start_line": 676,
+      "end_line": 677
+    },
+    {
+      "id": "func:app.py:new_upload_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_upload_page",
+      "start_line": 576,
+      "end_line": 577
+    },
+    {
+      "id": "func:app.py:now_iso",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "now_iso",
+      "start_line": 104,
+      "end_line": 107
+    },
+    {
+      "id": "func:app.py:parse_json_field",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "parse_json_field",
+      "start_line": 212,
+      "end_line": 217
+    },
+    {
+      "id": "func:app.py:register_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "register_page",
+      "start_line": 228,
+      "end_line": 241
+    },
+    {
+      "id": "func:app.py:remove_member_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "remove_member_page",
+      "start_line": 364,
+      "end_line": 366
+    },
+    {
+      "id": "func:app.py:remove_quiz_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "remove_quiz_question_page",
+      "start_line": 730,
+      "end_line": 732
+    },
+    {
+      "id": "func:app.py:require_admin_or_teacher",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "require_admin_or_teacher",
+      "start_line": 180,
+      "end_line": 185
+    },
+    {
+      "id": "func:app.py:require_course_member",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "require_course_member",
+      "start_line": 159,
+      "end_line": 169
+    },
+    {
+      "id": "func:app.py:require_login",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "require_login",
+      "start_line": 143,
+      "end_line": 152
+    },
+    {
+      "id": "func:app.py:require_staff",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "require_staff",
+      "start_line": 172,
+      "end_line": 177
+    },
+    {
+      "id": "func:app.py:require_student",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "require_student",
+      "start_line": 188,
+      "end_line": 193
+    },
+    {
+      "id": "func:app.py:search_comments_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "search_comments_page",
+      "start_line": 465,
+      "end_line": 473
+    },
+    {
+      "id": "func:app.py:search_posts_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "search_posts_page",
+      "start_line": 456,
+      "end_line": 459
+    },
+    {
+      "id": "func:app.py:serialize_course",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "serialize_course",
+      "start_line": 204,
+      "end_line": 205
+    },
+    {
+      "id": "func:app.py:serialize_membership",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "serialize_membership",
+      "start_line": 200,
+      "end_line": 201
+    },
+    {
+      "id": "func:app.py:serialize_row",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "serialize_row",
+      "start_line": 208,
+      "end_line": 209
+    },
+    {
+      "id": "func:app.py:serialize_user",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "serialize_user",
+      "start_line": 196,
+      "end_line": 197
+    },
+    {
+      "id": "func:app.py:start_attempt_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "start_attempt_page",
+      "start_line": 738,
+      "end_line": 741
+    },
+    {
+      "id": "func:app.py:submit_assignment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "submit_assignment_page",
+      "start_line": 532,
+      "end_line": 533
+    },
+    {
+      "id": "func:app.py:submit_attempt_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "submit_attempt_page",
+      "start_line": 755,
+      "end_line": 757
+    },
+    {
+      "id": "func:app.py:update_assignment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_assignment_page",
+      "start_line": 516,
+      "end_line": 518
+    },
+    {
+      "id": "func:app.py:update_comment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_comment_page",
+      "start_line": 440,
+      "end_line": 442
+    },
+    {
+      "id": "func:app.py:update_course_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_course_page",
+      "start_line": 313,
+      "end_line": 315
+    },
+    {
+      "id": "func:app.py:update_member_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_member_page",
+      "start_line": 353,
+      "end_line": 358
+    },
+    {
+      "id": "func:app.py:update_post_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_post_page",
+      "start_line": 415,
+      "end_line": 417
+    },
+    {
+      "id": "func:app.py:update_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_question_page",
+      "start_line": 653,
+      "end_line": 655
+    },
+    {
+      "id": "func:app.py:update_quiz_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_quiz_page",
+      "start_line": 706,
+      "end_line": 708
+    },
+    {
+      "id": "func:app.py:update_submission_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_submission_page",
+      "start_line": 548,
+      "end_line": 550
+    },
+    {
+      "id": "func:app.py:upload_file_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "upload_file_page",
+      "start_line": 583,
+      "end_line": 594
+    },
+    {
+      "id": "func:app.py:wants_json",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "wants_json",
+      "start_line": 135,
+      "end_line": 136
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:app.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:add_member_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:add_quiz_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:admin_users_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:answer_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_add_member",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_add_quiz_question",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_answer_question",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_create_assignment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_create_comment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_create_course",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_create_post",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_create_question",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_create_quiz",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_create_submission",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_delete_assignment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_delete_comment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_delete_course",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_delete_member",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_delete_post",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_delete_question",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_delete_quiz",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_delete_upload",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_download_upload",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_get_assignment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_get_course",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_get_post",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_get_question",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_get_quiz",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_json",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_list_assignment_submissions",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_list_assignments",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_list_comments",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_list_courses",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_list_members",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_list_posts",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_list_questions",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_list_quizzes",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_list_uploads",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_login",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_logout",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_me",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_my_attempts",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_my_memberships",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_my_submissions",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_register",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_remove_quiz_question",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_search_comments",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_search_posts",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_start_attempt",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_submit_attempt",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_update_assignment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_update_comment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_update_course",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_update_member",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_update_post",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_update_question",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_update_quiz",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_update_submission",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_upload_file",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_users",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_assignment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_comment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_course_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_post_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_quiz_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_submission_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:current_user",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_assignment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_comment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_course_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_post_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_quiz_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_upload_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:download_upload_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:edit_assignment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:edit_course_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:edit_post_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:edit_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:edit_quiz_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:ensure_db",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:get_assignment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:get_course_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:get_post_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:get_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:get_quiz_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:index",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:init_db_and_seed",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:json_error",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:list_assignment_submissions_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:list_assignments_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:list_courses_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:list_members_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:list_posts_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:list_questions_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:list_quizzes_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:list_uploads_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:login_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:login_user",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:logout_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:logout_user",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:me_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:membership_for",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:my_memberships_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:my_quizzes_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:my_submissions_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_assignment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_course_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_member_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_post_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_quiz_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_upload_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:now_iso",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:parse_json_field",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:register_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:remove_member_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:remove_quiz_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:require_admin_or_teacher",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:require_course_member",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:require_login",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:require_staff",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:require_student",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:search_comments_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:search_posts_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:serialize_course",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:serialize_membership",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:serialize_row",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:serialize_user",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:start_attempt_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:submit_assignment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:submit_attempt_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_assignment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_comment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_course_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_member_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_post_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_quiz_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_submission_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:upload_file_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:wants_json",
+      "relation": "defines"
+    },
+    {
+      "source": "func:app.py:admin_users_page",
+      "target": "func:app.py:serialize_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_add_member",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_add_quiz_question",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_answer_question",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_answer_question",
+      "target": "func:app.py:parse_json_field",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_assignment",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_assignment",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_comment",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_comment",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_course",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_course",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_post",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_post",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_question",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_question",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_question",
+      "target": "func:app.py:parse_json_field",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_quiz",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_quiz",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_submission",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_create_submission",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_delete_assignment",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_delete_comment",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_delete_course",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_delete_member",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_delete_post",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_delete_question",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_delete_quiz",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_delete_upload",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_get_assignment",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_get_course",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_get_post",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_get_question",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_get_quiz",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_list_assignment_submissions",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_list_assignments",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_list_comments",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_list_courses",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_list_members",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_list_posts",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_list_questions",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_list_quizzes",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_list_uploads",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_login",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_login",
+      "target": "func:app.py:json_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_login",
+      "target": "func:app.py:login_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_login",
+      "target": "func:app.py:serialize_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_logout",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_logout",
+      "target": "func:app.py:logout_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_me",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_me",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_me",
+      "target": "func:app.py:json_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_me",
+      "target": "func:app.py:serialize_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_my_attempts",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_my_attempts",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_my_memberships",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_my_memberships",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_my_submissions",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_my_submissions",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_register",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_register",
+      "target": "func:app.py:json_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_register",
+      "target": "func:app.py:login_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_register",
+      "target": "func:app.py:serialize_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_remove_quiz_question",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_search_comments",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_search_posts",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_start_attempt",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_start_attempt",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_submit_attempt",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_update_assignment",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_update_comment",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_update_course",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_update_member",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_update_member",
+      "target": "func:app.py:json_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_update_post",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_update_question",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_update_question",
+      "target": "func:app.py:parse_json_field",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_update_quiz",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_update_submission",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_upload_file",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_upload_file",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_upload_file",
+      "target": "func:app.py:json_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_users",
+      "target": "func:app.py:api_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_users",
+      "target": "func:app.py:serialize_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_assignment_page",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_comment_page",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_course_page",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_post_page",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_question_page",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_question_page",
+      "target": "func:app.py:parse_json_field",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_quiz_page",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_submission_page",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:ensure_db",
+      "target": "func:app.py:init_db_and_seed",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:index",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:login_page",
+      "target": "func:app.py:login_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:logout_page",
+      "target": "func:app.py:logout_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:me_page",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:my_memberships_page",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:my_quizzes_page",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:my_submissions_page",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:register_page",
+      "target": "func:app.py:login_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_admin_or_teacher",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_admin_or_teacher",
+      "target": "func:app.py:membership_for",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_course_member",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_course_member",
+      "target": "func:app.py:json_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_course_member",
+      "target": "func:app.py:membership_for",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_course_member",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_login",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_login",
+      "target": "func:app.py:json_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_login",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_staff",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_staff",
+      "target": "func:app.py:membership_for",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_student",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_student",
+      "target": "func:app.py:membership_for",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:start_attempt_page",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_question_page",
+      "target": "func:app.py:parse_json_field",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:upload_file_page",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    }
+  ]
+}
