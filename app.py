@@ -743,7 +743,10 @@ def quizzes_question_delete_html(course_id: int, quiz_id: int, question_id: int)
 @login_required
 def quiz_start_html(course_id: int, quiz_id: int):
     course_member_required(course_id)
-    create_quiz_attempt(quiz_id, course_id, current_user()["user_id"])
+    user = current_user()
+    if user is None:
+        abort(401)
+    create_quiz_attempt(quiz_id, course_id, user["user_id"])
     return redirect(url_for("quizzes_detail_html", course_id=course_id, quiz_id=quiz_id))
 
 
