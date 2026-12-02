@@ -15,7 +15,7 @@ def create_course(title: str, description: str, created_by: int) -> int:
             """,
             (title, description, created_by, now_iso()),
         )
-        course_id = int(cur.lastrowid)
+        course_id = int(cur.lastrowid or 0)
         conn.execute(
             """
             INSERT OR REPLACE INTO memberships (course_id, user_id, role_in_course, created_at)

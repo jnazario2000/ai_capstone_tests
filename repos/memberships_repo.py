@@ -8,7 +8,7 @@ from repos.schema import now_iso
 
 def add_or_replace_membership(course_id: int, user_id: int, role_in_course: str) -> int:
     with get_connection() as conn:
-        cur = conn.execute(
+        conn.execute(
             """
             INSERT OR REPLACE INTO memberships (membership_id, course_id, user_id, role_in_course, created_at)
             VALUES (
@@ -19,7 +19,13 @@ def add_or_replace_membership(course_id: int, user_id: int, role_in_course: str)
             (course_id, user_id, course_id, user_id, role_in_course, now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid) if cur.lastrowid else get_membership_by_course_and_user(course_id, user_id)["membership_id"]
+        row = conn.execute(
+            "SELECT membership_id FROM memberships WHERE course_id = ? AND user_id = ?",
+            (course_id, user_id),
+        ).fetchone()
+        if row is None:
+            raise RuntimeError("membership upsert failed")
+        return int(row["membership_id"])
 
 
 def get_membership(membership_id: int) -> dict[str, Any] | None:

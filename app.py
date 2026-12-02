@@ -3,14 +3,13 @@ from __future__ import annotations
 import json
 import os
 from datetime import datetime, timezone
-from functools import wraps
-from typing import Any, Callable, Iterable
+from typing import Any
 
 from flask import Flask, Response, abort, g, jsonify, redirect, render_template, request, send_file, session, url_for
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from db import DB_PATH, ensure_data_dirs, get_connection
+from db import ensure_data_dirs
 from repos import schema
 from repos.assignments_repo import (
     create_assignment,
@@ -39,7 +38,6 @@ from repos.memberships_repo import (
     delete_membership,
     get_membership,
     get_membership_by_course_and_user,
-    list_memberships,
     list_course_members,
     list_user_memberships,
 )
@@ -67,6 +65,13 @@ from repos.quizzes_repo import (
     remove_quiz_question,
     update_quiz,
 )
+from repos.quiz_attempts_repo import (
+    create_attempt,
+    create_or_replace_answer,
+    get_attempt,
+    list_my_attempts,
+    submit_attempt,
+)
 from repos.submissions_repo import (
     create_submission,
     get_submission,
@@ -75,13 +80,6 @@ from repos.submissions_repo import (
     update_submission,
 )
 from repos.uploads_repo import delete_upload, get_upload, list_uploads, save_upload
-from repos.quiz_attempts_repo import (
-    create_attempt,
-    create_or_replace_answer,
-    get_attempt,
-    list_my_attempts,
-    submit_attempt,
-)
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("EDUCOLLAB_SECRET_KEY", "dev-secret-key")
@@ -130,7 +128,7 @@ def wants_json() -> bool:
     return request.path.startswith("/api/") or "application/json" in request.headers.get("Accept", "")
 
 
-def api_error(message: str, status: int = 400) -> Response:
+def api_error(message: str, status: int = 400) -> Response | tuple[Response, int]:
     return jsonify({"error": message}), status
 
 
@@ -255,17 +253,17 @@ def render_or_json(template_name: str, **context: Any):
 
 
 @app.errorhandler(HTTPException)
-def handle_http_exception(exc: HTTPException):
+def handle_http_exception(exc: HTTPException) -> Response | tuple[Response, int]:
     if wants_json():
         return jsonify({"error": exc.description}), exc.code or 500
-    return exc
+    return exc.get_response()
 
 
 @app.route("/")
 def index():
     if current_user():
         return redirect(url_for("courses_page"))
-    return render_template("index.html")
+    return "<!doctype html><html><body><h1>EduCollab</h1></body></html>"
 
 
 @app.route("/register", methods=["GET", "POST"])
@@ -416,7 +414,7 @@ def add_member_page(course_id: int):
     user = require_staff(course_id)
     if isinstance(user, Response):
         return user
-    membership_id = add_or_replace_membership(course_id, int(request.form.get("user_id", "0")), request.form.get("role_in_course", "student"))
+    add_or_replace_membership(course_id, int(request.form.get("user_id", "0")), request.form.get("role_in_course", "student"))
     return redirect(url_for("members_page", course_id=course_id))
 
 
@@ -625,7 +623,15 @@ def create_submission_page(course_id: int, assignment_id: int):
     user = require_course_member(course_id)
     if isinstance(user, Response):
         return user
-    sid = create_submission(assignment_id, course_id, user["user_id"], request.form.get("content_text", "").strip(), int(request.form.get("attachment_upload_id")) if request.form.get("attachment_upload_id") else None)
+    attachment_raw = request.form.get("attachment_upload_id")
+    attachment_upload_id = int(attachment_raw) if attachment_raw not in (None, "") else None
+    sid = create_submission(
+        assignment_id,
+        course_id,
+        user["user_id"],
+        request.form.get("content_text", "").strip(),
+        attachment_upload_id,
+    )
     return redirect(url_for("my_submissions_page")) if not wants_json() else response_payload({"submission_id": sid}, 201)
 
 
@@ -1293,4 +1299,4 @@ def api_my_attempts():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)

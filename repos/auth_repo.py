@@ -13,7 +13,7 @@ def create_user(username: str, password_hash: str, display_name: str) -> int:
             (username, password_hash, display_name, now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        return int(cur.lastrowid or 0)
 
 
 def get_user_by_id(user_id: int) -> dict[str, Any] | None:

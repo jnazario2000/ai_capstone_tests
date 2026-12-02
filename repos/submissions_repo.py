@@ -14,7 +14,7 @@ def create_submission(
     attachment_upload_id: int | None,
 ) -> int:
     with get_connection() as conn:
-        cur = conn.execute(
+        conn.execute(
             """
             INSERT OR REPLACE INTO submissions
             (submission_id, assignment_id, course_id, student_id, content_text, attachment_upload_id, created_at, updated_at)
@@ -26,7 +26,13 @@ def create_submission(
             (assignment_id, student_id, assignment_id, course_id, student_id, content_text, attachment_upload_id, now_iso(), now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid) if cur.lastrowid else get_submission_by_assignment_and_student(assignment_id, student_id)["submission_id"]
+        row = conn.execute(
+            "SELECT submission_id FROM submissions WHERE assignment_id = ? AND student_id = ?",
+            (assignment_id, student_id),
+        ).fetchone()
+        if row is None:
+            raise RuntimeError("submission upsert failed")
+        return int(row["submission_id"])
 
 
 def get_submission(submission_id: int) -> dict[str, Any] | None:

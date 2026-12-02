@@ -16,7 +16,7 @@ def create_attempt(quiz_id: int, course_id: int, student_id: int) -> int:
             (quiz_id, course_id, student_id, now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        return int(cur.lastrowid or 0)
 
 
 def get_attempt(attempt_id: int) -> dict[str, Any] | None:
@@ -38,7 +38,7 @@ def create_or_replace_answer(attempt_id: int, question_id: int, answer_json: str
             (attempt_id, question_id, attempt_id, question_id, answer_json, now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid) if cur.lastrowid else 0
+        return int(cur.lastrowid or 0)
 
 
 def submit_attempt(attempt_id: int) -> None:

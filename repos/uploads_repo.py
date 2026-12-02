@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import os
-import shutil
 import uuid
 from typing import Any
 
@@ -23,7 +22,7 @@ def save_upload(course_id: int, uploaded_by: int, upload_file) -> int:
             (course_id, uploaded_by, original_name, storage_path, now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        return int(cur.lastrowid or 0)
 
 
 def get_upload(upload_id: int) -> dict[str, Any] | None:

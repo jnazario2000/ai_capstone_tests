@@ -1,1 +1,1 @@
-from . import schema
+from __future__ import annotations

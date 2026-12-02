@@ -16,7 +16,7 @@ def create_post(course_id: int, author_id: int, title: str, body: str) -> int:
             (course_id, author_id, title, body, now_iso(), now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        return int(cur.lastrowid or 0)
 
 
 def get_post(post_id: int) -> dict[str, Any] | None:

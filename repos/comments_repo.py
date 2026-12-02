@@ -16,7 +16,7 @@ def create_comment(post_id: int, course_id: int, author_id: int, body: str) -> i
             (post_id, course_id, author_id, body, now_iso(), now_iso()),
         )
         conn.commit()
-        return int(cur.lastrowid)
+        return int(cur.lastrowid or 0)
 
 
 def get_comment(comment_id: int) -> dict[str, Any] | None:
