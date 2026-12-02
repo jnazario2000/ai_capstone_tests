@@ -1,9 +1,8 @@
 """Main Pac-Man game logic and CLI entrypoint."""
 
 from __future__ import annotations
-import sys
 from board import Board
-from entities import PacMan, Ghost, VALID_DIRECTIONS
+from entities import PacMan, Ghost
 from ai import move_ghost
 
 DEFAULT_LEVEL = [
@@ -41,6 +40,7 @@ class PacManGame:
 
         self.pacman = PacMan(spawn=self.board.pacman_spawn or (1, 1))
         self.ghosts = [Ghost(spawn=spawn) for spawn in self.board.ghost_spawns]
+        self._prev_pacman_pos = self.pacman.pos
 
     @property
     def remaining_pellets(self) -> int:
@@ -65,10 +65,14 @@ class PacManGame:
 
         self.tick += 1
 
+        # Track previous pacman pos before move
+        self._prev_pacman_pos = self.pacman.pos
+
         # 1. Move Pac-Man
         self._move_pacman()
 
         # 2. Resolve tile pickup
+        power_pellet_activated = False
         pellet_type = self.board.remove_pellet(self.pacman.pos)
         if pellet_type == "pellet":
             self.score += 10
@@ -77,6 +81,7 @@ class PacManGame:
             self.frightened_timer = self.frightened_duration
             self.combo_count = 0
             self.frightened_tick_counter = 0
+            power_pellet_activated = True
             for ghost in self.ghosts:
                 if ghost.respawn_timer == 0:
                     ghost.frightened = True
@@ -91,9 +96,9 @@ class PacManGame:
             return self._summary_dict()
 
         # 4. Move ghosts
-        if self.frightened_timer > 0:
+        if self.frightened_timer > 0 and not power_pellet_activated:
             self.frightened_tick_counter += 1
-        else:
+        elif power_pellet_activated:
             self.frightened_tick_counter = 0
 
         for ghost in self.ghosts:
@@ -107,12 +112,16 @@ class PacManGame:
 
         # 6. Decrement frightened_timer at end of tick on ticks AFTER power-pellet activation
         if self.frightened_timer > 0:
-            self.frightened_timer -= 1
-            if self.frightened_timer == 0:
-                for ghost in self.ghosts:
-                    ghost.frightened = False
-                self.combo_count = 0
-                self.frightened_tick_counter = 0
+            if power_pellet_activated:
+                # Do not decrement on the activation tick itself
+                pass
+            else:
+                self.frightened_timer -= 1
+                if self.frightened_timer == 0:
+                    for ghost in self.ghosts:
+                        ghost.frightened = False
+                    self.combo_count = 0
+                    self.frightened_tick_counter = 0
 
         return self._summary_dict()
 
@@ -142,11 +151,7 @@ class PacManGame:
                 continue
 
             same_tile = (self.pacman.pos == ghost.pos)
-            head_on_swap = (self.pacman.pos == ghost.prev_pos and ghost.pos == self.pacman.pos_before_move if hasattr(self, "pacman_pos_before_move") else False)
-            
-            # Alternative head-on check robust to tracking previous pacman pos
-            prev_pacman = getattr(self, "_prev_pacman_pos", self.pacman.pos)
-            head_on = (self.pacman.pos == ghost.prev_pos and ghost.pos == prev_pacman)
+            head_on = (self.pacman.pos == ghost.prev_pos and ghost.pos == self._prev_pacman_pos)
 
             if same_tile or head_on:
                 if ghost.frightened:
@@ -258,7 +263,6 @@ def run_cli(
             game.step(direction)
         else:
             output_fn(f"Unknown command: '{raw_input}'. Use W/A/S/D, Enter, or Q.")
-            # Small pause or let user notice if interactive terminal
             continue
 
     # Final summary render

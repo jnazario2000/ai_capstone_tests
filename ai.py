@@ -1,7 +1,7 @@
 """Deterministic ghost movement AI."""
 
 from __future__ import annotations
-from entities import Ghost, VALID_DIRECTIONS, DIRECTION_VECTORS
+from entities import Ghost
 from board import Board
 
 # Deterministic tie-break order for equal distances
