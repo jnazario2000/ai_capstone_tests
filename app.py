@@ -260,7 +260,13 @@ def handle_http_exception(exc: HTTPException) -> Response:
         resp = jsonify({"error": exc.description})
         resp.status_code = exc.code or 500
         return resp
-    return exc.get_response()
+    response = exc.get_response()
+    flask_response = app.response_class(
+        response=response.get_data(),
+        status=response.status_code,
+        headers=response.headers,
+    )
+    return flask_response
 
 
 @app.route("/")
