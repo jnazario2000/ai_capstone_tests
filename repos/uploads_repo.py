@@ -38,8 +38,5 @@ def list_uploads_for_course(course_id: int):
 def delete_upload(upload_id: int):
     upload = get_upload(upload_id)
     if upload is not None:
-        try:
-            Path(upload["storage_path"]).unlink(missing_ok=True)
-        except Exception:
-            pass
+        Path(upload["storage_path"]).unlink(missing_ok=True)
     execute("DELETE FROM uploads WHERE upload_id = ?", (upload_id,))

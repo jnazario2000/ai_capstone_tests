@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import sqlite3
-from pathlib import Path
 from typing import Any, Iterable
 
 from db import DB_PATH, ensure_data_dirs
@@ -28,6 +27,8 @@ def execute(sql: str, params: tuple[Any, ...] = ()) -> int:
     with get_conn() as conn:
         cur = conn.execute(sql, params)
         conn.commit()
+        if cur.lastrowid is None:
+            raise RuntimeError("database operation did not return a row id")
         return int(cur.lastrowid)
 
 

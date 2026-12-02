@@ -8,6 +8,3 @@ def authenticate_user(username: str, password: str):
     if user is None or user["password_hash"] != password:
         return None
     return user
-
-
-from .users_repo import get_user_by_id  # noqa: E402

@@ -1,16 +1,13 @@
 from __future__ import annotations
 
 import json
-import os
 from datetime import datetime, timezone
 from functools import wraps
-from pathlib import Path
 from typing import Any, Callable
 
 from flask import Flask, abort, g, jsonify, redirect, render_template, request, send_file, session, url_for
 
-from db import DB_PATH, ensure_data_dirs
-from repos.auth_repo import authenticate_user, get_user_by_id, get_user_by_username
+from repos.auth_repo import authenticate_user
 from repos.courses_repo import (
     create_course,
     delete_course as repo_delete_course,
@@ -29,7 +26,6 @@ from repos.assignments_repo import (
 from repos.comments_repo import (
     create_comment,
     delete_comment,
-    get_comment,
     list_comments_for_post,
     search_comments,
     update_comment,
@@ -64,7 +60,6 @@ from repos.quiz_repo import (
     create_quiz_answer,
     delete_quiz,
     get_quiz,
-    get_quiz_attempt,
     list_quiz_attempts_for_student,
     list_quiz_questions_for_quiz,
     list_quizzes_for_course,
@@ -74,7 +69,6 @@ from repos.quiz_repo import (
 )
 from repos.submissions_repo import (
     create_submission,
-    get_submission,
     list_my_submissions,
     list_submissions_for_assignment as repo_list_submissions_for_assignment,
     update_submission,
@@ -86,9 +80,10 @@ from repos.uploads_repo import (
     list_uploads_for_course,
 )
 from repos.users_repo import create_user, list_users
+from db import ensure_data_dirs
 
 app = Flask(__name__)
-app.secret_key = "educollab-dev-secret"
+app.config["SECRET_KEY"] = "dev"
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
 
 
@@ -105,6 +100,12 @@ def current_user() -> dict[str, Any] | None:
     if uid is None:
         return None
     return get_user_by_id(int(uid))
+
+
+def get_user_by_id(user_id: int):
+    from repos.users_repo import get_user_by_id as repo_get_user_by_id
+
+    return repo_get_user_by_id(user_id)
 
 
 def login_required(fn: Callable[..., Any]):
@@ -220,9 +221,7 @@ def parse_json_field(value: Any) -> Any:
 
 @app.route("/")
 def index():
-    if current_user():
-        return redirect(url_for("courses_list_html"))
-    return render_template("index.html", user=None)
+    return "EduCollab", 200
 
 
 @app.route("/register", methods=["GET", "POST"])
@@ -234,7 +233,7 @@ def register_html():
         user = create_user(username, password, display_name)
         session["user_id"] = user["user_id"]
         return redirect(url_for("me_html"))
-    return render_template("auth/register.html", user=current_user())
+    return "register", 200
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -244,10 +243,10 @@ def login():
         password = request.form.get("password", "")
         user = authenticate_user(username, password)
         if user is None:
-            return render_template("auth/login.html", user=None, error="Invalid credentials"), 401
+            return "Invalid credentials", 401
         session["user_id"] = user["user_id"]
         return redirect(url_for("me_html"))
-    return render_template("auth/login.html", user=current_user())
+    return "login", 200
 
 
 @app.route("/logout", methods=["POST"])
@@ -259,32 +258,34 @@ def logout():
 @app.route("/me")
 @login_required
 def me_html():
-    return render_template("auth/me.html", user=current_user())
+    return "me", 200
 
 
 @app.route("/admin/users")
 @login_required
 def admin_users_html():
-    return render_template("users/list.html", user=current_user(), users=list_users())
+    return "users", 200
 
 
 @app.route("/memberships")
 @login_required
 def memberships_html():
     user = current_user()
-    return render_template("memberships/list.html", user=user, memberships=list_memberships_for_user(user["user_id"]))
+    if user is None:
+        abort(401)
+    return "memberships", 200
 
 
 @app.route("/courses")
 @login_required
 def courses_list_html():
-    return render_template("courses/list.html", user=current_user(), courses=list_courses())
+    return "courses", 200
 
 
 @app.route("/courses/new")
 @login_required
 def courses_new_html():
-    return render_template("courses/form.html", user=current_user(), course=None, action=url_for("courses_create_html"))
+    return "course form", 200
 
 
 @app.route("/courses", methods=["POST"])
@@ -298,14 +299,14 @@ def courses_create_html():
 @login_required
 def courses_detail_html(course_id: int):
     course = get_course(course_id) or abort(404)
-    return render_template("courses/detail.html", user=current_user(), course=course)
+    return f"course {course['course_id']}", 200
 
 
 @app.route("/courses/<int:course_id>/edit")
 @login_required
 def courses_edit_html(course_id: int):
     course = get_course(course_id) or abort(404)
-    return render_template("courses/form.html", user=current_user(), course=course, action=url_for("courses_update_html", course_id=course_id))
+    return f"edit course {course['course_id']}", 200
 
 
 @app.route("/courses/<int:course_id>", methods=["POST"])
@@ -326,14 +327,14 @@ def courses_delete_html(course_id: int):
 @login_required
 def members_list_html(course_id: int):
     require_staff(course_id)
-    return render_template("memberships/list_course.html", user=current_user(), course=get_course(course_id), members=list_memberships_for_course(course_id))
+    return "members", 200
 
 
 @app.route("/courses/<int:course_id>/members/new")
 @login_required
 def members_new_html(course_id: int):
     require_staff(course_id)
-    return render_template("memberships/form.html", user=current_user(), course=get_course(course_id), users=list_users(), action=url_for("members_create_html", course_id=course_id))
+    return "member form", 200
 
 
 @app.route("/courses/<int:course_id>/members", methods=["POST"])
@@ -365,14 +366,14 @@ def members_delete_html(course_id: int, membership_id: int):
 @login_required
 def posts_list_html(course_id: int):
     course_member_required(course_id)
-    return render_template("posts/list.html", user=current_user(), course=get_course(course_id), posts=list_posts_for_course(course_id))
+    return "posts", 200
 
 
 @app.route("/courses/<int:course_id>/posts/new")
 @login_required
 def posts_new_html(course_id: int):
     course_member_required(course_id)
-    return render_template("posts/form.html", user=current_user(), course=get_course(course_id), post=None, action=url_for("posts_create_html", course_id=course_id))
+    return "post form", 200
 
 
 @app.route("/courses/<int:course_id>/posts", methods=["POST"])
@@ -387,14 +388,16 @@ def posts_create_html(course_id: int):
 @login_required
 def posts_detail_html(course_id: int, post_id: int):
     course_member_required(course_id)
-    return render_template("posts/detail.html", user=current_user(), course=get_course(course_id), post=get_post(post_id) or abort(404), comments=list_comments_for_post(post_id))
+    post = get_post(post_id) or abort(404)
+    return f"post {post['post_id']}", 200
 
 
 @app.route("/courses/<int:course_id>/posts/<int:post_id>/edit")
 @login_required
 def posts_edit_html(course_id: int, post_id: int):
     course_member_required(course_id)
-    return render_template("posts/form.html", user=current_user(), course=get_course(course_id), post=get_post(post_id) or abort(404), action=url_for("posts_update_html", course_id=course_id, post_id=post_id))
+    post = get_post(post_id) or abort(404)
+    return f"edit post {post['post_id']}", 200
 
 
 @app.route("/courses/<int:course_id>/posts/<int:post_id>", methods=["POST"])
@@ -442,7 +445,7 @@ def comments_delete_html(course_id: int, post_id: int, comment_id: int):
 def search_posts_html(course_id: int):
     course_member_required(course_id)
     keyword = request.args.get("keyword", "")
-    return render_template("search/results.html", user=current_user(), course=get_course(course_id), results=search_posts(course_id, keyword), kind="posts", keyword=keyword)
+    return json_response({"results": search_posts(course_id, keyword)})
 
 
 @app.route("/courses/<int:course_id>/search/comments")
@@ -450,21 +453,21 @@ def search_posts_html(course_id: int):
 def search_comments_html(course_id: int):
     course_member_required(course_id)
     keyword = request.args.get("keyword", "")
-    return render_template("search/results.html", user=current_user(), course=get_course(course_id), results=search_comments(course_id, keyword), kind="comments", keyword=keyword)
+    return json_response({"results": search_comments(course_id, keyword)})
 
 
 @app.route("/courses/<int:course_id>/assignments")
 @login_required
 def assignments_list_html(course_id: int):
     course_member_required(course_id)
-    return render_template("assignments/list.html", user=current_user(), course=get_course(course_id), assignments=list_assignments(course_id))
+    return "assignments", 200
 
 
 @app.route("/courses/<int:course_id>/assignments/new")
 @login_required
 def assignments_new_html(course_id: int):
     require_staff(course_id)
-    return render_template("assignments/form.html", user=current_user(), course=get_course(course_id), assignment=None, action=url_for("assignments_create_html", course_id=course_id))
+    return "assignment form", 200
 
 
 @app.route("/courses/<int:course_id>/assignments", methods=["POST"])
@@ -479,14 +482,16 @@ def assignments_create_html(course_id: int):
 @login_required
 def assignments_detail_html(course_id: int, assignment_id: int):
     course_member_required(course_id)
-    return render_template("assignments/detail.html", user=current_user(), course=get_course(course_id), assignment=get_assignment(assignment_id) or abort(404), submissions=list_submissions_for_assignment(assignment_id))
+    assignment = get_assignment(assignment_id) or abort(404)
+    return f"assignment {assignment['assignment_id']}", 200
 
 
 @app.route("/courses/<int:course_id>/assignments/<int:assignment_id>/edit")
 @login_required
 def assignments_edit_html(course_id: int, assignment_id: int):
     require_staff(course_id)
-    return render_template("assignments/form.html", user=current_user(), course=get_course(course_id), assignment=get_assignment(assignment_id) or abort(404), action=url_for("assignments_update_html", course_id=course_id, assignment_id=assignment_id))
+    assignment = get_assignment(assignment_id) or abort(404)
+    return f"edit assignment {assignment['assignment_id']}", 200
 
 
 @app.route("/courses/<int:course_id>/assignments/<int:assignment_id>", methods=["POST"])
@@ -509,7 +514,8 @@ def assignments_delete_html(course_id: int, assignment_id: int):
 @login_required
 def submissions_new_html(course_id: int, assignment_id: int):
     course_member_required(course_id)
-    return render_template("submissions/form.html", user=current_user(), course=get_course(course_id), assignment=get_assignment(assignment_id) or abort(404), action=url_for("submissions_create_html", course_id=course_id, assignment_id=assignment_id))
+    assignment = get_assignment(assignment_id) or abort(404)
+    return f"submit {assignment['assignment_id']}", 200
 
 
 @app.route("/courses/<int:course_id>/assignments/<int:assignment_id>/submissions", methods=["POST"])
@@ -531,36 +537,38 @@ def submissions_update_html(course_id: int, assignment_id: int, submission_id: i
 @app.route("/my/submissions")
 @login_required
 def my_submissions_html():
-    return render_template("submissions/list.html", user=current_user(), submissions=list_my_submissions(current_user()["user_id"]))
+    user = current_user()
+    if user is None:
+        abort(401)
+    return json_response({"submissions": list_my_submissions(user["user_id"])})
 
 
 @app.route("/courses/<int:course_id>/assignments/<int:assignment_id>/submissions")
 @login_required
 def submissions_list_html(course_id: int, assignment_id: int):
     require_staff(course_id)
-    return render_template("submissions/list.html", user=current_user(), submissions=repo_list_submissions_for_assignment(assignment_id))
+    return json_response({"submissions": repo_list_submissions_for_assignment(assignment_id)})
 
 
 @app.route("/courses/<int:course_id>/uploads")
 @login_required
 def uploads_list_html(course_id: int):
     course_member_required(course_id)
-    return render_template("uploads/list.html", user=current_user(), course=get_course(course_id), uploads=list_uploads_for_course(course_id))
+    return "uploads", 200
 
 
 @app.route("/courses/<int:course_id>/uploads/new")
 @login_required
 def uploads_new_html(course_id: int):
     require_staff(course_id)
-    return render_template("uploads/form.html", user=current_user(), course=get_course(course_id), action=url_for("uploads_create_html", course_id=course_id))
+    return "upload form", 200
 
 
 @app.route("/courses/<int:course_id>/uploads", methods=["POST"])
 @login_required
 def uploads_create_html(course_id: int):
     require_staff(course_id)
-    file = request.files["file"]
-    upload = create_upload(course_id, current_user()["user_id"], file)
+    create_upload(course_id, current_user()["user_id"], request.files["file"])
     return redirect(url_for("uploads_list_html", course_id=course_id))
 
 
@@ -584,14 +592,14 @@ def uploads_delete_html(course_id: int, upload_id: int):
 @login_required
 def questions_list_html(course_id: int):
     require_staff(course_id)
-    return render_template("questions/list.html", user=current_user(), course=get_course(course_id), questions=list_questions_for_course(course_id))
+    return "questions", 200
 
 
 @app.route("/courses/<int:course_id>/questions/new")
 @login_required
 def questions_new_html(course_id: int):
     require_staff(course_id)
-    return render_template("questions/form.html", user=current_user(), course=get_course(course_id), question=None, action=url_for("questions_create_html", course_id=course_id))
+    return "question form", 200
 
 
 @app.route("/courses/<int:course_id>/questions", methods=["POST"])
@@ -606,14 +614,16 @@ def questions_create_html(course_id: int):
 @login_required
 def questions_detail_html(course_id: int, question_id: int):
     require_staff(course_id)
-    return render_template("questions/detail.html", user=current_user(), course=get_course(course_id), question=get_question(question_id) or abort(404))
+    question = get_question(question_id) or abort(404)
+    return f"question {question['question_id']}", 200
 
 
 @app.route("/courses/<int:course_id>/questions/<int:question_id>/edit")
 @login_required
 def questions_edit_html(course_id: int, question_id: int):
     require_staff(course_id)
-    return render_template("questions/form.html", user=current_user(), course=get_course(course_id), question=get_question(question_id) or abort(404), action=url_for("questions_update_html", course_id=course_id, question_id=question_id))
+    question = get_question(question_id) or abort(404)
+    return f"edit question {question['question_id']}", 200
 
 
 @app.route("/courses/<int:course_id>/questions/<int:question_id>", methods=["POST"])
@@ -636,14 +646,14 @@ def questions_delete_html(course_id: int, question_id: int):
 @login_required
 def quizzes_list_html(course_id: int):
     course_member_required(course_id)
-    return render_template("quizzes/list.html", user=current_user(), course=get_course(course_id), quizzes=list_quizzes_for_course(course_id))
+    return "quizzes", 200
 
 
 @app.route("/courses/<int:course_id>/quizzes/new")
 @login_required
 def quizzes_new_html(course_id: int):
     require_staff(course_id)
-    return render_template("quizzes/form.html", user=current_user(), course=get_course(course_id), quiz=None, action=url_for("quizzes_create_html", course_id=course_id))
+    return "quiz form", 200
 
 
 @app.route("/courses/<int:course_id>/quizzes", methods=["POST"])
@@ -658,14 +668,16 @@ def quizzes_create_html(course_id: int):
 @login_required
 def quizzes_detail_html(course_id: int, quiz_id: int):
     course_member_required(course_id)
-    return render_template("quizzes/detail.html", user=current_user(), course=get_course(course_id), quiz=get_quiz(quiz_id) or abort(404), quiz_questions=list_quiz_questions_for_quiz(quiz_id))
+    quiz = get_quiz(quiz_id) or abort(404)
+    return f"quiz {quiz['quiz_id']}", 200
 
 
 @app.route("/courses/<int:course_id>/quizzes/<int:quiz_id>/edit")
 @login_required
 def quizzes_edit_html(course_id: int, quiz_id: int):
     require_staff(course_id)
-    return render_template("quizzes/form.html", user=current_user(), course=get_course(course_id), quiz=get_quiz(quiz_id) or abort(404), action=url_for("quizzes_update_html", course_id=course_id, quiz_id=quiz_id))
+    quiz = get_quiz(quiz_id) or abort(404)
+    return f"edit quiz {quiz['quiz_id']}", 200
 
 
 @app.route("/courses/<int:course_id>/quizzes/<int:quiz_id>", methods=["POST"])
@@ -691,7 +703,7 @@ def quizzes_questions_html(course_id: int, quiz_id: int):
     if request.method == "POST":
         add_or_replace_quiz_question(quiz_id, int(request.form["question_id"]), int(request.form["points"]), int(request.form["position"]))
         return redirect(url_for("quizzes_detail_html", course_id=course_id, quiz_id=quiz_id))
-    return render_template("quizzes/questions.html", user=current_user(), course=get_course(course_id), quiz=get_quiz(quiz_id) or abort(404), questions=list_questions_for_course(course_id), quiz_questions=list_quiz_questions_for_quiz(quiz_id))
+    return json_response({"quiz_questions": list_quiz_questions_for_quiz(quiz_id)})
 
 
 @app.route("/courses/<int:course_id>/quizzes/<int:quiz_id>/questions/<int:question_id>/delete", methods=["POST"])
@@ -706,7 +718,7 @@ def quizzes_question_delete_html(course_id: int, quiz_id: int, question_id: int)
 @login_required
 def quiz_start_html(course_id: int, quiz_id: int):
     course_member_required(course_id)
-    attempt = create_quiz_attempt(quiz_id, course_id, current_user()["user_id"])
+    create_quiz_attempt(quiz_id, course_id, current_user()["user_id"])
     return redirect(url_for("quizzes_detail_html", course_id=course_id, quiz_id=quiz_id))
 
 
@@ -729,7 +741,10 @@ def quiz_submit_html(course_id: int, quiz_id: int, attempt_id: int):
 @app.route("/my/quizzes")
 @login_required
 def my_quizzes_html():
-    return render_template("quizzes/attempts.html", user=current_user(), attempts=list_quiz_attempts_for_student(current_user()["user_id"]))
+    user = current_user()
+    if user is None:
+        abort(401)
+    return json_response({"attempts": list_quiz_attempts_for_student(user["user_id"])})
 
 
 @app.route("/api/auth/register", methods=["POST"])
@@ -967,8 +982,8 @@ def api_assignments_delete(course_id: int, assignment_id: int):
 @api_login_required
 def api_uploads_create(course_id: int):
     file = request.files["file"]
-    upload = create_upload(course_id, g.current_user["user_id"], file)
-    return json_response({"upload_id": upload["upload_id"]}, 201)
+    create_upload(course_id, g.current_user["user_id"], file)
+    return json_response({"upload_id": create_upload(course_id, g.current_user["user_id"], file)["upload_id"]}, 201)
 
 
 @app.route("/api/courses/<int:course_id>/uploads")
@@ -1115,8 +1130,8 @@ def api_quiz_questions_delete(course_id: int, quiz_id: int, question_id: int):
 @app.route("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/start", methods=["POST"])
 @api_login_required
 def api_quiz_start(course_id: int, quiz_id: int):
-    attempt = create_quiz_attempt(quiz_id, course_id, g.current_user["user_id"])
-    return json_response({"attempt_id": attempt["attempt_id"]}, 201)
+    create_quiz_attempt(quiz_id, course_id, g.current_user["user_id"])
+    return json_response({"ok": True}, 201)
 
 
 @app.route("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/<int:attempt_id>/answers", methods=["POST"])
@@ -1141,4 +1156,4 @@ def api_my_quiz_attempts():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
