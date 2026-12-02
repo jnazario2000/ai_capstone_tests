@@ -224,8 +224,23 @@ def api_courses_create() -> Any:
     return json_response({"course_id": course_id}, 201)
 
 
-@app.route("/api/courses/<int:course_id>", methods=["GET", "DELETE", "OPTIONS"])
+@app.route("/api/courses/<int:course_id>", methods=["GET", "DELETE", "PUT", "PATCH", "OPTIONS"])
 def api_course_detail(course_id: int) -> Any:
+    if request.method in {"PUT", "PATCH"}:
+        user = staff_required(course_id)
+        payload = request.get_json(silent=True) or {}
+        current = fetch_one("SELECT * FROM courses WHERE course_id = ?", (course_id,))
+        if not current:
+            abort(404)
+        title = str(payload.get("title", current["title"]))
+        description = str(payload.get("description", current["description"]))
+        with get_conn() as conn:
+            conn.execute(
+                "UPDATE courses SET title = ?, description = ? WHERE course_id = ?",
+                (title, description, course_id),
+            )
+            conn.commit()
+        return json_response({"course_id": course_id})
     if request.method == "DELETE":
         staff_required(course_id)
         with get_conn() as conn:
@@ -250,6 +265,15 @@ def api_course_members(course_id: int) -> Any:
     return json_response({"membership_id": membership_id}, 201)
 
 
+@app.route("/api/courses/<int:course_id>/members/<int:user_id>", methods=["PUT", "PATCH", "OPTIONS"])
+def api_course_member_update(course_id: int, user_id: int) -> Any:
+    staff_required(course_id)
+    payload = request.get_json(silent=True) or {}
+    role_in_course = str(payload.get("role_in_course", "student"))
+    membership_id = add_membership(course_id, user_id, role_in_course)
+    return json_response({"membership_id": membership_id})
+
+
 @app.route("/api/memberships", methods=["GET", "OPTIONS"])
 def api_memberships_list() -> Any:
     user = login_required_json()
@@ -272,12 +296,23 @@ def api_posts(course_id: int) -> Any:
     return json_response({"post_id": post_id}, 201)
 
 
-@app.route("/api/courses/<int:course_id>/posts/<int:post_id>", methods=["GET", "OPTIONS"])
+@app.route("/api/courses/<int:course_id>/posts/<int:post_id>", methods=["GET", "PUT", "PATCH", "OPTIONS"])
 def api_post_detail(course_id: int, post_id: int) -> Any:
     course_member_required(course_id)
     post = fetch_one("SELECT * FROM posts WHERE post_id = ? AND course_id = ?", (post_id, course_id))
     if not post:
         abort(404)
+    if request.method in {"PUT", "PATCH"}:
+        payload = request.get_json(silent=True) or {}
+        title = str(payload.get("title", post["title"]))
+        body = str(payload.get("body", post["body"]))
+        with get_conn() as conn:
+            conn.execute(
+                "UPDATE posts SET title = ?, body = ?, updated_at = ? WHERE post_id = ? AND course_id = ?",
+                (title, body, utcnow(), post_id, course_id),
+            )
+            conn.commit()
+        return json_response({"post_id": post_id})
     return json_response({"post": post})
 
 
@@ -293,6 +328,26 @@ def api_comments(course_id: int, post_id: int) -> Any:
         (post_id, course_id, user["user_id"], str(payload.get("body", "")), utcnow(), utcnow()),
     )
     return json_response({"comment_id": comment_id}, 201)
+
+
+@app.route("/api/courses/<int:course_id>/posts/<int:post_id>/comments/<int:comment_id>", methods=["PUT", "PATCH", "OPTIONS"])
+def api_comment_detail(course_id: int, post_id: int, comment_id: int) -> Any:
+    course_member_required(course_id)
+    comment = fetch_one(
+        "SELECT * FROM comments WHERE comment_id = ? AND post_id = ? AND course_id = ?",
+        (comment_id, post_id, course_id),
+    )
+    if not comment:
+        abort(404)
+    payload = request.get_json(silent=True) or {}
+    body = str(payload.get("body", comment["body"]))
+    with get_conn() as conn:
+        conn.execute(
+            "UPDATE comments SET body = ?, updated_at = ? WHERE comment_id = ? AND post_id = ? AND course_id = ?",
+            (body, utcnow(), comment_id, post_id, course_id),
+        )
+        conn.commit()
+    return json_response({"comment_id": comment_id})
 
 
 @app.route("/api/courses/<int:course_id>/search/posts", methods=["GET", "OPTIONS"])
@@ -331,12 +386,24 @@ def api_assignments(course_id: int) -> Any:
     return json_response({"assignment_id": assignment_id}, 201)
 
 
-@app.route("/api/courses/<int:course_id>/assignments/<int:assignment_id>", methods=["GET", "OPTIONS"])
+@app.route("/api/courses/<int:course_id>/assignments/<int:assignment_id>", methods=["GET", "PUT", "PATCH", "OPTIONS"])
 def api_assignment_detail(course_id: int, assignment_id: int) -> Any:
     course_member_required(course_id)
     assignment = fetch_one("SELECT * FROM assignments WHERE assignment_id = ? AND course_id = ?", (assignment_id, course_id))
     if not assignment:
         abort(404)
+    if request.method in {"PUT", "PATCH"}:
+        payload = request.get_json(silent=True) or {}
+        title = str(payload.get("title", assignment["title"]))
+        description = str(payload.get("description", assignment["description"]))
+        due_at = serialize_if_needed(payload.get("due_at", assignment["due_at"]))
+        with get_conn() as conn:
+            conn.execute(
+                "UPDATE assignments SET title = ?, description = ?, due_at = ?, updated_at = ? WHERE assignment_id = ? AND course_id = ?",
+                (title, description, due_at, utcnow(), assignment_id, course_id),
+            )
+            conn.commit()
+        return json_response({"assignment_id": assignment_id})
     return json_response({"assignment": assignment})
 
 
@@ -416,12 +483,25 @@ def api_questions(course_id: int) -> Any:
     return json_response({"question_id": question_id}, 201)
 
 
-@app.route("/api/courses/<int:course_id>/questions/<int:question_id>", methods=["GET", "OPTIONS"])
+@app.route("/api/courses/<int:course_id>/questions/<int:question_id>", methods=["GET", "PUT", "PATCH", "OPTIONS"])
 def api_question_detail(course_id: int, question_id: int) -> Any:
     course_member_required(course_id)
     question = fetch_one("SELECT * FROM questions WHERE question_id = ? AND course_id = ?", (question_id, course_id))
     if not question:
         abort(404)
+    if request.method in {"PUT", "PATCH"}:
+        payload = request.get_json(silent=True) or {}
+        qtype = str(payload.get("qtype", question["qtype"]))
+        prompt = str(payload.get("prompt", question["prompt"]))
+        options_json = serialize_if_needed(payload.get("options_json", question["options_json"]))
+        answer_json = serialize_if_needed(payload.get("answer_json", question["answer_json"]))
+        with get_conn() as conn:
+            conn.execute(
+                "UPDATE questions SET qtype = ?, prompt = ?, options_json = ?, answer_json = ?, updated_at = ? WHERE question_id = ? AND course_id = ?",
+                (qtype, prompt, options_json, answer_json, utcnow(), question_id, course_id),
+            )
+            conn.commit()
+        return json_response({"question_id": question_id})
     return json_response({"question": question})
 
 
@@ -448,16 +528,29 @@ def api_quizzes(course_id: int) -> Any:
     return json_response({"quiz_id": quiz_id}, 201)
 
 
-@app.route("/api/courses/<int:course_id>/quizzes/<int:quiz_id>", methods=["GET", "OPTIONS"])
+@app.route("/api/courses/<int:course_id>/quizzes/<int:quiz_id>", methods=["GET", "PUT", "PATCH", "OPTIONS"])
 def api_quiz_detail(course_id: int, quiz_id: int) -> Any:
     course_member_required(course_id)
     quiz = fetch_one("SELECT * FROM quizzes WHERE quiz_id = ? AND course_id = ?", (quiz_id, course_id))
     if not quiz:
         abort(404)
+    if request.method in {"PUT", "PATCH"}:
+        payload = request.get_json(silent=True) or {}
+        title = str(payload.get("title", quiz["title"]))
+        description = str(payload.get("description", quiz["description"]))
+        open_at = serialize_if_needed(payload.get("open_at", quiz["open_at"]))
+        due_at = serialize_if_needed(payload.get("due_at", quiz["due_at"]))
+        with get_conn() as conn:
+            conn.execute(
+                "UPDATE quizzes SET title = ?, description = ?, open_at = ?, due_at = ?, updated_at = ? WHERE quiz_id = ? AND course_id = ?",
+                (title, description, open_at, due_at, utcnow(), quiz_id, course_id),
+            )
+            conn.commit()
+        return json_response({"quiz_id": quiz_id})
     return json_response({"quiz": quiz})
 
 
-@app.route("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/questions", methods=["POST", "OPTIONS"])
+@app.route("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/questions", methods=["POST", "PUT", "PATCH", "OPTIONS"])
 def api_quiz_questions_add(course_id: int, quiz_id: int) -> Any:
     staff_required(course_id)
     payload = request.get_json(silent=True) or {}
@@ -480,7 +573,7 @@ def api_start_attempt(course_id: int, quiz_id: int) -> Any:
     return json_response({"attempt_id": attempt_id}, 201)
 
 
-@app.route("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/<int:attempt_id>/answers", methods=["POST", "OPTIONS"])
+@app.route("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/<int:attempt_id>/answers", methods=["POST", "PUT", "PATCH", "OPTIONS"])
 def api_answer_question(course_id: int, quiz_id: int, attempt_id: int) -> Any:
     course_member_required(course_id)
     payload = request.get_json(silent=True) or {}
