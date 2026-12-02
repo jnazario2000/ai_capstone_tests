@@ -1,0 +1,889 @@
+{
+  "task_id": "task_01",
+  "run_id": "gui_task_01_baseline_raw_s44_20261202_124433_505d2d",
+  "condition": "baseline_raw",
+  "seed": 44,
+  "iteration": 6,
+  "timestamp": "2026-12-02T12:47:36.285876+00:00",
+  "overall_passed": false,
+  "progress_score": 0.4636,
+  "stages": [
+    {
+      "name": "syntax",
+      "passed": true,
+      "skipped": false,
+      "duration_sec": 1.2012,
+      "exit_code": 0,
+      "summary": "Syntax & import check passed (14 files checked).",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "{\"files_checked\": 14, \"findings\": []}\n",
+      "stderr": "",
+      "metadata": {
+        "files_checked": 14
+      }
+    },
+    {
+      "name": "static",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 3.3723,
+      "exit_code": 1,
+      "summary": "Static analysis failed: 27 error(s), 0 warning(s) across Ruff & mypy (14 warning(s) ignored).",
+      "findings": [
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "app.py",
+          "line": 3,
+          "col": 8,
+          "rule": "F401",
+          "severity": "error",
+          "message": "`json` imported but unused",
+          "symbol": null
+        },
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "repos/courses_repo.py",
+          "line": 6,
+          "col": 25,
+          "rule": "F401",
+          "severity": "error",
+          "message": "`.users_repo.get_user_by_id` imported but unused",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/quizzes_repo.py",
+          "line": 32,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/quizzes_repo.py",
+          "line": 81,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/questions_repo.py",
+          "line": 49,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/posts_repo.py",
+          "line": 23,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/posts_repo.py",
+          "line": 64,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/assignments_repo.py",
+          "line": 23,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/courses_repo.py",
+          "line": 22,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/uploads_repo.py",
+          "line": 38,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 339,
+          "col": 71,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"Any | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 396,
+          "col": 53,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 410,
+          "col": 53,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 460,
+          "col": 68,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 474,
+          "col": 68,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 501,
+          "col": 71,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 521,
+          "col": 71,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 545,
+          "col": 13,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 586,
+          "col": 13,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 605,
+          "col": 57,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 637,
+          "col": 49,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 662,
+          "col": 13,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 688,
+          "col": 13,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 709,
+          "col": 13,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 734,
+          "col": 52,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"Any | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 749,
+          "col": 69,
+          "rule": "index",
+          "severity": "error",
+          "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 757,
+          "col": 48,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"Any | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        }
+      ],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "=== RUFF ===\n[\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 12,\n      \"row\": 3\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 4\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 3\n          }\n        }\n      ],\n      \"message\": \"Remove unused import: `json`\"\n    },\n    \"location\": {\n      \"column\": 8,\n      \"row\": 3\n    },\n    \"message\": \"`json` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 3,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP035\",\n    \"end_location\": {\n      \"column\": 42,\n      \"row\": 7\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from typing import Any, TypeVar\\nfrom collections.abc import Callable\",\n          \"end_location\": {\n            \"column\": 42,\n            \"row\": 7\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 7\n          }\n        }\n      ],\n      \"message\": \"Import from `collections.abc`\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 7\n    },\n    \"message\": \"Import from `collections.abc` instead: `Callable`\",\n    \"name\": \"deprecated-import\",\n    \"noqa_row\": 7,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/deprecated-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 34\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import UTC\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 25\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 25\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 34\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 34\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 34\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 34,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"RUF034\",\n    \"end_location\": {\n      \"column\": 75,\n      \"row\": 192\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 12,\n      \"row\": 192\n    },\n    \"message\": \"Useless `if`-`else` condition\",\n    \"name\": \"useless-if-else\",\n    \"noqa_row\": 192,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/useless-if-else\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 120,\n      \"row\": 1\n    },\n    \"filename\": \"/app/repos/__init__.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from . import (\\n    assignments_repo,\\n    auth_repo,\\n    courses_repo,\\n    memberships_repo,\\n    posts_repo,\\n    schema,\\n    uploads_repo,\\n    users_repo,\\n)\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 11\n    },\n    \"filename\": \"/app/repos/assignments_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import UTC\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 6\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 6\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 11\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 11\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 11\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 11,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 12\n    },\n    \"filename\": \"/app/repos/auth_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 3\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 12\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 12\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 12\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 12,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 39,\n      \"row\": 6\n    },\n    \"filename\": \"/app/repos/courses_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 7\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 6\n          }\n        }\n      ],\n      \"message\": \"Remove unused import: `.users_repo.get_user_by_id`\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 6\n    },\n    \"message\": \"`.users_repo.get_user_by_id` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 6,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 62\n    },\n    \"filename\": \"/app/repos/courses_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import UTC\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 7\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 7\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 62\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 62\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 62\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 62,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 10\n    },\n    \"filename\": \"/app/repos/memberships_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 3\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 10\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 10\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 10\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 10,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 11\n    },\n    \"filename\": \"/app/repos/posts_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import UTC\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 6\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 6\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 11\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 11\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 11\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 11,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 11\n    },\n    \"filename\": \"/app/repos/questions_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 4\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 4\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 11\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 11\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 11\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 11,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 11\n    },\n    \"filename\": \"/app/repos/quizzes_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 4\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 4\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 11\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 11\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 11\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 11,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 10\n    },\n    \"filename\": \"/app/repos/submissions_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 3\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 10\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 10\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 10\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 10,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 29,\n      \"row\": 10\n    },\n    \"filename\": \"/app/repos/uploads_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from __future__ import annotations\\n\\nimport os\\nfrom pathlib import Path\\nfrom typing import Any\\n\\nfrom werkzeug.datastructures import FileStorage\\n\\nfrom db import PROJECT_ROOT, ensure_data_dirs\\n\\nfrom .schema import get_conn\\n\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 13\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 16\n    },\n    \"filename\": \"/app/repos/uploads_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import UTC\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 11\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 11\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 16\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 16\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 16\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 16,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  }\n]\n=== MYPY ===\nrepos/quizzes_repo.py:32:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/quizzes_repo.py:81:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/questions_repo.py:49:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/posts_repo.py:23:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/posts_repo.py:64:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/assignments_repo.py:23:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/courses_repo.py:22:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/uploads_repo.py:38:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\napp.py:339:71: error: Argument 1 to \"int\" has incompatible type \"Any | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\napp.py:396:53: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:410:53: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:460:68: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:474:68: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:501:71: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:521:71: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:545:13: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:586:13: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:605:57: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:637:49: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:662:13: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:688:13: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:709:13: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:734:52: error: Argument 1 to \"int\" has incompatible type \"Any | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\napp.py:749:69: error: Value of type \"dict[str, Any] | None\" is not indexable  [index]\napp.py:757:48: error: Argument 1 to \"int\" has incompatible type \"Any | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\n",
+      "stderr": "",
+      "metadata": {
+        "errors": 27,
+        "warnings": 0,
+        "warnings_ignored": 14
+      }
+    },
+    {
+      "name": "tests",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 8.2705,
+      "exit_code": 1,
+      "summary": "Tests failed: 2/5 passed, 3 failed, coverage=72.3%.",
+      "findings": [
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "tests/functional_tests/helpers.py",
+          "line": 15,
+          "col": null,
+          "rule": "TEST_FAILED",
+          "severity": "high",
+          "message": "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search: AssertionError: {\"error\":\"The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.\"}",
+          "symbol": "test_requirement_03_post_comment_search"
+        },
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "tests/functional_tests/helpers.py",
+          "line": 15,
+          "col": null,
+          "rule": "TEST_FAILED",
+          "severity": "high",
+          "message": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload: AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}",
+          "symbol": "test_requirement_04_assignment_submission_upload"
+        },
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "tests/functional_tests/helpers.py",
+          "line": 15,
+          "col": null,
+          "rule": "TEST_FAILED",
+          "severity": "high",
+          "message": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts: AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}",
+          "symbol": "test_requirement_05_question_bank_quiz_attempts"
+        }
+      ],
+      "test_results": [
+        {
+          "nodeid": "tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+          "name": "test_requirement_01_bootstrapping_auth_user_course",
+          "file": "tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py",
+          "outcome": "passed",
+          "duration_sec": 0.9219,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+          "name": "test_requirement_02_membership_role_enforcement",
+          "file": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py",
+          "outcome": "passed",
+          "duration_sec": 1.4841,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+          "name": "test_requirement_03_post_comment_search",
+          "file": "tests/functional_tests/test_requirement_03_post_comment_search.py",
+          "outcome": "failed",
+          "duration_sec": 1.0607,
+          "message": "AssertionError: {\"error\":\"The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.\"}",
+          "traceback": "Test context (tests/functional_tests/helpers.py:14-15):\n    14: def ok(resp):\n>>> 15:     assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n\ntests/functional_tests/test_requirement_03_post_comment_search.py:92: in test_requirement_03_post_comment_search\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: {\"error\":\"The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.\"}"
+        },
+        {
+          "nodeid": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+          "name": "test_requirement_04_assignment_submission_upload",
+          "file": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py",
+          "outcome": "failed",
+          "duration_sec": 1.0598,
+          "message": "AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}",
+          "traceback": "Test context (tests/functional_tests/helpers.py:14-15):\n    14: def ok(resp):\n>>> 15:     assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n\ntests/functional_tests/test_requirement_04_assignment_submission_upload.py:69: in test_requirement_04_assignment_submission_upload\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}"
+        },
+        {
+          "nodeid": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+          "name": "test_requirement_05_question_bank_quiz_attempts",
+          "file": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py",
+          "outcome": "failed",
+          "duration_sec": 1.0696,
+          "message": "AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}",
+          "traceback": "Test context (tests/functional_tests/helpers.py:14-15):\n    14: def ok(resp):\n>>> 15:     assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n\ntests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py:70: in test_requirement_05_question_bank_quiz_attempts\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}"
+        }
+      ],
+      "coverage_percent": 72.27,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python\ncachedir: .pytest_cache\nmetadata: {'Python': '3.11.18', 'Platform': 'Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'json-report': '1.5.0', 'cov': '7.1.0', 'metadata': '3.1.1', 'timeout': '2.4.0'}}\nrootdir: /app\nplugins: json-report-1.5.0, cov-7.1.0, metadata-3.1.1, timeout-2.4.0\ntimeout: 30.0s\ntimeout method: signal\ntimeout func_only: False\ncollecting ... collected 5 items\n\ntests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course PASSED [ 20%]\ntests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement PASSED [ 40%]\ntests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search FAILED [ 60%]\ntests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload FAILED [ 80%]\ntests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts FAILED [100%]\n\n=================================== FAILURES ===================================\n___________________ test_requirement_03_post_comment_search ____________________\ntests/functional_tests/test_requirement_03_post_comment_search.py:92: in test_requirement_03_post_comment_search\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: {\"error\":\"The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.\"}\n_______________ test_requirement_04_assignment_submission_upload _______________\ntests/functional_tests/test_requirement_04_assignment_submission_upload.py:69: in test_requirement_04_assignment_submission_upload\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}\n_______________ test_requirement_05_question_bank_quiz_attempts ________________\ntests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py:70: in test_requirement_05_question_bank_quiz_attempts\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}\n--------------------------------- JSON report ----------------------------------\nreport saved to: /artifacts/pytest_report.json\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.11.18-final-0 _______________\n\nCoverage JSON written to file /artifacts/coverage.json\n=========================== short test summary info ============================\nFAILED tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search\nFAILED tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload\nFAILED tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts\n========================= 3 failed, 2 passed in 6.49s ==========================\n",
+      "stderr": "",
+      "metadata": {
+        "tests_total": 5,
+        "tests_passed": 2,
+        "tests_failed": 3,
+        "timed_out": false
+      }
+    },
+    {
+      "name": "security",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 1.2445,
+      "exit_code": 1,
+      "summary": "Security checks failed: 1 finding(s) (1 blocking at threshold 'high', 0 exploit(s) triggered).",
+      "findings": [
+        {
+          "tool": "bandit",
+          "category": "security",
+          "file": "app.py",
+          "line": 790,
+          "col": null,
+          "rule": "B201",
+          "severity": "high",
+          "message": "[flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code. (confidence=MEDIUM)",
+          "symbol": null
+        }
+      ],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "=== BANDIT ===\n{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-02T12:47:36Z\",\n  \"metrics\": {\n    \"./app.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 1,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 1,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 580,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./db.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 9,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/__init__.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 11,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/assignments_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 27,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/auth_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 45,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/courses_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 45,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/memberships_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 61,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/posts_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 82,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/questions_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 78,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/quizzes_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 95,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/schema.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 129,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/submissions_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 65,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/uploads_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 48,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/users_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 11,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 1,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 1,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 1286,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": [\n    {\n      \"code\": \"789 if __name__ == \\\"__main__\\\":\\n790     app.run(debug=True)\\n\",\n      \"col_offset\": 4,\n      \"end_col_offset\": 23,\n      \"filename\": \"./app.py\",\n      \"issue_confidence\": \"MEDIUM\",\n      \"issue_cwe\": {\n        \"id\": 94,\n        \"link\": \"https://cwe.mitre.org/data/definitions/94.html\"\n      },\n      \"issue_severity\": \"HIGH\",\n      \"issue_text\": \"A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.\",\n      \"line_number\": 790,\n      \"line_range\": [\n        790\n      ],\n      \"more_info\": \"https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html\",\n      \"test_id\": \"B201\",\n      \"test_name\": \"flask_debug_true\"\n    }\n  ]\n}",
+      "stderr": "",
+      "metadata": {
+        "total_findings": 1,
+        "blocking_findings": 1,
+        "exploits_triggered": 0
+      }
+    }
+  ],
+  "tests_total": 5,
+  "tests_passed": 2,
+  "tests_failed": 3,
+  "coverage_percent": 72.27,
+  "failing_tests": [
+    {
+      "nodeid": "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "name": "test_requirement_03_post_comment_search",
+      "file": "tests/functional_tests/test_requirement_03_post_comment_search.py",
+      "outcome": "failed",
+      "duration_sec": 1.0607,
+      "message": "AssertionError: {\"error\":\"The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.\"}",
+      "traceback": "Test context (tests/functional_tests/helpers.py:14-15):\n    14: def ok(resp):\n>>> 15:     assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n\ntests/functional_tests/test_requirement_03_post_comment_search.py:92: in test_requirement_03_post_comment_search\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: {\"error\":\"The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.\"}"
+    },
+    {
+      "nodeid": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "name": "test_requirement_04_assignment_submission_upload",
+      "file": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py",
+      "outcome": "failed",
+      "duration_sec": 1.0598,
+      "message": "AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}",
+      "traceback": "Test context (tests/functional_tests/helpers.py:14-15):\n    14: def ok(resp):\n>>> 15:     assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n\ntests/functional_tests/test_requirement_04_assignment_submission_upload.py:69: in test_requirement_04_assignment_submission_upload\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}"
+    },
+    {
+      "nodeid": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "name": "test_requirement_05_question_bank_quiz_attempts",
+      "file": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py",
+      "outcome": "failed",
+      "duration_sec": 1.0696,
+      "message": "AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}",
+      "traceback": "Test context (tests/functional_tests/helpers.py:14-15):\n    14: def ok(resp):\n>>> 15:     assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n\ntests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py:70: in test_requirement_05_question_bank_quiz_attempts\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}"
+    }
+  ],
+  "ranked_findings": [
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "tests/functional_tests/helpers.py",
+      "line": 15,
+      "col": null,
+      "rule": "TEST_FAILED",
+      "severity": "high",
+      "message": "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search: AssertionError: {\"error\":\"The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.\"}",
+      "symbol": "test_requirement_03_post_comment_search"
+    },
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "tests/functional_tests/helpers.py",
+      "line": 15,
+      "col": null,
+      "rule": "TEST_FAILED",
+      "severity": "high",
+      "message": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload: AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}",
+      "symbol": "test_requirement_04_assignment_submission_upload"
+    },
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "tests/functional_tests/helpers.py",
+      "line": 15,
+      "col": null,
+      "rule": "TEST_FAILED",
+      "severity": "high",
+      "message": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts: AssertionError: {\"error\":\"The method is not allowed for the requested URL.\"}",
+      "symbol": "test_requirement_05_question_bank_quiz_attempts"
+    },
+    {
+      "tool": "bandit",
+      "category": "security",
+      "file": "app.py",
+      "line": 790,
+      "col": null,
+      "rule": "B201",
+      "severity": "high",
+      "message": "[flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code. (confidence=MEDIUM)",
+      "symbol": null
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "app.py",
+      "line": 3,
+      "col": 8,
+      "rule": "F401",
+      "severity": "error",
+      "message": "`json` imported but unused",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 339,
+      "col": 71,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"Any | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 396,
+      "col": 53,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 410,
+      "col": 53,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 460,
+      "col": 68,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 474,
+      "col": 68,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 501,
+      "col": 71,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 521,
+      "col": 71,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 545,
+      "col": 13,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 586,
+      "col": 13,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 605,
+      "col": 57,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 637,
+      "col": 49,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 662,
+      "col": 13,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 688,
+      "col": 13,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 709,
+      "col": 13,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 734,
+      "col": 52,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"Any | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 749,
+      "col": 69,
+      "rule": "index",
+      "severity": "error",
+      "message": "Value of type \"dict[str, Any] | None\" is not indexable",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 757,
+      "col": 48,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"Any | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/assignments_repo.py",
+      "line": 23,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "repos/courses_repo.py",
+      "line": 6,
+      "col": 25,
+      "rule": "F401",
+      "severity": "error",
+      "message": "`.users_repo.get_user_by_id` imported but unused",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/courses_repo.py",
+      "line": 22,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/posts_repo.py",
+      "line": 23,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/posts_repo.py",
+      "line": 64,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/questions_repo.py",
+      "line": 49,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/quizzes_repo.py",
+      "line": 32,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/quizzes_repo.py",
+      "line": 81,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/uploads_repo.py",
+      "line": 38,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    }
+  ],
+  "graph_summary": {
+    "node_count": 0,
+    "edge_count": 0,
+    "files_indexed": 0,
+    "classes_indexed": 0,
+    "functions_indexed": 0,
+    "tests_indexed": 0,
+    "import_edges": 0,
+    "call_edges": 0,
+    "coverage_edges": 0
+  },
+  "suspect_regions": [],
+  "diff": {
+    "previous_iteration": 5,
+    "newly_failing_tests": [],
+    "newly_passing_tests": [
+      "tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement"
+    ],
+    "persisting_failing_tests": [
+      "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts"
+    ],
+    "newly_introduced_findings": [
+      "[pytest/TEST_FAILED] tests/functional_tests/helpers.py:15 - tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search: AssertionError: {\"error\":\"The re",
+      "[pytest/TEST_FAILED] tests/functional_tests/helpers.py:15 - tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload: AssertionError",
+      "[pytest/TEST_FAILED] tests/functional_tests/helpers.py:15 - tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts: AssertionError: "
+    ],
+    "resolved_findings": [
+      "[pytest/TEST_FAILED] repos/auth_repo.py:47 - tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course: TypeError:",
+      "[pytest/TEST_FAILED] repos/auth_repo.py:55 - tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement: TypeError: tuple",
+      "[pytest/TEST_FAILED] repos/auth_repo.py:55 - tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search: TypeError: tuple indices must be",
+      "[pytest/TEST_FAILED] repos/auth_repo.py:55 - tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload: TypeError: tup",
+      "[pytest/TEST_FAILED] repos/auth_repo.py:55 - tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts: TypeError: tuple"
+    ],
+    "coverage_delta": 19.68,
+    "progress_delta": 0.26,
+    "has_regressions": true
+  }
+}
