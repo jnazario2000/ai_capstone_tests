@@ -1,4 +1,4 @@
-# Verification Report - Iteration 04
+# Verification Report - Iteration 05
 
 - **Task**: `task_01`
 - **Run ID**: `gui_task_01_baseline_raw_s42_20261202_121520_ae8cf8` | **Condition**: `baseline_raw` | **Seed**: `42`
@@ -9,18 +9,14 @@
 - **Total Findings**: `9`
 
 ## 1. Verification Stages
-- **SYNTAX** [PASS] (0.99s): Syntax & import check passed (5 files checked).
-- **STATIC** [FAIL] (2.93s): Static analysis failed: 3 error(s), 0 warning(s) across Ruff & mypy (5 warning(s) ignored).
-- **TESTS** [FAIL] (3.78s): Tests failed: 0/5 passed, 5 failed, coverage=69.0%.
-- **SECURITY** [FAIL] (0.99s): Security checks failed: 1 finding(s) (1 blocking at threshold 'high', 0 exploit(s) triggered).
+- **SYNTAX** [PASS] (1.00s): Syntax & import check passed (5 files checked).
+- **STATIC** [FAIL] (2.95s): Static analysis failed: 3 error(s), 0 warning(s) across Ruff & mypy (5 warning(s) ignored).
+- **TESTS** [FAIL] (3.80s): Tests failed: 0/5 passed, 5 failed, coverage=69.0%.
+- **SECURITY** [FAIL] (1.08s): Security checks failed: 1 finding(s) (1 blocking at threshold 'high', 0 exploit(s) triggered).
 
-## 2. Diff vs. Iteration 03
-- **Has Regressions**: `True` | **Progress Delta**: `+0.0000`
-- **Coverage Delta**: `-1.70%`
-- **Newly Introduced Findings (2)**:
-  - [bandit/B201] app.py:517 - [flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary
-  - [mypy/return-value] app.py:64 - Incompatible return value type (got "tuple[Response, int]", expected "dict[str, Any] | Response")
-- **Resolved Findings**: `2`
+## 2. Diff vs. Iteration 04
+- **Has Regressions**: `False` | **Progress Delta**: `+0.0000`
+- **Coverage Delta**: `+0.00%`
 
 ## 3. Failing Tests & Tracebacks
 ### `tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course` [FAILED] (0.16s)
@@ -59,7 +55,7 @@ E   <title>404 Not Found</title>
 E   <h1>Not Found</h1>
 E   <p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
 ```
-### `tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search` [FAILED] (0.23s)
+### `tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search` [FAILED] (0.24s)
 - Summary: AssertionError: <!doctype html>
 ```text
 Test context (tests/functional_tests/helpers.py:14-15):

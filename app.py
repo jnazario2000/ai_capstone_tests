@@ -141,7 +141,7 @@ def serialize_if_needed(value: Any) -> str | None:
     return json.dumps(value)
 
 
-@app.route("/", methods=["GET", "HEAD", "POST", "OPTIONS"])
+@app.route("/", methods=["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"])
 def index() -> Any:
     return json_response({"ok": True})
 
