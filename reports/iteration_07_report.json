@@ -1,0 +1,376 @@
+{
+  "task_id": "task_01",
+  "run_id": "gui_task_01_baseline_raw_s42_20261202_121520_ae8cf8",
+  "condition": "baseline_raw",
+  "seed": 42,
+  "iteration": 7,
+  "timestamp": "2026-12-02T12:22:14.453828+00:00",
+  "overall_passed": false,
+  "progress_score": 0.48,
+  "stages": [
+    {
+      "name": "syntax",
+      "passed": true,
+      "skipped": false,
+      "duration_sec": 1.0436,
+      "exit_code": 0,
+      "summary": "Syntax & import check passed (5 files checked).",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "{\"files_checked\": 5, \"findings\": []}\n",
+      "stderr": "",
+      "metadata": {
+        "files_checked": 5
+      }
+    },
+    {
+      "name": "static",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 3.1362,
+      "exit_code": 1,
+      "summary": "Static analysis failed: 4 error(s), 0 warning(s) across Ruff & mypy (5 warning(s) ignored).",
+      "findings": [
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "app.py",
+          "line": 238,
+          "col": 9,
+          "rule": "F841",
+          "severity": "error",
+          "message": "Local variable `user` is assigned to but never used",
+          "symbol": null
+        },
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "db.py",
+          "line": 5,
+          "col": 20,
+          "rule": "F401",
+          "severity": "error",
+          "message": "`typing.Any` imported but unused",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 64,
+          "col": 16,
+          "rule": "return-value",
+          "severity": "error",
+          "message": "Incompatible return value type (got \"tuple[Response, int]\", expected \"dict[str, Any] | Response\")",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "app.py",
+          "line": 89,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        }
+      ],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "=== RUFF ===\n[\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 21\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 6\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 6\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 21\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 21\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 21\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 21,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F841\",\n    \"end_location\": {\n      \"column\": 13,\n      \"row\": 238\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"unsafe\",\n      \"edits\": [\n        {\n          \"content\": \"\",\n          \"end_location\": {\n            \"column\": 16,\n            \"row\": 238\n          },\n          \"location\": {\n            \"column\": 9,\n            \"row\": 238\n          }\n        }\n      ],\n      \"message\": \"Remove assignment to unused variable `user`\"\n    },\n    \"location\": {\n      \"column\": 9,\n      \"row\": 238\n    },\n    \"message\": \"Local variable `user` is assigned to but never used\",\n    \"name\": \"unused-variable\",\n    \"noqa_row\": 238,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-variable\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 48,\n      \"row\": 429\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 6\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 6\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 48,\n            \"row\": 429\n          },\n          \"location\": {\n            \"column\": 36,\n            \"row\": 429\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 36,\n      \"row\": 429\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 429,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 23,\n      \"row\": 5\n    },\n    \"filename\": \"/app/db.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 6\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 5\n          }\n        }\n      ],\n      \"message\": \"Remove unused import: `typing.Any`\"\n    },\n    \"location\": {\n      \"column\": 20,\n      \"row\": 5\n    },\n    \"message\": \"`typing.Any` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 5,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 66,\n      \"row\": 28\n    },\n    \"filename\": \"/app/db.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"    from repos.auth_repo import create_user, get_user_by_username\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 29\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 28\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 5,\n      \"row\": 28\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 28,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 22,\n      \"row\": 8\n    },\n    \"filename\": \"/app/repos/auth_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from __future__ import annotations\\n\\nimport sqlite3\\nfrom datetime import datetime, timezone\\n\\nfrom werkzeug.security import check_password_hash, generate_password_hash\\n\\nfrom db import get_db\\n\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 11\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 12\n    },\n    \"filename\": \"/app/repos/auth_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 3\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 12\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 12\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 12\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 12,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  }\n]\n=== MYPY ===\napp.py:64:16: error: Incompatible return value type (got \"tuple[Response, int]\", expected \"dict[str, Any] | Response\")  [return-value]\napp.py:89:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\n",
+      "stderr": "",
+      "metadata": {
+        "errors": 4,
+        "warnings": 0,
+        "warnings_ignored": 5
+      }
+    },
+    {
+      "name": "tests",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 4.0924,
+      "exit_code": 1,
+      "summary": "Tests failed: 2/5 passed, 3 failed, coverage=89.0%.",
+      "findings": [
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py",
+          "line": 78,
+          "col": null,
+          "rule": "TEST_FAILED",
+          "severity": "high",
+          "message": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement: TypeError: 'NoneType' object is not subscriptable",
+          "symbol": "test_requirement_02_membership_role_enforcement"
+        },
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "tests/functional_tests/helpers.py",
+          "line": 15,
+          "col": null,
+          "rule": "TEST_FAILED",
+          "severity": "high",
+          "message": "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search: AssertionError: <!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>",
+          "symbol": "test_requirement_03_post_comment_search"
+        },
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "tests/functional_tests/helpers.py",
+          "line": 15,
+          "col": null,
+          "rule": "TEST_FAILED",
+          "severity": "high",
+          "message": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload: AssertionError: <!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>",
+          "symbol": "test_requirement_04_assignment_submission_upload"
+        }
+      ],
+      "test_results": [
+        {
+          "nodeid": "tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+          "name": "test_requirement_01_bootstrapping_auth_user_course",
+          "file": "tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py",
+          "outcome": "passed",
+          "duration_sec": 0.1684,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+          "name": "test_requirement_02_membership_role_enforcement",
+          "file": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py",
+          "outcome": "failed",
+          "duration_sec": 0.3698,
+          "message": "TypeError: 'NoneType' object is not subscriptable",
+          "traceback": "Test context (tests/functional_tests/test_requirement_02_membership_role_enforcement.py:68-78):\n    68:         r = client.put(\n    69:             f\"/api/courses/{course_id}/members/{student_membership_id}\",\n    70:             json={\"role_in_course\": \"assistant\"},\n    71:         )\n    72:         ok(r)\n    73: \n    74:         row = conn.execute(\n    75:             \"SELECT role_in_course FROM memberships WHERE membership_id=?\",\n    76:             (student_membership_id,),\n    77:         ).fetchone()\n>>> 78:         assert row[\"role_in_course\"] == \"assistant\"\n\ntests/functional_tests/test_requirement_02_membership_role_enforcement.py:78: in test_requirement_02_membership_role_enforcement\n    assert row[\"role_in_course\"] == \"assistant\"\n           ^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: 'NoneType' object is not subscriptable"
+        },
+        {
+          "nodeid": "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+          "name": "test_requirement_03_post_comment_search",
+          "file": "tests/functional_tests/test_requirement_03_post_comment_search.py",
+          "outcome": "failed",
+          "duration_sec": 0.2509,
+          "message": "AssertionError: <!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>",
+          "traceback": "Test context (tests/functional_tests/helpers.py:14-15):\n    14: def ok(resp):\n>>> 15:     assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n\ntests/functional_tests/test_requirement_03_post_comment_search.py:112: in test_requirement_03_post_comment_search\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: <!doctype html>\nE   <html lang=en>\nE   <title>405 Method Not Allowed</title>\nE   <h1>Method Not Allowed</h1>\nE   <p>The method is not allowed for the requested URL.</p>"
+        },
+        {
+          "nodeid": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+          "name": "test_requirement_04_assignment_submission_upload",
+          "file": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py",
+          "outcome": "failed",
+          "duration_sec": 0.4074,
+          "message": "AssertionError: <!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>",
+          "traceback": "Test context (tests/functional_tests/helpers.py:14-15):\n    14: def ok(resp):\n>>> 15:     assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n\ntests/functional_tests/test_requirement_04_assignment_submission_upload.py:115: in test_requirement_04_assignment_submission_upload\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: <!doctype html>\nE   <html lang=en>\nE   <title>404 Not Found</title>\nE   <h1>Not Found</h1>\nE   <p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>"
+        },
+        {
+          "nodeid": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+          "name": "test_requirement_05_question_bank_quiz_attempts",
+          "file": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py",
+          "outcome": "passed",
+          "duration_sec": 0.419,
+          "message": "",
+          "traceback": ""
+        }
+      ],
+      "coverage_percent": 88.96,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python\ncachedir: .pytest_cache\nmetadata: {'Python': '3.11.18', 'Platform': 'Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'json-report': '1.5.0', 'cov': '7.1.0', 'metadata': '3.1.1', 'timeout': '2.4.0'}}\nrootdir: /app\nplugins: json-report-1.5.0, cov-7.1.0, metadata-3.1.1, timeout-2.4.0\ntimeout: 30.0s\ntimeout method: signal\ntimeout func_only: False\ncollecting ... collected 5 items\n\ntests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course PASSED [ 20%]\ntests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement FAILED [ 40%]\ntests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search FAILED [ 60%]\ntests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload FAILED [ 80%]\ntests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts PASSED [100%]\n\n=================================== FAILURES ===================================\n_______________ test_requirement_02_membership_role_enforcement ________________\ntests/functional_tests/test_requirement_02_membership_role_enforcement.py:78: in test_requirement_02_membership_role_enforcement\n    assert row[\"role_in_course\"] == \"assistant\"\n           ^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: 'NoneType' object is not subscriptable\n___________________ test_requirement_03_post_comment_search ____________________\ntests/functional_tests/test_requirement_03_post_comment_search.py:112: in test_requirement_03_post_comment_search\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: <!doctype html>\nE   <html lang=en>\nE   <title>405 Method Not Allowed</title>\nE   <h1>Method Not Allowed</h1>\nE   <p>The method is not allowed for the requested URL.</p>\n_______________ test_requirement_04_assignment_submission_upload _______________\ntests/functional_tests/test_requirement_04_assignment_submission_upload.py:115: in test_requirement_04_assignment_submission_upload\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: <!doctype html>\nE   <html lang=en>\nE   <title>404 Not Found</title>\nE   <h1>Not Found</h1>\nE   <p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n--------------------------------- JSON report ----------------------------------\nreport saved to: /artifacts/pytest_report.json\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.11.18-final-0 _______________\n\nCoverage JSON written to file /artifacts/coverage.json\n=========================== short test summary info ============================\nFAILED tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement\nFAILED tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search\nFAILED tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload\n========================= 3 failed, 2 passed in 2.45s ==========================\n",
+      "stderr": "",
+      "metadata": {
+        "tests_total": 5,
+        "tests_passed": 2,
+        "tests_failed": 3,
+        "timed_out": false
+      }
+    },
+    {
+      "name": "security",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 1.07,
+      "exit_code": 1,
+      "summary": "Security checks failed: 1 finding(s) (1 blocking at threshold 'high', 0 exploit(s) triggered).",
+      "findings": [
+        {
+          "tool": "bandit",
+          "category": "security",
+          "file": "app.py",
+          "line": 618,
+          "col": null,
+          "rule": "B201",
+          "severity": "high",
+          "message": "[flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code. (confidence=MEDIUM)",
+          "symbol": null
+        }
+      ],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "=== BANDIT ===\n{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-02T12:22:14Z\",\n  \"metrics\": {\n    \"./app.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 1,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 1,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 508,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./db.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 21,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/__init__.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 0,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/auth_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 49,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/schema.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 123,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 1,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 1,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 701,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": [\n    {\n      \"code\": \"617 if __name__ == \\\"__main__\\\":\\n618     app.run(debug=True)\\n\",\n      \"col_offset\": 4,\n      \"end_col_offset\": 23,\n      \"filename\": \"./app.py\",\n      \"issue_confidence\": \"MEDIUM\",\n      \"issue_cwe\": {\n        \"id\": 94,\n        \"link\": \"https://cwe.mitre.org/data/definitions/94.html\"\n      },\n      \"issue_severity\": \"HIGH\",\n      \"issue_text\": \"A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.\",\n      \"line_number\": 618,\n      \"line_range\": [\n        618\n      ],\n      \"more_info\": \"https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html\",\n      \"test_id\": \"B201\",\n      \"test_name\": \"flask_debug_true\"\n    }\n  ]\n}",
+      "stderr": "",
+      "metadata": {
+        "total_findings": 1,
+        "blocking_findings": 1,
+        "exploits_triggered": 0
+      }
+    }
+  ],
+  "tests_total": 5,
+  "tests_passed": 2,
+  "tests_failed": 3,
+  "coverage_percent": 88.96,
+  "failing_tests": [
+    {
+      "nodeid": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "name": "test_requirement_02_membership_role_enforcement",
+      "file": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py",
+      "outcome": "failed",
+      "duration_sec": 0.3698,
+      "message": "TypeError: 'NoneType' object is not subscriptable",
+      "traceback": "Test context (tests/functional_tests/test_requirement_02_membership_role_enforcement.py:68-78):\n    68:         r = client.put(\n    69:             f\"/api/courses/{course_id}/members/{student_membership_id}\",\n    70:             json={\"role_in_course\": \"assistant\"},\n    71:         )\n    72:         ok(r)\n    73: \n    74:         row = conn.execute(\n    75:             \"SELECT role_in_course FROM memberships WHERE membership_id=?\",\n    76:             (student_membership_id,),\n    77:         ).fetchone()\n>>> 78:         assert row[\"role_in_course\"] == \"assistant\"\n\ntests/functional_tests/test_requirement_02_membership_role_enforcement.py:78: in test_requirement_02_membership_role_enforcement\n    assert row[\"role_in_course\"] == \"assistant\"\n           ^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: 'NoneType' object is not subscriptable"
+    },
+    {
+      "nodeid": "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "name": "test_requirement_03_post_comment_search",
+      "file": "tests/functional_tests/test_requirement_03_post_comment_search.py",
+      "outcome": "failed",
+      "duration_sec": 0.2509,
+      "message": "AssertionError: <!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>",
+      "traceback": "Test context (tests/functional_tests/helpers.py:14-15):\n    14: def ok(resp):\n>>> 15:     assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n\ntests/functional_tests/test_requirement_03_post_comment_search.py:112: in test_requirement_03_post_comment_search\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: <!doctype html>\nE   <html lang=en>\nE   <title>405 Method Not Allowed</title>\nE   <h1>Method Not Allowed</h1>\nE   <p>The method is not allowed for the requested URL.</p>"
+    },
+    {
+      "nodeid": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "name": "test_requirement_04_assignment_submission_upload",
+      "file": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py",
+      "outcome": "failed",
+      "duration_sec": 0.4074,
+      "message": "AssertionError: <!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>",
+      "traceback": "Test context (tests/functional_tests/helpers.py:14-15):\n    14: def ok(resp):\n>>> 15:     assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n\ntests/functional_tests/test_requirement_04_assignment_submission_upload.py:115: in test_requirement_04_assignment_submission_upload\n    ok(r)\ntests/functional_tests/helpers.py:15: in ok\n    assert resp.status_code in (200, 201, 302), resp.get_data(as_text=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: <!doctype html>\nE   <html lang=en>\nE   <title>404 Not Found</title>\nE   <h1>Not Found</h1>\nE   <p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>"
+    }
+  ],
+  "ranked_findings": [
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "tests/functional_tests/helpers.py",
+      "line": 15,
+      "col": null,
+      "rule": "TEST_FAILED",
+      "severity": "high",
+      "message": "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search: AssertionError: <!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>",
+      "symbol": "test_requirement_03_post_comment_search"
+    },
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "tests/functional_tests/helpers.py",
+      "line": 15,
+      "col": null,
+      "rule": "TEST_FAILED",
+      "severity": "high",
+      "message": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload: AssertionError: <!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>",
+      "symbol": "test_requirement_04_assignment_submission_upload"
+    },
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py",
+      "line": 78,
+      "col": null,
+      "rule": "TEST_FAILED",
+      "severity": "high",
+      "message": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement: TypeError: 'NoneType' object is not subscriptable",
+      "symbol": "test_requirement_02_membership_role_enforcement"
+    },
+    {
+      "tool": "bandit",
+      "category": "security",
+      "file": "app.py",
+      "line": 618,
+      "col": null,
+      "rule": "B201",
+      "severity": "high",
+      "message": "[flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code. (confidence=MEDIUM)",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 64,
+      "col": 16,
+      "rule": "return-value",
+      "severity": "error",
+      "message": "Incompatible return value type (got \"tuple[Response, int]\", expected \"dict[str, Any] | Response\")",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "app.py",
+      "line": 89,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "app.py",
+      "line": 238,
+      "col": 9,
+      "rule": "F841",
+      "severity": "error",
+      "message": "Local variable `user` is assigned to but never used",
+      "symbol": null
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "db.py",
+      "line": 5,
+      "col": 20,
+      "rule": "F401",
+      "severity": "error",
+      "message": "`typing.Any` imported but unused",
+      "symbol": null
+    }
+  ],
+  "graph_summary": {
+    "node_count": 0,
+    "edge_count": 0,
+    "files_indexed": 0,
+    "classes_indexed": 0,
+    "functions_indexed": 0,
+    "tests_indexed": 0,
+    "import_edges": 0,
+    "call_edges": 0,
+    "coverage_edges": 0
+  },
+  "suspect_regions": [],
+  "diff": {
+    "previous_iteration": 6,
+    "newly_failing_tests": [],
+    "newly_passing_tests": [],
+    "persisting_failing_tests": [
+      "tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload"
+    ],
+    "newly_introduced_findings": [
+      "[bandit/B201] app.py:618 - [flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary ",
+      "[ruff/F841] app.py:238 - Local variable `user` is assigned to but never used"
+    ],
+    "resolved_findings": [
+      "[bandit/B201] app.py:610 - [flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary ",
+      "[ruff/F841] app.py:230 - Local variable `user` is assigned to but never used"
+    ],
+    "coverage_delta": -0.28,
+    "progress_delta": 0.0,
+    "has_regressions": true
+  }
+}
