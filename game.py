@@ -95,14 +95,15 @@ class PacManGame:
             self.status = "won"
             return self._summary_dict()
 
-        # 4. Move ghosts
+        # 4. Move ghosts (Do NOT move ghosts on power pellet activation tick)
         if self.frightened_timer > 0 and not power_pellet_activated:
             self.frightened_tick_counter += 1
         elif power_pellet_activated:
             self.frightened_tick_counter = 0
 
-        for ghost in self.ghosts:
-            move_ghost(ghost, self.board, self.pacman.pos, self.frightened_tick_counter)
+        if not power_pellet_activated:
+            for ghost in self.ghosts:
+                move_ghost(ghost, self.board, self.pacman.pos, self.frightened_tick_counter)
 
         # 5. Resolve collisions (same-tile AND head-on swap)
         collision_occurred = self._resolve_collisions()
@@ -126,7 +127,6 @@ class PacManGame:
         return self._summary_dict()
 
     def _move_pacman(self) -> None:
-        # If pending direction is set and walkable, turn and move
         if self.pacman.pending_direction is not None:
             next_pos = self.board.get_next_pos(self.pacman.pos, self.pacman.pending_direction)
             if not self.board.is_wall(next_pos):
@@ -134,18 +134,13 @@ class PacManGame:
                 self.pacman.pos = next_pos
                 return
 
-        # Otherwise, if current direction is walkable, keep moving
         if self.pacman.direction is not None:
             next_pos = self.board.get_next_pos(self.pacman.pos, self.pacman.direction)
             if not self.board.is_wall(next_pos):
                 self.pacman.pos = next_pos
                 return
 
-        # If both blocked, remain stationary (retain pending direction)
-
     def _resolve_collisions(self) -> bool:
-        # Collision occurs when Pac-Man and active ghost (respawn_timer == 0) occupy same tile
-        # OR swap adjacent tiles head-on (pacman_pos == ghost_prev_pos and ghost_pos == pacman_prev_pos)
         for ghost in self.ghosts:
             if ghost.respawn_timer > 0:
                 continue
@@ -155,8 +150,7 @@ class PacManGame:
 
             if same_tile or head_on:
                 if ghost.frightened:
-                    # Eat frightened ghost
-                    points = 200 * (2 ** min(self.combo_count, 3))  # 200, 400, 800, 1600 max
+                    points = 200 * (2 ** min(self.combo_count, 3))
                     self.score += points
                     self.combo_count += 1
                     ghost.pos = ghost.spawn
@@ -165,7 +159,6 @@ class PacManGame:
                     ghost.respawn_timer = self.respawn_duration
                     ghost.direction = None
                 else:
-                    # Normal ghost collision: lose life
                     self.lives -= 1
                     if self.lives <= 0:
                         self.status = "lost"
@@ -230,7 +223,7 @@ def run_cli(
         'left': 'LEFT',
         'd': 'RIGHT',
         'right': 'RIGHT',
-        '': None,  # Repeat current direction on Enter
+        '': None,
     }
 
     while game.status == "playing":
@@ -265,7 +258,6 @@ def run_cli(
             output_fn(f"Unknown command: '{raw_input}'. Use W/A/S/D, Enter, or Q.")
             continue
 
-    # Final summary render
     clear_term()
     output_fn(game.render_ascii())
     if game.status == "won":
