@@ -3,7 +3,6 @@
 from dataclasses import dataclass, field
 from typing import Tuple
 
-@dataclass
 p_valid_dirs = {"UP", "DOWN", "LEFT", "RIGHT", None}
 
 @dataclass
