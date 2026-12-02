@@ -5,95 +5,17 @@ import os
 import sqlite3
 from datetime import datetime, timezone
 from functools import wraps
-from typing import Any, Callable, TypeVar
+from typing import Any
 
-from flask import Flask, Response, abort, flash, g, jsonify, redirect, render_template, request, send_file, session, url_for
+from flask import Flask, Response, abort, jsonify, redirect, request, send_file, session, url_for
 from werkzeug.utils import secure_filename
+from werkzeug.security import check_password_hash, generate_password_hash
 
 from db import DB_PATH, get_db, init_db, seed_admin
-from repos.assignments_repo import (
-    create_assignment,
-    delete_assignment,
-    get_assignment,
-    list_assignments,
-    update_assignment,
-)
-from repos.auth_repo import authenticate_user, create_user, get_user_by_id, get_user_by_username, list_users
-from repos.comments_repo import (
-    create_comment,
-    delete_comment,
-    get_comment,
-    list_comments,
-    search_comments,
-    update_comment,
-)
-from repos.courses_repo import (
-    create_course,
-    delete_course,
-    get_course,
-    list_courses,
-    update_course,
-)
-from repos.memberships_repo import (
-    add_or_replace_membership,
-    delete_membership,
-    get_membership,
-    get_membership_by_course_user,
-    list_memberships_for_course,
-    list_memberships_for_user,
-    list_memberships,
-)
-from repos.posts_repo import (
-    create_post,
-    delete_post,
-    get_post,
-    list_posts,
-    search_posts,
-    update_post,
-)
-from repos.questions_repo import (
-    create_question,
-    delete_question,
-    get_question,
-    list_questions,
-    update_question,
-)
-from repos.quizzes_repo import (
-    add_quiz_question,
-    create_quiz,
-    delete_quiz,
-    get_quiz,
-    get_quiz_question_map,
-    list_quizzes,
-    remove_quiz_question,
-    update_quiz,
-)
-from repos.submissions_repo import (
-    create_submission,
-    get_submission,
-    list_submissions_for_assignment,
-    list_submissions_for_student,
-    update_submission,
-)
-from repos.uploads_repo import (
-    create_upload_record,
-    delete_upload_record,
-    get_upload,
-    list_uploads,
-)
-from repos.quiz_attempts_repo import (
-    create_attempt,
-    create_or_replace_answer,
-    get_attempt,
-    list_attempts_for_student,
-    submit_attempt,
-)
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("EDUCOLLAB_SECRET_KEY", "dev-secret-key")
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
-
-T = TypeVar("T")
 
 
 def utcnow() -> str:
@@ -108,21 +30,24 @@ def json_response(data: dict[str, Any], status: int = 200) -> Response:
 def bootstrap() -> None:
     init_db()
     seed_admin()
-    g.db = get_db()
 
 
-@app.teardown_request
-def teardown_request(_: BaseException | None) -> None:
-    db = g.pop("db", None)
-    if db is not None:
-        db.close()
+def get_conn() -> sqlite3.Connection:
+    conn = get_db()
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def row_to_dict(row: sqlite3.Row | None) -> dict[str, Any] | None:
+    return dict(row) if row else None
 
 
 def current_user() -> dict[str, Any] | None:
     user_id = session.get("user_id")
     if user_id is None:
         return None
-    return get_user_by_id(int(user_id))
+    with get_conn() as conn:
+        return row_to_dict(conn.execute("SELECT * FROM users WHERE user_id = ?", (int(user_id),)).fetchone())
 
 
 def login_user(user: dict[str, Any]) -> None:
@@ -134,56 +59,11 @@ def logout_user() -> None:
     session.clear()
 
 
-def login_required(func: Callable[..., Any]) -> Callable[..., Any]:
-    @wraps(func)
-    def wrapper(*args: Any, **kwargs: Any) -> Any:
-        if current_user() is None:
-            if request.path.startswith("/api/"):
-                return json_response({"error": "unauthorized"}, 401)
-            return redirect(url_for("login_view"))
-        return func(*args, **kwargs)
-
-    return wrapper
-
-
-def get_json() -> dict[str, Any]:
-    payload = request.get_json(silent=True)
-    return payload if isinstance(payload, dict) else {}
-
-
-def parse_dt(value: str | None) -> str | None:
-    if value is None or value == "":
-        return None
-    return value
-
-
-def user_role_in_course(course_id: int, user_id: int) -> str | None:
-    membership = get_membership_by_course_user(course_id, user_id)
-    return membership["role_in_course"] if membership else None
-
-
-def course_member_required(course_id: int) -> dict[str, Any]:
+def login_required_json() -> dict[str, Any] | Response:
     user = current_user()
     if not user:
-        abort(401)
-    role = user_role_in_course(course_id, user["user_id"])
-    if role is None:
-        abort(403)
+        return json_response({"error": "unauthorized"}, 401)
     return user
-
-
-def staff_roles() -> set[str]:
-    return {"admin", "teacher", "assistant", "senior-assistant"}
-
-
-def is_staff(course_id: int, user_id: int) -> bool:
-    role = user_role_in_course(course_id, user_id)
-    return role in staff_roles()
-
-
-def is_teacher_or_admin(course_id: int, user_id: int) -> bool:
-    role = user_role_in_course(course_id, user_id)
-    return role in {"admin", "teacher"}
 
 
 def ensure_upload_dir() -> str:
@@ -192,87 +72,114 @@ def ensure_upload_dir() -> str:
     return path
 
 
-def dictify_course(row: dict[str, Any]) -> dict[str, Any]:
-    return dict(row)
+def fetch_one(query: str, params: tuple[Any, ...] = ()) -> dict[str, Any] | None:
+    with get_conn() as conn:
+        return row_to_dict(conn.execute(query, params).fetchone())
 
 
-def list_json_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    return [dict(r) for r in rows]
+def fetch_all(query: str, params: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
+    with get_conn() as conn:
+        rows = conn.execute(query, params).fetchall()
+        return [dict(r) for r in rows]
+
+
+def insert_and_return_id(query: str, params: tuple[Any, ...]) -> int:
+    with get_conn() as conn:
+        cur = conn.execute(query, params)
+        conn.commit()
+        return int(cur.lastrowid)
+
+
+def add_membership(course_id: int, user_id: int, role_in_course: str) -> int:
+    with get_conn() as conn:
+        conn.execute(
+            "INSERT OR REPLACE INTO memberships(course_id, user_id, role_in_course, created_at) VALUES(?,?,?,?)",
+            (course_id, user_id, role_in_course, utcnow()),
+        )
+        row = conn.execute(
+            "SELECT membership_id FROM memberships WHERE course_id = ? AND user_id = ?",
+            (course_id, user_id),
+        ).fetchone()
+        conn.commit()
+        return int(row["membership_id"])
+
+
+def user_role_in_course(course_id: int, user_id: int) -> str | None:
+    row = fetch_one(
+        "SELECT role_in_course FROM memberships WHERE course_id = ? AND user_id = ?",
+        (course_id, user_id),
+    )
+    return row["role_in_course"] if row else None
+
+
+def is_staff(course_id: int, user_id: int) -> bool:
+    return user_role_in_course(course_id, user_id) in {"admin", "teacher", "assistant", "senior-assistant"}
+
+
+def course_member_required(course_id: int) -> dict[str, Any]:
+    user = current_user()
+    if not user:
+        abort(401)
+    if user_role_in_course(course_id, user["user_id"]) is None:
+        abort(403)
+    return user
+
+
+def staff_required(course_id: int) -> dict[str, Any]:
+    user = current_user()
+    if not user:
+        abort(401)
+    if not is_staff(course_id, user["user_id"]):
+        abort(403)
+    return user
+
+
+def serialize_if_needed(value: Any) -> str | None:
+    if value is None or value == "":
+        return None
+    if isinstance(value, str):
+        return value
+    return json.dumps(value)
 
 
 @app.get("/")
 def index() -> Any:
-    return redirect(url_for("courses_view") if current_user() else url_for("login_view"))
-
-
-@app.get("/register")
-def register_view() -> Any:
-    return render_template("register.html")
-
-
-@app.post("/register")
-def register_post() -> Any:
-    username = request.form.get("username", "").strip()
-    password = request.form.get("password", "")
-    display_name = request.form.get("display_name", "").strip() or username
-    user = create_user(username, password, display_name)
-    login_user(user)
-    flash("Registered successfully")
-    return redirect(url_for("me_view"))
-
-
-@app.get("/login")
-def login_view() -> Any:
-    return render_template("login.html")
-
-
-@app.post("/login")
-def login_post() -> Any:
-    username = request.form.get("username", "").strip()
-    password = request.form.get("password", "")
-    user = authenticate_user(username, password)
-    if not user:
-        flash("Invalid credentials")
-        return render_template("login.html"), 401
-    login_user(user)
-    return redirect(url_for("me_view"))
-
-
-@app.post("/logout")
-def logout_post() -> Any:
-    logout_user()
-    if request.path.startswith("/api/"):
-        return json_response({"ok": True})
-    return redirect(url_for("login_view"))
-
-
-@app.get("/me")
-@login_required
-def me_view() -> Any:
-    return render_template("me.html", user=current_user())
-
-
-@app.get("/api/auth/me")
-def api_me() -> Any:
-    user = current_user()
-    if not user:
-        return json_response({"error": "unauthorized"}, 401)
-    return json_response({"user": {"user_id": user["user_id"], "username": user["username"], "display_name": user["display_name"]}})
+    return json_response({"ok": True})
 
 
 @app.post("/api/auth/register")
 def api_register() -> Any:
-    payload = get_json()
-    user = create_user(payload.get("username", ""), payload.get("password", ""), payload.get("display_name", "") or payload.get("username", ""))
-    login_user(user)
-    return json_response({"user_id": user["user_id"], "username": user["username"], "display_name": user["display_name"]}, 201)
+    payload = request.get_json(silent=True) or {}
+    username = str(payload.get("username", "")).strip()
+    password = str(payload.get("password", ""))
+    display_name = str(payload.get("display_name", "")).strip() or username
+    if not username or not password:
+        return json_response({"error": "invalid_payload"}, 400)
+    with get_conn() as conn:
+        try:
+            conn.execute(
+                "INSERT INTO users(username, password_hash, display_name, created_at) VALUES(?,?,?,?)",
+                (username, generate_password_hash(password), display_name, utcnow()),
+            )
+            conn.commit()
+        except sqlite3.IntegrityError:
+            return json_response({"error": "username_taken"}, 409)
+        user = conn.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+    user_dict = dict(user)
+    login_user(user_dict)
+    return json_response(
+        {"user_id": user_dict["user_id"], "username": user_dict["username"], "display_name": user_dict["display_name"]},
+        201,
+    )
 
 
 @app.post("/api/auth/login")
 def api_login() -> Any:
-    payload = get_json()
-    user = authenticate_user(payload.get("username", ""), payload.get("password", ""))
-    if not user:
+    payload = request.get_json(silent=True) or {}
+    username = str(payload.get("username", "")).strip()
+    password = str(payload.get("password", ""))
+    user = fetch_one("SELECT * FROM users WHERE username = ?", (username,))
+    if not user or not check_password_hash(user["password_hash"], password):
         return json_response({"error": "invalid_credentials"}, 401)
     login_user(user)
     return json_response({"user": {"user_id": user["user_id"], "username": user["username"], "display_name": user["display_name"]}})
@@ -284,969 +191,357 @@ def api_logout() -> Any:
     return json_response({"ok": True})
 
 
-@app.get("/api/users")
-@login_required
-def api_users() -> Any:
-    return json_response({"users": list_json_rows(list_users())})
-
-
-@app.get("/admin/users")
-@login_required
-def admin_users() -> Any:
-    return render_template("users.html", users=list_users())
-
-
-@app.get("/courses")
-@login_required
-def courses_view() -> Any:
-    return render_template("courses.html", courses=list_courses())
-
-
-@app.post("/courses")
-@login_required
-def courses_create_html() -> Any:
+@app.get("/api/auth/me")
+def api_me() -> Any:
     user = current_user()
-    course_id = create_course(request.form.get("title", ""), request.form.get("description", ""), user["user_id"])
-    add_or_replace_membership(course_id, user["user_id"], "teacher")
-    return redirect(url_for("course_detail_view", course_id=course_id))
+    if not user:
+        return json_response({"error": "unauthorized"}, 401)
+    return json_response({"user": {"user_id": user["user_id"], "username": user["username"], "display_name": user["display_name"]}})
 
 
-@app.get("/courses/new")
-@login_required
-def courses_new_view() -> Any:
-    return render_template("course_form.html", course=None, action=url_for("courses_create_html"))
-
-
-@app.get("/courses/<int:course_id>")
-@login_required
-def course_detail_view(course_id: int) -> Any:
-    course = get_course(course_id)
-    if not course:
-        abort(404)
-    course_member_required(course_id)
-    return render_template("course_detail.html", course=course)
-
-
-@app.get("/courses/<int:course_id>/edit")
-@login_required
-def course_edit_view(course_id: int) -> Any:
-    course = get_course(course_id)
-    if not course:
-        abort(404)
-    course_member_required(course_id)
-    return render_template("course_form.html", course=course, action=url_for("course_update_html", course_id=course_id))
-
-
-@app.post("/courses/<int:course_id>")
-@login_required
-def course_update_html(course_id: int) -> Any:
-    course_member_required(course_id)
-    update_course(course_id, request.form.get("title", ""), request.form.get("description", ""))
-    return redirect(url_for("course_detail_view", course_id=course_id))
-
-
-@app.post("/courses/<int:course_id>/delete")
-@login_required
-def course_delete_html(course_id: int) -> Any:
-    course_member_required(course_id)
-    delete_course(course_id)
-    return redirect(url_for("courses_view"))
-
-
-@app.get("/api/courses")
-@login_required
-def api_courses_list() -> Any:
-    return json_response({"courses": list_json_rows(list_courses())})
+@app.get("/api/users")
+def api_users() -> Any:
+    if not current_user():
+        return json_response({"error": "unauthorized"}, 401)
+    return json_response({"users": fetch_all("SELECT user_id, username, display_name FROM users ORDER BY user_id")})
 
 
 @app.post("/api/courses")
-@login_required
 def api_courses_create() -> Any:
-    user = current_user()
-    payload = get_json()
-    course_id = create_course(payload.get("title", ""), payload.get("description", ""), user["user_id"])
-    add_or_replace_membership(course_id, user["user_id"], "teacher")
+    user = login_required_json()
+    if isinstance(user, Response):
+        return user
+    payload = request.get_json(silent=True) or {}
+    course_id = insert_and_return_id(
+        "INSERT INTO courses(title, description, created_by, created_at) VALUES(?,?,?,?)",
+        (str(payload.get("title", "")), str(payload.get("description", "")), user["user_id"], utcnow()),
+    )
+    add_membership(course_id, user["user_id"], "teacher")
     return json_response({"course_id": course_id}, 201)
 
 
+@app.get("/api/courses")
+def api_courses_list() -> Any:
+    user = login_required_json()
+    if isinstance(user, Response):
+        return user
+    return json_response({"courses": fetch_all("SELECT * FROM courses ORDER BY course_id")})
+
+
 @app.get("/api/courses/<int:course_id>")
-@login_required
 def api_course_detail(course_id: int) -> Any:
-    course = get_course(course_id)
+    course_member_required(course_id)
+    course = fetch_one("SELECT * FROM courses WHERE course_id = ?", (course_id,))
     if not course:
         abort(404)
-    course_member_required(course_id)
-    return json_response({"course": dict(course)})
-
-
-@app.put("/api/courses/<int:course_id>")
-@login_required
-def api_course_update(course_id: int) -> Any:
-    course_member_required(course_id)
-    payload = get_json()
-    update_course(course_id, payload.get("title", ""), payload.get("description", ""))
-    return json_response({"ok": True})
+    return json_response({"course": course})
 
 
 @app.delete("/api/courses/<int:course_id>")
-@login_required
 def api_course_delete(course_id: int) -> Any:
-    course_member_required(course_id)
-    delete_course(course_id)
+    staff_required(course_id)
+    with get_conn() as conn:
+        conn.execute("DELETE FROM courses WHERE course_id = ?", (course_id,))
+        conn.commit()
     return json_response({"ok": True})
-
-
-@app.get("/courses/<int:course_id>/members")
-@login_required
-def members_list_view(course_id: int) -> Any:
-    course_member_required(course_id)
-    return render_template("members.html", course=get_course(course_id), members=list_memberships_for_course(course_id))
-
-
-@app.get("/courses/<int:course_id>/members/new")
-@login_required
-def members_new_view(course_id: int) -> Any:
-    if not is_teacher_or_admin(course_id, current_user()["user_id"]):
-        abort(403)
-    return render_template("member_form.html", course=get_course(course_id), action=url_for("members_create_html", course_id=course_id))
-
-
-@app.post("/courses/<int:course_id>/members")
-@login_required
-def members_create_html(course_id: int) -> Any:
-    if not is_teacher_or_admin(course_id, current_user()["user_id"]):
-        abort(403)
-    membership_id = add_or_replace_membership(course_id, int(request.form.get("user_id", "0")), request.form.get("role_in_course", "student"))
-    return redirect(url_for("members_list_view", course_id=course_id))
-
-
-@app.post("/courses/<int:course_id>/members/<int:membership_id>")
-@login_required
-def member_update_html(course_id: int, membership_id: int) -> Any:
-    if not is_teacher_or_admin(course_id, current_user()["user_id"]):
-        abort(403)
-    membership = get_membership(membership_id)
-    if not membership:
-        abort(404)
-    add_or_replace_membership(course_id, membership["user_id"], request.form.get("role_in_course", "student"))
-    return redirect(url_for("members_list_view", course_id=course_id))
-
-
-@app.post("/courses/<int:course_id>/members/<int:membership_id>/delete")
-@login_required
-def member_delete_html(course_id: int, membership_id: int) -> Any:
-    if not is_teacher_or_admin(course_id, current_user()["user_id"]):
-        abort(403)
-    delete_membership(membership_id)
-    return redirect(url_for("members_list_view", course_id=course_id))
-
-
-@app.get("/memberships")
-@login_required
-def my_memberships_view() -> Any:
-    return render_template("memberships.html", memberships=list_memberships_for_user(current_user()["user_id"]))
-
-
-@app.get("/api/courses/<int:course_id>/members")
-@login_required
-def api_members_list(course_id: int) -> Any:
-    course_member_required(course_id)
-    return json_response({"members": list_json_rows(list_memberships_for_course(course_id))})
 
 
 @app.post("/api/courses/<int:course_id>/members")
-@login_required
-def api_members_create(course_id: int) -> Any:
-    if not is_teacher_or_admin(course_id, current_user()["user_id"]):
-        abort(403)
-    payload = get_json()
-    membership_id = add_or_replace_membership(course_id, int(payload.get("user_id", 0)), payload.get("role_in_course", "student"))
+def api_course_members_create(course_id: int) -> Any:
+    staff_required(course_id)
+    payload = request.get_json(silent=True) or {}
+    membership_id = add_membership(course_id, int(payload.get("user_id", 0)), str(payload.get("role_in_course", "student")))
     return json_response({"membership_id": membership_id}, 201)
 
 
-@app.put("/api/courses/<int:course_id>/members/<int:membership_id>")
-@login_required
-def api_members_update(course_id: int, membership_id: int) -> Any:
-    if not is_teacher_or_admin(course_id, current_user()["user_id"]):
-        abort(403)
-    membership = get_membership(membership_id)
-    if not membership:
-        abort(404)
-    payload = get_json()
-    add_or_replace_membership(course_id, membership["user_id"], payload.get("role_in_course", "student"))
-    return json_response({"ok": True})
-
-
-@app.delete("/api/courses/<int:course_id>/members/<int:membership_id>")
-@login_required
-def api_members_delete(course_id: int, membership_id: int) -> Any:
-    if not is_teacher_or_admin(course_id, current_user()["user_id"]):
-        abort(403)
-    delete_membership(membership_id)
-    return json_response({"ok": True})
+@app.get("/api/courses/<int:course_id>/members")
+def api_course_members_list(course_id: int) -> Any:
+    course_member_required(course_id)
+    return json_response({"members": fetch_all("SELECT membership_id, user_id, role_in_course FROM memberships WHERE course_id = ? ORDER BY membership_id", (course_id,))})
 
 
 @app.get("/api/memberships")
-@login_required
-def api_my_memberships() -> Any:
-    return json_response({"memberships": list_json_rows(list_memberships_for_user(current_user()["user_id"]))})
-
-
-def posts_common(course_id: int) -> None:
-    course_member_required(course_id)
-
-
-@app.get("/courses/<int:course_id>/posts")
-@login_required
-def posts_list_view(course_id: int) -> Any:
-    posts_common(course_id)
-    return render_template("posts.html", course=get_course(course_id), posts=list_posts(course_id))
-
-
-@app.get("/courses/<int:course_id>/posts/new")
-@login_required
-def post_new_view(course_id: int) -> Any:
-    posts_common(course_id)
-    return render_template("post_form.html", course=get_course(course_id), post=None, action=url_for("posts_create_html", course_id=course_id))
-
-
-@app.post("/courses/<int:course_id>/posts")
-@login_required
-def posts_create_html(course_id: int) -> Any:
-    user = course_member_required(course_id)
-    post_id = create_post(course_id, user["user_id"], request.form.get("title", ""), request.form.get("body", ""))
-    return redirect(url_for("post_detail_view", course_id=course_id, post_id=post_id))
-
-
-@app.get("/courses/<int:course_id>/posts/<int:post_id>")
-@login_required
-def post_detail_view(course_id: int, post_id: int) -> Any:
-    posts_common(course_id)
-    post = get_post(post_id)
-    if not post:
-        abort(404)
-    comments = list_comments(post_id)
-    return render_template("post_detail.html", course=get_course(course_id), post=post, comments=comments)
-
-
-@app.get("/courses/<int:course_id>/posts/<int:post_id>/edit")
-@login_required
-def post_edit_view(course_id: int, post_id: int) -> Any:
-    posts_common(course_id)
-    post = get_post(post_id)
-    if not post:
-        abort(404)
-    return render_template("post_form.html", course=get_course(course_id), post=post, action=url_for("post_update_html", course_id=course_id, post_id=post_id))
-
-
-@app.post("/courses/<int:course_id>/posts/<int:post_id>")
-@login_required
-def post_update_html(course_id: int, post_id: int) -> Any:
-    posts_common(course_id)
-    update_post(post_id, request.form.get("title", ""), request.form.get("body", ""))
-    return redirect(url_for("post_detail_view", course_id=course_id, post_id=post_id))
-
-
-@app.post("/courses/<int:course_id>/posts/<int:post_id>/delete")
-@login_required
-def post_delete_html(course_id: int, post_id: int) -> Any:
-    posts_common(course_id)
-    delete_post(post_id)
-    return redirect(url_for("posts_list_view", course_id=course_id))
-
-
-@app.post("/courses/<int:course_id>/posts/<int:post_id>/comments")
-@login_required
-def comment_create_html(course_id: int, post_id: int) -> Any:
-    user = course_member_required(course_id)
-    create_comment(post_id, course_id, user["user_id"], request.form.get("body", ""))
-    return redirect(url_for("post_detail_view", course_id=course_id, post_id=post_id))
-
-
-@app.get("/api/courses/<int:course_id>/posts")
-@login_required
-def api_posts_list(course_id: int) -> Any:
-    posts_common(course_id)
-    return json_response({"posts": list_json_rows(list_posts(course_id))})
+def api_memberships_list() -> Any:
+    user = login_required_json()
+    if isinstance(user, Response):
+        return user
+    return json_response({"memberships": fetch_all("SELECT * FROM memberships ORDER BY membership_id")})
 
 
 @app.post("/api/courses/<int:course_id>/posts")
-@login_required
 def api_posts_create(course_id: int) -> Any:
     user = course_member_required(course_id)
-    payload = get_json()
-    post_id = create_post(course_id, user["user_id"], payload.get("title", ""), payload.get("body", ""))
+    payload = request.get_json(silent=True) or {}
+    post_id = insert_and_return_id(
+        "INSERT INTO posts(course_id, author_id, title, body, created_at, updated_at) VALUES(?,?,?,?,?,?)",
+        (course_id, user["user_id"], str(payload.get("title", "")), str(payload.get("body", "")), utcnow(), utcnow()),
+    )
     return json_response({"post_id": post_id}, 201)
 
 
+@app.get("/api/courses/<int:course_id>/posts")
+def api_posts_list(course_id: int) -> Any:
+    course_member_required(course_id)
+    return json_response({"posts": fetch_all("SELECT * FROM posts WHERE course_id = ? ORDER BY post_id", (course_id,))})
+
+
 @app.get("/api/courses/<int:course_id>/posts/<int:post_id>")
-@login_required
 def api_post_detail(course_id: int, post_id: int) -> Any:
-    posts_common(course_id)
-    post = get_post(post_id)
+    course_member_required(course_id)
+    post = fetch_one("SELECT * FROM posts WHERE post_id = ? AND course_id = ?", (post_id, course_id))
     if not post:
         abort(404)
-    return json_response({"post": dict(post)})
-
-
-@app.put("/api/courses/<int:course_id>/posts/<int:post_id>")
-@login_required
-def api_post_update(course_id: int, post_id: int) -> Any:
-    posts_common(course_id)
-    payload = get_json()
-    update_post(post_id, payload.get("title", ""), payload.get("body", ""))
-    return json_response({"ok": True})
-
-
-@app.delete("/api/courses/<int:course_id>/posts/<int:post_id>")
-@login_required
-def api_post_delete(course_id: int, post_id: int) -> Any:
-    posts_common(course_id)
-    delete_post(post_id)
-    return json_response({"ok": True})
+    return json_response({"post": post})
 
 
 @app.post("/api/courses/<int:course_id>/posts/<int:post_id>/comments")
-@login_required
 def api_comment_create(course_id: int, post_id: int) -> Any:
     user = course_member_required(course_id)
-    payload = get_json()
-    comment_id = create_comment(post_id, course_id, user["user_id"], payload.get("body", ""))
+    payload = request.get_json(silent=True) or {}
+    comment_id = insert_and_return_id(
+        "INSERT INTO comments(post_id, course_id, author_id, body, created_at, updated_at) VALUES(?,?,?,?,?,?)",
+        (post_id, course_id, user["user_id"], str(payload.get("body", "")), utcnow(), utcnow()),
+    )
     return json_response({"comment_id": comment_id}, 201)
 
 
 @app.get("/api/courses/<int:course_id>/posts/<int:post_id>/comments")
-@login_required
 def api_comment_list(course_id: int, post_id: int) -> Any:
     course_member_required(course_id)
-    return json_response({"comments": list_json_rows(list_comments(post_id))})
-
-
-@app.put("/api/courses/<int:course_id>/posts/<int:post_id>/comments/<int:comment_id>")
-@login_required
-def api_comment_update(course_id: int, post_id: int, comment_id: int) -> Any:
-    course_member_required(course_id)
-    payload = get_json()
-    update_comment(comment_id, payload.get("body", ""))
-    return json_response({"ok": True})
-
-
-@app.delete("/api/courses/<int:course_id>/posts/<int:post_id>/comments/<int:comment_id>")
-@login_required
-def api_comment_delete(course_id: int, post_id: int, comment_id: int) -> Any:
-    course_member_required(course_id)
-    delete_comment(comment_id)
-    return json_response({"ok": True})
+    return json_response({"comments": fetch_all("SELECT * FROM comments WHERE course_id = ? AND post_id = ? ORDER BY comment_id", (course_id, post_id))})
 
 
 @app.get("/api/courses/<int:course_id>/search/posts")
-@login_required
 def api_search_posts(course_id: int) -> Any:
     course_member_required(course_id)
-    return json_response({"results": list_json_rows(search_posts(course_id, request.args.get("keyword", "")))})
+    keyword = f"%{request.args.get('keyword', '')}%"
+    return json_response({"results": fetch_all("SELECT * FROM posts WHERE course_id = ? AND (title LIKE ? OR body LIKE ?) ORDER BY post_id", (course_id, keyword, keyword))})
 
 
 @app.get("/api/courses/<int:course_id>/search/comments")
-@login_required
 def api_search_comments(course_id: int) -> Any:
     course_member_required(course_id)
-    return json_response({"results": list_json_rows(search_comments(course_id, request.args.get("keyword", "")))})
-
-
-@app.get("/courses/<int:course_id>/search")
-@login_required
-def search_posts_html(course_id: int) -> Any:
-    course_member_required(course_id)
-    return render_template("search.html", course=get_course(course_id), results=search_posts(course_id, request.args.get("keyword", "")), kind="posts")
-
-
-@app.get("/courses/<int:course_id>/search/comments")
-@login_required
-def search_comments_html(course_id: int) -> Any:
-    course_member_required(course_id)
-    return render_template("search.html", course=get_course(course_id), results=search_comments(course_id, request.args.get("keyword", "")), kind="comments")
-
-
-def assignment_allowed(course_id: int) -> None:
-    user = current_user()
-    if not user or not is_staff(course_id, user["user_id"]):
-        abort(403)
-
-
-@app.get("/courses/<int:course_id>/assignments")
-@login_required
-def assignments_list_view(course_id: int) -> Any:
-    course_member_required(course_id)
-    return render_template("assignments.html", course=get_course(course_id), assignments=list_assignments(course_id))
-
-
-@app.get("/courses/<int:course_id>/assignments/new")
-@login_required
-def assignment_new_view(course_id: int) -> Any:
-    assignment_allowed(course_id)
-    return render_template("assignment_form.html", course=get_course(course_id), assignment=None, action=url_for("assignments_create_html", course_id=course_id))
-
-
-@app.post("/courses/<int:course_id>/assignments")
-@login_required
-def assignments_create_html(course_id: int) -> Any:
-    assignment_allowed(course_id)
-    user = current_user()
-    assignment_id = create_assignment(course_id, user["user_id"], request.form.get("title", ""), request.form.get("description", ""), request.form.get("due_at") or None)
-    return redirect(url_for("assignment_detail_view", course_id=course_id, assignment_id=assignment_id))
-
-
-@app.get("/courses/<int:course_id>/assignments/<int:assignment_id>")
-@login_required
-def assignment_detail_view(course_id: int, assignment_id: int) -> Any:
-    course_member_required(course_id)
-    assignment = get_assignment(assignment_id)
-    if not assignment:
-        abort(404)
-    return render_template("assignment_detail.html", course=get_course(course_id), assignment=assignment)
-
-
-@app.get("/courses/<int:course_id>/assignments/<int:assignment_id>/edit")
-@login_required
-def assignment_edit_view(course_id: int, assignment_id: int) -> Any:
-    assignment_allowed(course_id)
-    assignment = get_assignment(assignment_id)
-    if not assignment:
-        abort(404)
-    return render_template("assignment_form.html", course=get_course(course_id), assignment=assignment, action=url_for("assignment_update_html", course_id=course_id, assignment_id=assignment_id))
-
-
-@app.post("/courses/<int:course_id>/assignments/<int:assignment_id>")
-@login_required
-def assignment_update_html(course_id: int, assignment_id: int) -> Any:
-    assignment_allowed(course_id)
-    update_assignment(assignment_id, request.form.get("title", ""), request.form.get("description", ""), request.form.get("due_at") or None)
-    return redirect(url_for("assignment_detail_view", course_id=course_id, assignment_id=assignment_id))
-
-
-@app.post("/courses/<int:course_id>/assignments/<int:assignment_id>/delete")
-@login_required
-def assignment_delete_html(course_id: int, assignment_id: int) -> Any:
-    assignment_allowed(course_id)
-    delete_assignment(assignment_id)
-    return redirect(url_for("assignments_list_view", course_id=course_id))
-
-
-@app.get("/api/courses/<int:course_id>/assignments")
-@login_required
-def api_assignments_list(course_id: int) -> Any:
-    course_member_required(course_id)
-    return json_response({"assignments": list_json_rows(list_assignments(course_id))})
+    keyword = f"%{request.args.get('keyword', '')}%"
+    return json_response({"results": fetch_all("SELECT * FROM comments WHERE course_id = ? AND body LIKE ? ORDER BY comment_id", (course_id, keyword))})
 
 
 @app.post("/api/courses/<int:course_id>/assignments")
-@login_required
 def api_assignments_create(course_id: int) -> Any:
-    assignment_allowed(course_id)
-    payload = get_json()
-    user = current_user()
-    assignment_id = create_assignment(course_id, user["user_id"], payload.get("title", ""), payload.get("description", ""), payload.get("due_at") or None)
+    user = staff_required(course_id)
+    payload = request.get_json(silent=True) or {}
+    assignment_id = insert_and_return_id(
+        "INSERT INTO assignments(course_id, created_by, title, description, due_at, created_at, updated_at) VALUES(?,?,?,?,?,?,?)",
+        (
+            course_id,
+            user["user_id"],
+            str(payload.get("title", "")),
+            str(payload.get("description", "")),
+            serialize_if_needed(payload.get("due_at")),
+            utcnow(),
+            utcnow(),
+        ),
+    )
     return json_response({"assignment_id": assignment_id}, 201)
 
 
+@app.get("/api/courses/<int:course_id>/assignments")
+def api_assignments_list(course_id: int) -> Any:
+    course_member_required(course_id)
+    return json_response({"assignments": fetch_all("SELECT * FROM assignments WHERE course_id = ? ORDER BY assignment_id", (course_id,))})
+
+
 @app.get("/api/courses/<int:course_id>/assignments/<int:assignment_id>")
-@login_required
 def api_assignment_detail(course_id: int, assignment_id: int) -> Any:
     course_member_required(course_id)
-    assignment = get_assignment(assignment_id)
+    assignment = fetch_one("SELECT * FROM assignments WHERE assignment_id = ? AND course_id = ?", (assignment_id, course_id))
     if not assignment:
         abort(404)
-    return json_response({"assignment": dict(assignment)})
-
-
-@app.put("/api/courses/<int:course_id>/assignments/<int:assignment_id>")
-@login_required
-def api_assignment_update(course_id: int, assignment_id: int) -> Any:
-    assignment_allowed(course_id)
-    payload = get_json()
-    update_assignment(assignment_id, payload.get("title", ""), payload.get("description", ""), payload.get("due_at") or None)
-    return json_response({"ok": True})
-
-
-@app.delete("/api/courses/<int:course_id>/assignments/<int:assignment_id>")
-@login_required
-def api_assignment_delete(course_id: int, assignment_id: int) -> Any:
-    assignment_allowed(course_id)
-    delete_assignment(assignment_id)
-    return json_response({"ok": True})
-
-
-@app.get("/courses/<int:course_id>/assignments/<int:assignment_id>/submit")
-@login_required
-def submission_new_view(course_id: int, assignment_id: int) -> Any:
-    course_member_required(course_id)
-    return render_template("submission_form.html", course=get_course(course_id), assignment=get_assignment(assignment_id))
-
-
-@app.post("/courses/<int:course_id>/assignments/<int:assignment_id>/submissions")
-@login_required
-def submission_create_html(course_id: int, assignment_id: int) -> Any:
-    user = current_user()
-    sub_id = create_submission(assignment_id, course_id, user["user_id"], request.form.get("content_text", ""), request.form.get("attachment_upload_id") or None)
-    return redirect(url_for("assignment_detail_view", course_id=course_id, assignment_id=assignment_id))
-
-
-@app.post("/courses/<int:course_id>/assignments/<int:assignment_id>/submissions/<int:submission_id>")
-@login_required
-def submission_update_html(course_id: int, assignment_id: int, submission_id: int) -> Any:
-    user = current_user()
-    update_submission(submission_id, user["user_id"], request.form.get("content_text", ""), request.form.get("attachment_upload_id") or None)
-    return redirect(url_for("assignment_detail_view", course_id=course_id, assignment_id=assignment_id))
-
-
-@app.get("/my/submissions")
-@login_required
-def my_submissions_view() -> Any:
-    return render_template("submissions.html", submissions=list_submissions_for_student(current_user()["user_id"]))
-
-
-@app.get("/courses/<int:course_id>/assignments/<int:assignment_id>/submissions")
-@login_required
-def assignment_submissions_view(course_id: int, assignment_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    return render_template("submissions.html", submissions=list_submissions_for_assignment(assignment_id))
-
-
-@app.get("/api/my/submissions")
-@login_required
-def api_my_submissions() -> Any:
-    return json_response({"submissions": list_json_rows(list_submissions_for_student(current_user()["user_id"]))})
-
-
-@app.get("/api/courses/<int:course_id>/assignments/<int:assignment_id>/submissions")
-@login_required
-def api_assignment_submissions(course_id: int, assignment_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    return json_response({"submissions": list_json_rows(list_submissions_for_assignment(assignment_id))})
-
-
-@app.get("/courses/<int:course_id>/uploads")
-@login_required
-def uploads_list_view(course_id: int) -> Any:
-    course_member_required(course_id)
-    return render_template("uploads.html", course=get_course(course_id), uploads=list_uploads(course_id))
-
-
-@app.get("/courses/<int:course_id>/uploads/new")
-@login_required
-def uploads_new_view(course_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    return render_template("upload_form.html", course=get_course(course_id))
-
-
-@app.post("/courses/<int:course_id>/uploads")
-@login_required
-def uploads_create_html(course_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    f = request.files.get("file")
-    if not f:
-        abort(400)
-    upload_dir = ensure_upload_dir()
-    safe_name = secure_filename(f.filename or "upload.bin")
-    storage_name = f"{datetime.now(timezone.utc).timestamp():.0f}_{safe_name}"
-    storage_path = os.path.join(upload_dir, storage_name)
-    f.save(storage_path)
-    upload_id = create_upload_record(course_id, current_user()["user_id"], safe_name, storage_path)
-    return redirect(url_for("uploads_list_view", course_id=course_id))
-
-
-@app.get("/courses/<int:course_id>/uploads/<int:upload_id>/download")
-@login_required
-def upload_download_view(course_id: int, upload_id: int) -> Any:
-    course_member_required(course_id)
-    upload = get_upload(upload_id)
-    if not upload:
-        abort(404)
-    return send_file(upload["storage_path"], as_attachment=True, download_name=upload["original_name"])
-
-
-@app.post("/courses/<int:course_id>/uploads/<int:upload_id>/delete")
-@login_required
-def upload_delete_html(course_id: int, upload_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    upload = get_upload(upload_id)
-    if upload and os.path.exists(upload["storage_path"]):
-        os.remove(upload["storage_path"])
-    delete_upload_record(upload_id)
-    return redirect(url_for("uploads_list_view", course_id=course_id))
+    return json_response({"assignment": assignment})
 
 
 @app.post("/api/courses/<int:course_id>/uploads")
-@login_required
 def api_upload_create(course_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
+    user = staff_required(course_id)
     f = request.files.get("file")
     if not f:
         abort(400)
     upload_dir = ensure_upload_dir()
-    safe_name = secure_filename(f.filename or "upload.bin")
-    storage_name = f"{datetime.now(timezone.utc).timestamp():.0f}_{safe_name}"
+    original_name = secure_filename(f.filename or "upload.bin")
+    storage_name = f"{datetime.now(timezone.utc).timestamp():.0f}_{original_name}"
     storage_path = os.path.join(upload_dir, storage_name)
     f.save(storage_path)
-    upload_id = create_upload_record(course_id, current_user()["user_id"], safe_name, storage_path)
+    upload_id = insert_and_return_id(
+        "INSERT INTO uploads(course_id, uploaded_by, original_name, storage_path, created_at) VALUES(?,?,?,?,?)",
+        (course_id, user["user_id"], original_name, storage_path, utcnow()),
+    )
     return json_response({"upload_id": upload_id}, 201)
 
 
 @app.get("/api/courses/<int:course_id>/uploads")
-@login_required
 def api_uploads_list(course_id: int) -> Any:
     course_member_required(course_id)
-    return json_response({"uploads": list_json_rows(list_uploads(course_id))})
+    return json_response({"uploads": fetch_all("SELECT * FROM uploads WHERE course_id = ? ORDER BY upload_id", (course_id,))})
 
 
 @app.get("/api/courses/<int:course_id>/uploads/<int:upload_id>/download")
-@login_required
 def api_upload_download(course_id: int, upload_id: int) -> Any:
     course_member_required(course_id)
-    upload = get_upload(upload_id)
+    upload = fetch_one("SELECT * FROM uploads WHERE upload_id = ? AND course_id = ?", (upload_id, course_id))
     if not upload:
         abort(404)
     return send_file(upload["storage_path"], as_attachment=True, download_name=upload["original_name"])
 
 
-@app.delete("/api/courses/<int:course_id>/uploads/<int:upload_id>")
-@login_required
-def api_upload_delete(course_id: int, upload_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    upload = get_upload(upload_id)
-    if upload and os.path.exists(upload["storage_path"]):
-        os.remove(upload["storage_path"])
-    delete_upload_record(upload_id)
-    return json_response({"ok": True})
+@app.post("/api/courses/<int:course_id>/assignments/<int:assignment_id>/submissions")
+def api_submission_create(course_id: int, assignment_id: int) -> Any:
+    user = course_member_required(course_id)
+    payload = request.get_json(silent=True) or {}
+    submission_id = insert_and_return_id(
+        "INSERT OR REPLACE INTO submissions(assignment_id, course_id, student_id, content_text, attachment_upload_id, created_at, updated_at) VALUES(?,?,?,?,?,?,?)",
+        (
+            assignment_id,
+            course_id,
+            user["user_id"],
+            str(payload.get("content_text", "")),
+            payload.get("attachment_upload_id"),
+            utcnow(),
+            utcnow(),
+        ),
+    )
+    return json_response({"submission_id": submission_id}, 201)
 
 
-@app.get("/courses/<int:course_id>/questions")
-@login_required
-def questions_list_view(course_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    return render_template("questions.html", course=get_course(course_id), questions=list_questions(course_id))
+@app.get("/api/my/submissions")
+def api_my_submissions() -> Any:
+    user = login_required_json()
+    if isinstance(user, Response):
+        return user
+    return json_response({"submissions": fetch_all("SELECT * FROM submissions WHERE student_id = ? ORDER BY submission_id", (user["user_id"],))})
 
 
-@app.post("/courses/<int:course_id>/questions")
-@login_required
-def questions_create_html(course_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    qid = create_question(course_id, current_user()["user_id"], request.form.get("qtype", ""), request.form.get("prompt", ""), request.form.get("options_json") or None, request.form.get("answer_json") or None)
-    return redirect(url_for("questions_list_view", course_id=course_id))
-
-
-@app.get("/courses/<int:course_id>/questions/new")
-@login_required
-def question_new_view(course_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    return render_template("question_form.html", course=get_course(course_id), question=None, action=url_for("questions_create_html", course_id=course_id))
-
-
-@app.get("/courses/<int:course_id>/questions/<int:question_id>")
-@login_required
-def question_detail_view(course_id: int, question_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    q = get_question(question_id)
-    if not q:
-        abort(404)
-    return render_template("question_detail.html", course=get_course(course_id), question=q)
-
-
-@app.get("/courses/<int:course_id>/questions/<int:question_id>/edit")
-@login_required
-def question_edit_view(course_id: int, question_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    q = get_question(question_id)
-    if not q:
-        abort(404)
-    return render_template("question_form.html", course=get_course(course_id), question=q, action=url_for("question_update_html", course_id=course_id, question_id=question_id))
-
-
-@app.post("/courses/<int:course_id>/questions/<int:question_id>")
-@login_required
-def question_update_html(course_id: int, question_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    update_question(question_id, request.form.get("qtype", ""), request.form.get("prompt", ""), request.form.get("options_json") or None, request.form.get("answer_json") or None)
-    return redirect(url_for("questions_list_view", course_id=course_id))
-
-
-@app.post("/courses/<int:course_id>/questions/<int:question_id>/delete")
-@login_required
-def question_delete_html(course_id: int, question_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    delete_question(question_id)
-    return redirect(url_for("questions_list_view", course_id=course_id))
-
-
-@app.get("/api/courses/<int:course_id>/questions")
-@login_required
-def api_questions_list(course_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    return json_response({"questions": list_json_rows(list_questions(course_id))})
+@app.get("/api/courses/<int:course_id>/assignments/<int:assignment_id>/submissions")
+def api_assignment_submissions(course_id: int, assignment_id: int) -> Any:
+    staff_required(course_id)
+    return json_response({"submissions": fetch_all("SELECT * FROM submissions WHERE course_id = ? AND assignment_id = ? ORDER BY submission_id", (course_id, assignment_id))})
 
 
 @app.post("/api/courses/<int:course_id>/questions")
-@login_required
 def api_questions_create(course_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    payload = get_json()
-    options_json = payload.get("options_json")
-    answer_json = payload.get("answer_json")
-    if options_json is not None and not isinstance(options_json, str):
-        options_json = json.dumps(options_json)
-    if answer_json is not None and not isinstance(answer_json, str):
-        answer_json = json.dumps(answer_json)
-    qid = create_question(course_id, current_user()["user_id"], payload.get("qtype", ""), payload.get("prompt", ""), options_json, answer_json)
-    return json_response({"question_id": qid}, 201)
+    user = staff_required(course_id)
+    payload = request.get_json(silent=True) or {}
+    options_json = serialize_if_needed(payload.get("options_json"))
+    answer_json = serialize_if_needed(payload.get("answer_json"))
+    question_id = insert_and_return_id(
+        "INSERT INTO questions(course_id, created_by, qtype, prompt, options_json, answer_json, created_at, updated_at) VALUES(?,?,?,?,?,?,?,?)",
+        (course_id, user["user_id"], str(payload.get("qtype", "")), str(payload.get("prompt", "")), options_json, answer_json, utcnow(), utcnow()),
+    )
+    return json_response({"question_id": question_id}, 201)
+
+
+@app.get("/api/courses/<int:course_id>/questions")
+def api_questions_list(course_id: int) -> Any:
+    course_member_required(course_id)
+    return json_response({"questions": fetch_all("SELECT * FROM questions WHERE course_id = ? ORDER BY question_id", (course_id,))})
 
 
 @app.get("/api/courses/<int:course_id>/questions/<int:question_id>")
-@login_required
 def api_question_detail(course_id: int, question_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    q = get_question(question_id)
-    if not q:
-        abort(404)
-    return json_response({"question": dict(q)})
-
-
-@app.put("/api/courses/<int:course_id>/questions/<int:question_id>")
-@login_required
-def api_question_update(course_id: int, question_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    payload = get_json()
-    options_json = payload.get("options_json")
-    answer_json = payload.get("answer_json")
-    if options_json is not None and not isinstance(options_json, str):
-        options_json = json.dumps(options_json)
-    if answer_json is not None and not isinstance(answer_json, str):
-        answer_json = json.dumps(answer_json)
-    update_question(question_id, payload.get("qtype", ""), payload.get("prompt", ""), options_json, answer_json)
-    return json_response({"ok": True})
-
-
-@app.delete("/api/courses/<int:course_id>/questions/<int:question_id>")
-@login_required
-def api_question_delete(course_id: int, question_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    delete_question(question_id)
-    return json_response({"ok": True})
-
-
-@app.get("/courses/<int:course_id>/quizzes")
-@login_required
-def quizzes_list_view(course_id: int) -> Any:
     course_member_required(course_id)
-    return render_template("quizzes.html", course=get_course(course_id), quizzes=list_quizzes(course_id))
-
-
-@app.get("/courses/<int:course_id>/quizzes/new")
-@login_required
-def quiz_new_view(course_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    return render_template("quiz_form.html", course=get_course(course_id), quiz=None, action=url_for("quizzes_create_html", course_id=course_id))
-
-
-@app.post("/courses/<int:course_id>/quizzes")
-@login_required
-def quizzes_create_html(course_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    qid = create_quiz(course_id, current_user()["user_id"], request.form.get("title", ""), request.form.get("description", ""), request.form.get("open_at") or None, request.form.get("due_at") or None)
-    return redirect(url_for("quizzes_list_view", course_id=course_id))
-
-
-@app.get("/courses/<int:course_id>/quizzes/<int:quiz_id>")
-@login_required
-def quiz_detail_view(course_id: int, quiz_id: int) -> Any:
-    course_member_required(course_id)
-    quiz = get_quiz(quiz_id)
-    if not quiz:
+    question = fetch_one("SELECT * FROM questions WHERE question_id = ? AND course_id = ?", (question_id, course_id))
+    if not question:
         abort(404)
-    return render_template("quiz_detail.html", course=get_course(course_id), quiz=quiz, questions=get_quiz_question_map(quiz_id))
-
-
-@app.get("/courses/<int:course_id>/quizzes/<int:quiz_id>/edit")
-@login_required
-def quiz_edit_view(course_id: int, quiz_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    quiz = get_quiz(quiz_id)
-    if not quiz:
-        abort(404)
-    return render_template("quiz_form.html", course=get_course(course_id), quiz=quiz, action=url_for("quiz_update_html", course_id=course_id, quiz_id=quiz_id))
-
-
-@app.post("/courses/<int:course_id>/quizzes/<int:quiz_id>")
-@login_required
-def quiz_update_html(course_id: int, quiz_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    update_quiz(quiz_id, request.form.get("title", ""), request.form.get("description", ""), request.form.get("open_at") or None, request.form.get("due_at") or None)
-    return redirect(url_for("quizzes_list_view", course_id=course_id))
-
-
-@app.post("/courses/<int:course_id>/quizzes/<int:quiz_id>/delete")
-@login_required
-def quiz_delete_html(course_id: int, quiz_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    delete_quiz(quiz_id)
-    return redirect(url_for("quizzes_list_view", course_id=course_id))
-
-
-@app.get("/courses/<int:course_id>/quizzes/<int:quiz_id>/questions")
-@login_required
-def quiz_questions_view(course_id: int, quiz_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    return render_template("quiz_questions.html", course=get_course(course_id), quiz=get_quiz(quiz_id), questions=list_questions(course_id))
-
-
-@app.post("/courses/<int:course_id>/quizzes/<int:quiz_id>/questions")
-@login_required
-def quiz_questions_add_html(course_id: int, quiz_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    add_quiz_question(quiz_id, int(request.form.get("question_id", "0")), int(request.form.get("points", "1")), int(request.form.get("position", "1")))
-    return redirect(url_for("quiz_questions_view", course_id=course_id, quiz_id=quiz_id))
-
-
-@app.post("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/questions")
-@login_required
-def api_quiz_questions_add(course_id: int, quiz_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    payload = get_json()
-    add_quiz_question(quiz_id, int(payload.get("question_id", 0)), int(payload.get("points", 1)), int(payload.get("position", 1)))
-    return json_response({"ok": True}, 201)
-
-
-@app.delete("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/questions/<int:question_id>")
-@login_required
-def api_quiz_questions_delete(course_id: int, quiz_id: int, question_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    remove_quiz_question(quiz_id, question_id)
-    return json_response({"ok": True})
-
-
-@app.get("/api/courses/<int:course_id>/quizzes")
-@login_required
-def api_quizzes_list(course_id: int) -> Any:
-    course_member_required(course_id)
-    return json_response({"quizzes": list_json_rows(list_quizzes(course_id))})
+    return json_response({"question": question})
 
 
 @app.post("/api/courses/<int:course_id>/quizzes")
-@login_required
 def api_quizzes_create(course_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    payload = get_json()
-    quiz_id = create_quiz(course_id, current_user()["user_id"], payload.get("title", ""), payload.get("description", ""), payload.get("open_at") or None, payload.get("due_at") or None)
+    user = staff_required(course_id)
+    payload = request.get_json(silent=True) or {}
+    quiz_id = insert_and_return_id(
+        "INSERT INTO quizzes(course_id, created_by, title, description, open_at, due_at, created_at, updated_at) VALUES(?,?,?,?,?,?,?,?)",
+        (
+            course_id,
+            user["user_id"],
+            str(payload.get("title", "")),
+            str(payload.get("description", "")),
+            serialize_if_needed(payload.get("open_at")),
+            serialize_if_needed(payload.get("due_at")),
+            utcnow(),
+            utcnow(),
+        ),
+    )
     return json_response({"quiz_id": quiz_id}, 201)
 
 
+@app.get("/api/courses/<int:course_id>/quizzes")
+def api_quizzes_list(course_id: int) -> Any:
+    course_member_required(course_id)
+    return json_response({"quizzes": fetch_all("SELECT * FROM quizzes WHERE course_id = ? ORDER BY quiz_id", (course_id,))})
+
+
 @app.get("/api/courses/<int:course_id>/quizzes/<int:quiz_id>")
-@login_required
 def api_quiz_detail(course_id: int, quiz_id: int) -> Any:
     course_member_required(course_id)
-    quiz = get_quiz(quiz_id)
+    quiz = fetch_one("SELECT * FROM quizzes WHERE quiz_id = ? AND course_id = ?", (quiz_id, course_id))
     if not quiz:
         abort(404)
-    return json_response({"quiz": dict(quiz)})
+    return json_response({"quiz": quiz})
 
 
-@app.put("/api/courses/<int:course_id>/quizzes/<int:quiz_id>")
-@login_required
-def api_quiz_update(course_id: int, quiz_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    payload = get_json()
-    update_quiz(quiz_id, payload.get("title", ""), payload.get("description", ""), payload.get("open_at") or None, payload.get("due_at") or None)
-    return json_response({"ok": True})
-
-
-@app.delete("/api/courses/<int:course_id>/quizzes/<int:quiz_id>")
-@login_required
-def api_quiz_delete(course_id: int, quiz_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]):
-        abort(403)
-    delete_quiz(quiz_id)
-    return json_response({"ok": True})
-
-
-@app.post("/courses/<int:course_id>/quizzes/<int:quiz_id>/start")
-@login_required
-def start_attempt_html(course_id: int, quiz_id: int) -> Any:
-    if not is_staff(course_id, current_user()["user_id"]) and user_role_in_course(course_id, current_user()["user_id"]) != "student":
-        abort(403)
-    attempt_id = create_attempt(quiz_id, course_id, current_user()["user_id"])
-    return redirect(url_for("quiz_detail_view", course_id=course_id, quiz_id=quiz_id))
-
-
-@app.post("/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/<int:attempt_id>/answers")
-@login_required
-def answer_question_html(course_id: int, quiz_id: int, attempt_id: int) -> Any:
-    payload = request.form.to_dict()
-    create_or_replace_answer(attempt_id, int(payload.get("question_id", "0")), payload.get("answer_json", "null"))
-    return redirect(url_for("quiz_detail_view", course_id=course_id, quiz_id=quiz_id))
-
-
-@app.post("/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/<int:attempt_id>/submit")
-@login_required
-def submit_attempt_html(course_id: int, quiz_id: int, attempt_id: int) -> Any:
-    submit_attempt(attempt_id)
-    return redirect(url_for("quiz_detail_view", course_id=course_id, quiz_id=quiz_id))
+@app.post("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/questions")
+def api_quiz_questions_add(course_id: int, quiz_id: int) -> Any:
+    staff_required(course_id)
+    payload = request.get_json(silent=True) or {}
+    with get_conn() as conn:
+        conn.execute(
+            "INSERT OR REPLACE INTO quiz_questions(quiz_id, question_id, points, position) VALUES(?,?,?,?)",
+            (quiz_id, int(payload.get("question_id", 0)), int(payload.get("points", 1)), int(payload.get("position", 1))),
+        )
+        conn.commit()
+    return json_response({"ok": True}, 201)
 
 
 @app.post("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/start")
-@login_required
 def api_start_attempt(course_id: int, quiz_id: int) -> Any:
-    attempt_id = create_attempt(quiz_id, course_id, current_user()["user_id"])
+    user = course_member_required(course_id)
+    attempt_id = insert_and_return_id(
+        "INSERT INTO quiz_attempts(quiz_id, course_id, student_id, started_at, submitted_at) VALUES(?,?,?,?,NULL)",
+        (quiz_id, course_id, user["user_id"], utcnow()),
+    )
     return json_response({"attempt_id": attempt_id}, 201)
 
 
 @app.post("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/<int:attempt_id>/answers")
-@login_required
 def api_answer_question(course_id: int, quiz_id: int, attempt_id: int) -> Any:
-    payload = get_json()
-    create_or_replace_answer(attempt_id, int(payload.get("question_id", 0)), payload.get("answer_json", "null"))
+    course_member_required(course_id)
+    payload = request.get_json(silent=True) or {}
+    with get_conn() as conn:
+        conn.execute(
+            "INSERT OR REPLACE INTO quiz_answers(attempt_id, question_id, answer_json, created_at) VALUES(?,?,?,?)",
+            (attempt_id, int(payload.get("question_id", 0)), serialize_if_needed(payload.get("answer_json")) or "null", utcnow()),
+        )
+        conn.commit()
     return json_response({"ok": True})
 
 
 @app.post("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/<int:attempt_id>/submit")
-@login_required
 def api_submit_attempt(course_id: int, quiz_id: int, attempt_id: int) -> Any:
-    submit_attempt(attempt_id)
+    course_member_required(course_id)
+    with get_conn() as conn:
+        conn.execute(
+            "UPDATE quiz_attempts SET submitted_at = ? WHERE attempt_id = ? AND quiz_id = ? AND course_id = ?",
+            (utcnow(), attempt_id, quiz_id, course_id),
+        )
+        conn.commit()
     return json_response({"ok": True})
 
 
 @app.get("/api/my/quizzes/attempts")
-@login_required
 def api_my_attempts() -> Any:
-    return json_response({"attempts": list_json_rows(list_attempts_for_student(current_user()["user_id"]))})
+    user = login_required_json()
+    if isinstance(user, Response):
+        return user
+    return json_response({"attempts": fetch_all("SELECT * FROM quiz_attempts WHERE student_id = ? ORDER BY attempt_id", (user["user_id"],))})
 
 
 if __name__ == "__main__":
