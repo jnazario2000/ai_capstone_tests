@@ -36,8 +36,7 @@ class PacManGame:
         )
         
         self.ghosts: List[Ghost] = []
-        ghost_spawns = self.board.ghost_spawns if self.board.ghost_spawns else [self.board.pacman_spawn]
-        for gs in ghost_spawns:
+        for gs in self.board.ghost_spawns:
             self.ghosts.append(Ghost(pos=gs, spawn=gs))
 
     @property
@@ -225,9 +224,9 @@ def run_cli(level_map: Optional[List[str] | str] = None, input_fn: Optional[Call
             direction = key_map[cmd]
             game.step(direction)
         else:
-            if output_fn:
+            if output_fn is not None:
                 output_fn(f"Unknown key '{raw_input}'. Use W, A, S, D or Q.")
-            game.step()
+            continue
 
     final_output = []
     if clear_screen:

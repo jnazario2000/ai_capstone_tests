@@ -1,22 +1,34 @@
-"""Dataclasses for PacMan and Ghost."""
+"""Pac-Man and Ghost entity definitions."""
 
-from dataclasses import dataclass
-from typing import Tuple
+from typing import Tuple, Optional, List
 
-VALID_DIRECTIONS = {"UP", "DOWN", "LEFT", "RIGHT"}
+VALID_DIRECTIONS: List[str] = ["UP", "DOWN", "LEFT", "RIGHT"]
 
-@dataclass
 class PacMan:
-    pos: Tuple[int, int]
-    spawn: Tuple[int, int]
-    direction: str | None = None
-    pending_direction: str | None = None
+    def __init__(
+        self,
+        pos: Tuple[int, int],
+        spawn: Tuple[int, int],
+        direction: Optional[str] = None,
+        pending_direction: Optional[str] = None
+    ) -> None:
+        self.pos = pos
+        self.spawn = spawn
+        self.direction = direction
+        self.pending_direction = pending_direction
 
-@dataclass
 class Ghost:
-    pos: Tuple[int, int]
-    spawn: Tuple[int, int]
-    direction: str | None = None
-    frightened: bool = False
-    respawn_timer: int = 0
-    prev_pos: Tuple[int, int] | None = None
+    def __init__(
+        self,
+        pos: Tuple[int, int],
+        spawn: Tuple[int, int],
+        direction: Optional[str] = None,
+        frightened: bool = False,
+        respawn_timer: int = 0
+    ) -> None:
+        self.pos = pos
+        self.spawn = spawn
+        self.direction = direction
+        self.frightened = frightened
+        self.respawn_timer = respawn_timer
+        self.prev_pos = pos
