@@ -1,7 +1,6 @@
 """Main Pac-Man game logic and CLI entrypoint."""
 
-import sys
-from typing import List, Tuple, Callable, Dict, Any
+from typing import List, Dict, Any, Optional, Callable
 
 from board import Board
 from entities import PacMan, Ghost, VALID_DIRECTIONS
@@ -29,6 +28,7 @@ class PacManGame:
         self.status = "playing"  # "playing", "won", "lost"
         self.frightened_timer = 0
         self.combo_count = 0
+        self._power_pellet_activated_tick = 0
         
         self.pacman = PacMan(
             pos=self.board.pacman_spawn,
@@ -36,7 +36,6 @@ class PacManGame:
         )
         
         self.ghosts: List[Ghost] = []
-        # If no explicit ghost spawn, default to board center or pacman spawn
         ghost_spawns = self.board.ghost_spawns if self.board.ghost_spawns else [self.board.pacman_spawn]
         for gs in ghost_spawns:
             self.ghosts.append(Ghost(pos=gs, spawn=gs))
@@ -58,9 +57,9 @@ class PacManGame:
             return self._summary_dict()
 
         self.tick += 1
+        pacman_prev_pos = self.pacman.pos
 
         # 1. Move Pac-Man
-        # Check pending direction first
         moved = False
         if self.pacman.pending_direction is not None:
             next_pos = self.board.get_next_pos(self.pacman.pos, self.pacman.pending_direction)
@@ -73,9 +72,6 @@ class PacManGame:
             next_pos = self.board.get_next_pos(self.pacman.pos, self.pacman.direction)
             if next_pos != self.pacman.pos:
                 self.pacman.pos = next_pos
-            else:
-                # Current direction blocked, keep pending direction retained
-                pass
 
         # 2. Resolve tile pickup
         p_pos = self.pacman.pos
@@ -87,10 +83,10 @@ class PacManGame:
             self.score += 50
             self.frightened_timer = self.frightened_duration
             self.combo_count = 0
+            self._power_pellet_activated_tick = self.tick
             for g in self.ghosts:
                 if g.respawn_timer == 0:
                     g.frightened = True
-                    # Reverse frightened ghost's direction if set
                     if g.direction == "UP": g.direction = "DOWN"
                     elif g.direction == "DOWN": g.direction = "UP"
                     elif g.direction == "LEFT": g.direction = "RIGHT"
@@ -102,20 +98,68 @@ class PacManGame:
             return self._summary_dict()
 
         # 4. Move ghosts
-        # Frightened ghosts move on 2nd, 4th, 6th frightened ticks etc.
-        # frightened_timer starts at frightened_duration and ticks down.
-        # Elapsed frightened ticks = frightened_duration - frightened_timer
-        elapsed_frightened = self.frightened_duration - self.frightened_timer if self.frightened_timer > 0 else 0
+        elapsed_frightened = self.tick - self._power_pellet_activated_tick if self.frightened_timer > 0 else 0
         frightened_tick = (elapsed_frightened > 0 and elapsed_frightened % 2 == 0)
 
         ghost_prev_positions = {id(g): g.pos for g in self.ghosts}
-        pacman_prev_pos = p_pos # Note: pacman already moved, but for head-on check we need what was before or track positions.
-        # Actually, let's track pacman_prev_pos explicitly in step:
-        # We can store pacman's pos before move at the start of step():
-        pass
 
-        # Let's refine pacman prev pos tracking inside step properly:
-        # (We will capture pac_prev at the very beginning of step)
+        for g in self.ghosts:
+            move_ghost(g, self.pacman.pos, self.board, frightened_tick)
+
+        # 5. Resolve collisions
+        collision_occurred = False
+        frightened_eaten = []
+
+        for g in self.ghosts:
+            if g.respawn_timer > 0:
+                continue
+            
+            g_prev = ghost_prev_positions.get(id(g), g.pos)
+            same_tile = (self.pacman.pos == g.pos)
+            head_on = (self.pacman.pos == g_prev and g.pos == pacman_prev_pos)
+
+            if same_tile or head_on:
+                if g.frightened:
+                    frightened_eaten.append(g)
+                else:
+                    collision_occurred = True
+
+        if frightened_eaten:
+            for g in frightened_eaten:
+                points = 200 * (2 ** self.combo_count)
+                self.score += points
+                self.combo_count += 1
+                g.frightened = False
+                g.respawn_timer = self.respawn_duration
+                g.pos = g.spawn
+                g.direction = None
+
+        if collision_occurred:
+            self.lives -= 1
+            if self.lives <= 0:
+                self.status = "lost"
+            else:
+                self.pacman.pos = self.pacman.spawn
+                self.pacman.direction = None
+                self.pacman.pending_direction = None
+                for g in self.ghosts:
+                    g.pos = g.spawn
+                    g.direction = None
+                    g.frightened = False
+                    g.respawn_timer = 0
+                self.frightened_timer = 0
+                self.combo_count = 0
+
+        # 6. Decrement frightened_timer at end of tick on ticks AFTER power-pellet activation
+        if self.frightened_timer > 0:
+            if self.tick > self._power_pellet_activated_tick:
+                self.frightened_timer -= 1
+                if self.frightened_timer == 0:
+                    self.combo_count = 0
+                    for g in self.ghosts:
+                        g.frightened = False
+
+        return self._summary_dict()
 
     def _summary_dict(self) -> Dict[str, Any]:
         return {
@@ -131,122 +175,7 @@ class PacManGame:
         return self.board.render_ascii(self.pacman.pos, self.ghosts, self.frightened_timer > 0)
 
 
-# Overwrite step method with precise tracking of prev positions for collision
-def _accurate_step(self, direction: str | None = None) -> Dict[str, Any]:
-    if direction is not None:
-        self.set_direction(direction)
-
-    if self.status != "playing":
-        return self._summary_dict()
-
-    self.tick += 1
-    pacman_prev_pos = self.pacman.pos
-
-    # 1. Move Pac-Man
-    moved = False
-    if self.pacman.pending_direction is not None:
-        next_pos = self.board.get_next_pos(self.pacman.pos, self.pacman.pending_direction)
-        if next_pos != self.pacman.pos:
-            self.pacman.direction = self.pacman.pending_direction
-            self.pacman.pos = next_pos
-            moved = True
-
-    if not moved and self.pacman.direction is not None:
-        next_pos = self.board.get_next_pos(self.pacman.pos, self.pacman.direction)
-        if next_pos != self.pacman.pos:
-            self.pacman.pos = next_pos
-
-    # 2. Resolve pellet pickup
-    p_pos = self.pacman.pos
-    if p_pos in self.board.pellets:
-        self.board.pellets.remove(p_pos)
-        self.score += 10
-    elif p_pos in self.board.power_pellets:
-        self.board.power_pellets.remove(p_pos)
-        self.score += 50
-        self.frightened_timer = self.frightened_duration
-        self.combo_count = 0
-        for g in self.ghosts:
-            if g.respawn_timer == 0:
-                g.frightened = True
-                if g.direction == "UP": g.direction = "DOWN"
-                elif g.direction == "DOWN": g.direction = "UP"
-                elif g.direction == "LEFT": g.direction = "RIGHT"
-                elif g.direction == "RIGHT": g.direction = "LEFT"
-
-    # 3. Check win condition
-    if self.remaining_pellets == 0:
-        self.status = "won"
-        return self._summary_dict()
-
-    # 4. Move ghosts
-    elapsed_frightened = self.frightened_duration - self.frightened_timer if self.frightened_timer > 0 else 0
-    frightened_tick = (elapsed_frightened > 0 and elapsed_frightened % 2 == 0)
-
-    ghost_prev_positions = {id(g): g.pos for g in self.ghosts}
-
-    for g in self.ghosts:
-        move_ghost(g, self.pacman.pos, self.board, frightened_tick)
-
-    # 5. Resolve collisions (Same-Tile AND Head-On Swap)
-    collision_occurred = False
-    frightened_eaten = []
-
-    for g in self.ghosts:
-        if g.respawn_timer > 0:
-            continue
-        
-        g_prev = ghost_prev_positions.get(id(g), g.pos)
-        same_tile = (self.pacman.pos == g.pos)
-        head_on = (self.pacman.pos == g_prev and g.pos == pacman_prev_pos)
-
-        if same_tile or head_on:
-            if g.frightened:
-                frightened_eaten.append(g)
-            else:
-                collision_occurred = True
-
-    if frightened_eaten:
-        for g in frightened_eaten:
-            points = 200 * (2 ** self.combo_count)
-            self.score += points
-            self.combo_count += 1
-            g.frightened = False
-            g.respawn_timer = self.respawn_duration
-            g.pos = g.spawn
-            g.direction = None
-
-    if collision_occurred:
-        self.lives -= 1
-        if self.lives <= 0:
-            self.status = "lost"
-        else:
-            # Reset positions and state
-            self.pacman.pos = self.pacman.spawn
-            self.pacman.direction = None
-            self.pacman.pending_direction = None
-            for g in self.ghosts:
-                g.pos = g.spawn
-                g.direction = None
-                g.frightened = False
-                g.respawn_timer = 0
-            self.frightened_timer = 0
-            self.combo_count = 0
-
-    # 6. Decrement frightened_timer at end of tick on ticks AFTER power-pellet activation
-    if self.frightened_timer > 0:
-        self.frightened_timer -= 1
-        if self.frightened_timer == 0:
-            self.combo_count = 0
-            for g in self.ghosts:
-                g.frightened = False
-
-    return self._summary_dict()
-
-PacManGame.step = _accurate_step
-
-
-def run_cli(level_map=None, input_fn=None, output_fn=None, clear_screen: bool = True) -> PacManGame:
+def run_cli(level_map: Optional[List[str] | str] = None, input_fn: Optional[Callable[[str], str]] = None, output_fn: Optional[Callable[[str], None]] = None, clear_screen: bool = True) -> PacManGame:
     if level_map is None:
         level_map = DEFAULT_LEVEL
     if output_fn is None:
@@ -283,7 +212,6 @@ def run_cli(level_map=None, input_fn=None, output_fn=None, clear_screen: bool = 
             else:
                 raw_input = input("Move (W/A/S/D/Q): ")
         except (EOFError, KeyboardInterrupt):
-            game.status = "lost"
             break
 
         if raw_input is None:
@@ -292,27 +220,25 @@ def run_cli(level_map=None, input_fn=None, output_fn=None, clear_screen: bool = 
             cmd = raw_input.strip().lower()
 
         if cmd in ('q', 'quit'):
-            game.status = "lost"
             break
         elif cmd in key_map:
             direction = key_map[cmd]
             game.step(direction)
         else:
-            # Ignore unknown keys gracefully with a short hint
             if output_fn:
                 output_fn(f"Unknown key '{raw_input}'. Use W, A, S, D or Q.")
-            # Step game without changing direction
             game.step()
 
-    # Final render & summary
     final_output = []
     if clear_screen:
         final_output.append("\033[2J\033[H")
     final_output.append(game.render_ascii())
     if game.status == "won":
         final_output.append(f"\nYOU WON! Final Score: {game.score}")
-    else:
+    elif game.status == "lost":
         final_output.append(f"\nGAME OVER. Final Score: {game.score}")
+    else:
+        final_output.append(f"\nQUIT. Final Score: {game.score}")
 
     output_fn("\n".join(final_output))
     return game

@@ -1,0 +1,1116 @@
+{
+  "summary": {
+    "node_count": 34,
+    "edge_count": 168,
+    "files_indexed": 4,
+    "classes_indexed": 4,
+    "functions_indexed": 13,
+    "tests_indexed": 13,
+    "import_edges": 5,
+    "call_edges": 15,
+    "coverage_edges": 131
+  },
+  "nodes": [
+    {
+      "id": "class:board.py:Board",
+      "type": "class",
+      "file": "board.py",
+      "symbol": "Board",
+      "start_line": 5,
+      "end_line": 103
+    },
+    {
+      "id": "class:entities.py:Ghost",
+      "type": "class",
+      "file": "entities.py",
+      "symbol": "Ghost",
+      "start_line": 16,
+      "end_line": 22
+    },
+    {
+      "id": "class:entities.py:PacMan",
+      "type": "class",
+      "file": "entities.py",
+      "symbol": "PacMan",
+      "start_line": 9,
+      "end_line": 13
+    },
+    {
+      "id": "class:game.py:PacManGame",
+      "type": "class",
+      "file": "game.py",
+      "symbol": "PacManGame",
+      "start_line": 19,
+      "end_line": 175
+    },
+    {
+      "id": "file:ai.py",
+      "type": "file",
+      "file": "ai.py",
+      "symbol": "ai.py",
+      "start_line": 1,
+      "end_line": 80
+    },
+    {
+      "id": "file:board.py",
+      "type": "file",
+      "file": "board.py",
+      "symbol": "board.py",
+      "start_line": 1,
+      "end_line": 103
+    },
+    {
+      "id": "file:entities.py",
+      "type": "file",
+      "file": "entities.py",
+      "symbol": "entities.py",
+      "start_line": 1,
+      "end_line": 22
+    },
+    {
+      "id": "file:game.py",
+      "type": "file",
+      "file": "game.py",
+      "symbol": "game.py",
+      "start_line": 1,
+      "end_line": 248
+    },
+    {
+      "id": "func:ai.py:move_ghost",
+      "type": "function",
+      "file": "ai.py",
+      "symbol": "move_ghost",
+      "start_line": 22,
+      "end_line": 80
+    },
+    {
+      "id": "func:board.py:Board.__init__",
+      "type": "function",
+      "file": "board.py",
+      "symbol": "Board.__init__",
+      "start_line": 6,
+      "end_line": 20
+    },
+    {
+      "id": "func:board.py:Board._parse_board",
+      "type": "function",
+      "file": "board.py",
+      "symbol": "Board._parse_board",
+      "start_line": 22,
+      "end_line": 41
+    },
+    {
+      "id": "func:board.py:Board.get_next_pos",
+      "type": "function",
+      "file": "board.py",
+      "symbol": "Board.get_next_pos",
+      "start_line": 49,
+      "end_line": 78
+    },
+    {
+      "id": "func:board.py:Board.is_wall",
+      "type": "function",
+      "file": "board.py",
+      "symbol": "Board.is_wall",
+      "start_line": 43,
+      "end_line": 47
+    },
+    {
+      "id": "func:board.py:Board.render_ascii",
+      "type": "function",
+      "file": "board.py",
+      "symbol": "Board.render_ascii",
+      "start_line": 80,
+      "end_line": 103
+    },
+    {
+      "id": "func:game.py:PacManGame.__init__",
+      "type": "function",
+      "file": "game.py",
+      "symbol": "PacManGame.__init__",
+      "start_line": 20,
+      "end_line": 41
+    },
+    {
+      "id": "func:game.py:PacManGame._summary_dict",
+      "type": "function",
+      "file": "game.py",
+      "symbol": "PacManGame._summary_dict",
+      "start_line": 164,
+      "end_line": 172
+    },
+    {
+      "id": "func:game.py:PacManGame.remaining_pellets",
+      "type": "function",
+      "file": "game.py",
+      "symbol": "PacManGame.remaining_pellets",
+      "start_line": 44,
+      "end_line": 45
+    },
+    {
+      "id": "func:game.py:PacManGame.render_ascii",
+      "type": "function",
+      "file": "game.py",
+      "symbol": "PacManGame.render_ascii",
+      "start_line": 174,
+      "end_line": 175
+    },
+    {
+      "id": "func:game.py:PacManGame.set_direction",
+      "type": "function",
+      "file": "game.py",
+      "symbol": "PacManGame.set_direction",
+      "start_line": 47,
+      "end_line": 50
+    },
+    {
+      "id": "func:game.py:PacManGame.step",
+      "type": "function",
+      "file": "game.py",
+      "symbol": "PacManGame.step",
+      "start_line": 52,
+      "end_line": 162
+    },
+    {
+      "id": "func:game.py:run_cli",
+      "type": "function",
+      "file": "game.py",
+      "symbol": "run_cli",
+      "start_line": 178,
+      "end_line": 244
+    },
+    {
+      "id": "test:tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+      "type": "test",
+      "file": "tests/test_01_board_and_movement.py",
+      "symbol": "test_buffered_turn_keeps_moving_until_corridor_opens",
+      "nodeid": "tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens"
+    },
+    {
+      "id": "test:tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked",
+      "type": "test",
+      "file": "tests/test_01_board_and_movement.py",
+      "symbol": "test_horizontal_wraparound_tunnel_open_and_blocked",
+      "nodeid": "tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked"
+    },
+    {
+      "id": "test:tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+      "type": "test",
+      "file": "tests/test_01_board_and_movement.py",
+      "symbol": "test_stops_at_walls_and_validates_direction",
+      "nodeid": "tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction"
+    },
+    {
+      "id": "test:tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+      "type": "test",
+      "file": "tests/test_02_pellets_scoring_and_win.py",
+      "symbol": "test_pellet_pickup_scores_once_and_triggers_win",
+      "nodeid": "tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win"
+    },
+    {
+      "id": "test:tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move",
+      "type": "test",
+      "file": "tests/test_02_pellets_scoring_and_win.py",
+      "symbol": "test_winning_on_final_pellet_takes_priority_over_ghost_move",
+      "nodeid": "tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move"
+    },
+    {
+      "id": "test:tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+      "type": "test",
+      "file": "tests/test_03_ghost_collisions_and_swaps.py",
+      "symbol": "test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+      "nodeid": "tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game"
+    },
+    {
+      "id": "test:tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision",
+      "type": "test",
+      "file": "tests/test_03_ghost_collisions_and_swaps.py",
+      "symbol": "test_head_on_tile_swap_counts_as_collision",
+      "nodeid": "tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision"
+    },
+    {
+      "id": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "type": "test",
+      "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+      "symbol": "test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "nodeid": "tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless"
+    },
+    {
+      "id": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+      "type": "test",
+      "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+      "symbol": "test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+      "nodeid": "tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal"
+    },
+    {
+      "id": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "type": "test",
+      "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+      "symbol": "test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "nodeid": "tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo"
+    },
+    {
+      "id": "test:tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+      "type": "test",
+      "file": "tests/test_05_cli_playable.py",
+      "symbol": "test_default_level_is_playable_and_valid",
+      "nodeid": "tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid"
+    },
+    {
+      "id": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "type": "test",
+      "file": "tests/test_05_cli_playable.py",
+      "symbol": "test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "nodeid": "tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly"
+    },
+    {
+      "id": "test:tests/test_05_cli_playable.py::test_run_cli_quit_early_and_windows_bat_launcher_exists",
+      "type": "test",
+      "file": "tests/test_05_cli_playable.py",
+      "symbol": "test_run_cli_quit_early_and_windows_bat_launcher_exists",
+      "nodeid": "tests/test_05_cli_playable.py::test_run_cli_quit_early_and_windows_bat_launcher_exists"
+    }
+  ],
+  "edges": [
+    {
+      "source": "class:board.py:Board",
+      "target": "func:board.py:Board.__init__",
+      "relation": "defines"
+    },
+    {
+      "source": "class:board.py:Board",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "defines"
+    },
+    {
+      "source": "class:board.py:Board",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "defines"
+    },
+    {
+      "source": "class:board.py:Board",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "defines"
+    },
+    {
+      "source": "class:board.py:Board",
+      "target": "func:board.py:Board.render_ascii",
+      "relation": "defines"
+    },
+    {
+      "source": "class:game.py:PacManGame",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "defines"
+    },
+    {
+      "source": "class:game.py:PacManGame",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "defines"
+    },
+    {
+      "source": "class:game.py:PacManGame",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "defines"
+    },
+    {
+      "source": "class:game.py:PacManGame",
+      "target": "func:game.py:PacManGame.render_ascii",
+      "relation": "defines"
+    },
+    {
+      "source": "class:game.py:PacManGame",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "defines"
+    },
+    {
+      "source": "class:game.py:PacManGame",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "defines"
+    },
+    {
+      "source": "file:ai.py",
+      "target": "file:board.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:ai.py",
+      "target": "file:entities.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:ai.py",
+      "target": "func:ai.py:move_ghost",
+      "relation": "defines"
+    },
+    {
+      "source": "file:board.py",
+      "target": "class:board.py:Board",
+      "relation": "defines"
+    },
+    {
+      "source": "file:entities.py",
+      "target": "class:entities.py:Ghost",
+      "relation": "defines"
+    },
+    {
+      "source": "file:entities.py",
+      "target": "class:entities.py:PacMan",
+      "relation": "defines"
+    },
+    {
+      "source": "file:game.py",
+      "target": "class:game.py:PacManGame",
+      "relation": "defines"
+    },
+    {
+      "source": "file:game.py",
+      "target": "file:ai.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:game.py",
+      "target": "file:board.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:game.py",
+      "target": "file:entities.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:game.py",
+      "target": "func:game.py:run_cli",
+      "relation": "defines"
+    },
+    {
+      "source": "func:ai.py:move_ghost",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "calls"
+    },
+    {
+      "source": "func:board.py:Board.__init__",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "calls"
+    },
+    {
+      "source": "func:board.py:Board.get_next_pos",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "calls"
+    },
+    {
+      "source": "func:game.py:PacManGame.__init__",
+      "target": "class:board.py:Board",
+      "relation": "calls"
+    },
+    {
+      "source": "func:game.py:PacManGame.__init__",
+      "target": "class:entities.py:Ghost",
+      "relation": "calls"
+    },
+    {
+      "source": "func:game.py:PacManGame.__init__",
+      "target": "class:entities.py:PacMan",
+      "relation": "calls"
+    },
+    {
+      "source": "func:game.py:PacManGame.render_ascii",
+      "target": "func:board.py:Board.render_ascii",
+      "relation": "calls"
+    },
+    {
+      "source": "func:game.py:PacManGame.step",
+      "target": "func:ai.py:move_ghost",
+      "relation": "calls"
+    },
+    {
+      "source": "func:game.py:PacManGame.step",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "calls"
+    },
+    {
+      "source": "func:game.py:PacManGame.step",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "calls"
+    },
+    {
+      "source": "func:game.py:PacManGame.step",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "calls"
+    },
+    {
+      "source": "func:game.py:run_cli",
+      "target": "class:game.py:PacManGame",
+      "relation": "calls"
+    },
+    {
+      "source": "func:game.py:run_cli",
+      "target": "func:board.py:Board.render_ascii",
+      "relation": "calls"
+    },
+    {
+      "source": "func:game.py:run_cli",
+      "target": "func:game.py:PacManGame.render_ascii",
+      "relation": "calls"
+    },
+    {
+      "source": "func:game.py:run_cli",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "calls"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+      "target": "func:ai.py:move_ghost",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+      "target": "func:board.py:Board.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked",
+      "target": "func:ai.py:move_ghost",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked",
+      "target": "func:board.py:Board.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+      "target": "func:ai.py:move_ghost",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+      "target": "func:board.py:Board.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+      "target": "func:ai.py:move_ghost",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+      "target": "func:board.py:Board.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move",
+      "target": "func:board.py:Board.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+      "target": "func:ai.py:move_ghost",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+      "target": "func:board.py:Board.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision",
+      "target": "func:ai.py:move_ghost",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision",
+      "target": "func:board.py:Board.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "target": "func:ai.py:move_ghost",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "target": "func:board.py:Board.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+      "target": "func:ai.py:move_ghost",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+      "target": "func:board.py:Board.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "target": "func:ai.py:move_ghost",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "target": "func:board.py:Board.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+      "target": "func:ai.py:move_ghost",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+      "target": "func:board.py:Board.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+      "target": "func:board.py:Board.render_ascii",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+      "target": "func:game.py:PacManGame.render_ascii",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "target": "func:ai.py:move_ghost",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "target": "func:board.py:Board.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "target": "func:board.py:Board.get_next_pos",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "target": "func:board.py:Board.render_ascii",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "target": "func:game.py:PacManGame._summary_dict",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "target": "func:game.py:PacManGame.render_ascii",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "target": "func:game.py:PacManGame.set_direction",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "target": "func:game.py:PacManGame.step",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "target": "func:game.py:run_cli",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_quit_early_and_windows_bat_launcher_exists",
+      "target": "func:board.py:Board.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_quit_early_and_windows_bat_launcher_exists",
+      "target": "func:board.py:Board._parse_board",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_quit_early_and_windows_bat_launcher_exists",
+      "target": "func:board.py:Board.render_ascii",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_quit_early_and_windows_bat_launcher_exists",
+      "target": "func:game.py:PacManGame.__init__",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_quit_early_and_windows_bat_launcher_exists",
+      "target": "func:game.py:PacManGame.remaining_pellets",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_quit_early_and_windows_bat_launcher_exists",
+      "target": "func:game.py:PacManGame.render_ascii",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/test_05_cli_playable.py::test_run_cli_quit_early_and_windows_bat_launcher_exists",
+      "target": "func:game.py:run_cli",
+      "relation": "covers"
+    }
+  ]
+}
