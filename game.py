@@ -3,17 +3,17 @@ from typing import List, Optional, Tuple, Union, Callable, Dict, Any
 from entities import PacMan, Ghost
 
 DEFAULT_LEVEL = [
-    "#################",
-    "#o.......#.......o#",
+    "#####################",
+    "#o........#........o#",
     "#.###.###.#.###.###.#",
     "#.#   #   #   #   #.#",
     "#.###.###.#.###.###.#",
-    "#........P........#",
-    "#.###.#####.###.#.#",
-    "#.#     #     #   #.#",
-    "#.##### # #####.#.#",
-    "#o....  G  ....o#",
-    "#################",
+    "#.........P.........#",
+    "#.###.###.###.###.#.#",
+    "#.#     #   #     #.#",
+    "#.##### # # #####.#.#",
+    "#o....  G G  ....o#.#",
+    "#####################",
 ]
 
 DIRECTION_MAP = {
@@ -34,7 +34,7 @@ class PacManGame:
         respawn_duration: int = 3,
     ):
         if isinstance(level_map, str):
-            self.raw_map = [line for line in level_map.strip().split("\n")]
+            self.raw_map = [line for line in level_map.strip().split("\n") if line.strip()]
         else:
             self.raw_map = list(level_map)
 
@@ -57,9 +57,12 @@ class PacManGame:
         pacman_pos: Optional[Tuple[int, int]] = None
         ghost_positions: List[Tuple[int, int]] = []
 
+        max_width = max(len(row) for row in self.raw_map) if self.raw_map else 0
+
         for r_idx, row_str in enumerate(self.raw_map):
+            padded_row = row_str.ljust(max_width)
             grid_row: List[str] = []
-            for c_idx, char in enumerate(row_str):
+            for c_idx, char in enumerate(padded_row):
                 if char == "P":
                     pacman_pos = (r_idx, c_idx)
                     grid_row.append(" ")
@@ -121,34 +124,14 @@ class PacManGame:
 
         self.tick += 1
 
+        # Save previous position for collision tracking
+        self.pacman.prev_pos = self.pacman.pos
+
         # 1. Move Pac-Man (buffered turn + tunnel wrap)
-        if self.pacman.pending_direction:
-            p_dir_delta = DIRECTION_MAP[self.pacman.pending_direction]
-            next_p_pos = self._wrap_pos((self.pacman.pos[0] + p_dir_delta[0], self.pacman.pos[1] + p_dir_delta[1]))
-            if not self._is_wall(next_p_pos):
-                self.pacman.direction = self.pacman.pending_direction
-                self.pacman.pos = next_p_pos
-
-        if self.pacman.direction and self.pacman.pos == self.pacman.spawn: # fallback check if didn't move
-            pass
-
-        if self.pacman.direction:
-            # Check if we already moved via pending direction
-            pass
-        elif self.pacman.direction is None and self.pacman.pending_direction is None:
-            pass
-
-        # Re-eval movement with current direction if pending wasn't executed or to continue moving
-        if self.pacman.direction and self.pacman.pos == self.pacman.spawn and self.tick == 1:
-            # handle initial stationary case
-            pass
-
-        # Correct standard step execution order:
-        # Try pending direction first; if invalid/wall, try current direction.
         moved = False
         if self.pacman.pending_direction:
-            d_delta = DIRECTION_MAP[self.pacman.pending_direction]
-            try_pos = self._wrap_pos((self.pacman.pos[0] + d_delta[0], self.pacman.pos[1] + d_delta[1]))
+            p_delta = DIRECTION_MAP[self.pacman.pending_direction]
+            try_pos = self._wrap_pos((self.pacman.pos[0] + p_delta[0], self.pacman.pos[1] + p_delta[1]))
             if not self._is_wall(try_pos):
                 self.pacman.direction = self.pacman.pending_direction
                 self.pacman.pos = try_pos
@@ -159,6 +142,8 @@ class PacManGame:
             try_pos = self._wrap_pos((self.pacman.pos[0] + d_delta[0], self.pacman.pos[1] + d_delta[1]))
             if not self._is_wall(try_pos):
                 self.pacman.pos = try_pos
+            else:
+                self.pacman.direction = None
 
         # 2. Resolve tile pickup
         r_p, c_p = self.pacman.pos
@@ -177,12 +162,11 @@ class PacManGame:
                 if g.respawn_timer == 0:
                     g.frightened = True
                     if g.direction:
-                        # reverse direction
                         opp = {"UP": "DOWN", "DOWN": "UP", "LEFT": "RIGHT", "RIGHT": "LEFT"}
                         if g.direction in opp:
                             g.direction = opp[g.direction]
 
-        # 3. Check win condition
+        # 3. Check win condition immediately before ghost moves
         if self.remaining_pellets <= 0:
             self.status = "won"
             return {
@@ -196,6 +180,7 @@ class PacManGame:
 
         # 4. Move ghosts
         for g in self.ghosts:
+            g.prev_pos = g.pos
             if g.respawn_timer > 0:
                 g.respawn_timer -= 1
                 if g.respawn_timer == 0:
@@ -203,17 +188,12 @@ class PacManGame:
                     g.frightened = False
                 continue
 
-            # Frightened tick logic: frightened ghosts do NOT move on activation tick or odd frightened ticks
             if g.frightened:
-                # activation tick is when frightened_timer == self.frightened_duration
                 is_activation_tick = (self.frightened_timer == self.frightened_duration)
-                # odd frightened ticks relative to activation or timer parity
                 is_odd_tick = (self.frightened_timer % 2 == 1)
                 if is_activation_tick or is_odd_tick:
-                    g.prev_pos = g.pos
                     continue
 
-            # Ghost AI movement
             valid_dirs = []
             opp_map = {"UP": "DOWN", "DOWN": "UP", "LEFT": "RIGHT", "RIGHT": "LEFT"}
             curr_opp = opp_map.get(g.direction) if g.direction else None
@@ -224,43 +204,28 @@ class PacManGame:
                     valid_dirs.append((d_name, next_g_pos))
 
             if not valid_dirs:
-                g.prev_pos = g.pos
                 continue
 
-            # Filter out opposite direction if choices exist
             non_reverse_dirs = [vd for vd in valid_dirs if vd[0] != curr_opp]
             choices = non_reverse_dirs if non_reverse_dirs else valid_dirs
 
-            # Deterministic choice based on distance to pacman or simple deterministic choice
             if g.frightened:
-                # pick farthest or deterministic choice
                 choices.sort(key=lambda x: abs(x[1][0] - self.pacman.pos[0]) + abs(x[1][1] - self.pacman.pos[1]), reverse=True)
             else:
                 choices.sort(key=lambda x: abs(x[1][0] - self.pacman.pos[0]) + abs(x[1][1] - self.pacman.pos[1]))
 
             chosen_dir, chosen_pos = choices[0]
-            g.prev_pos = g.pos
             g.direction = chosen_dir
             g.pos = chosen_pos
 
         # 5. Resolve collisions
         for g in self.ghosts:
-            # Same-tile collision
             same_tile = (g.pos == self.pacman.pos)
-            # Head-on swap collision (prev_pos swapped)
-            head_on = (g.prev_pos == self.pacman.pos and g.pos == self.pacman.spawn and g.spawn == self.pacman.pos) # simplified or explicit swap check
-            if g.prev_pos and self.pacman.pos and g.pos:
-                # standard swap: ghost was at B, now at A; pacman was at A, now at B
-                # wait, let's check exact collision: g.pos == self.pacman.pos or (g.pos == self.pacman.prev_pos and g.prev_pos == self.pacman.pos)
-                pass
+            head_on = (g.prev_pos == getattr(self.pacman, "prev_pos", self.pacman.pos) and g.pos == self.pacman.pos and g.pos == getattr(self.pacman, "prev_pos", self.pacman.pos))
+            if not head_on and hasattr(self.pacman, "prev_pos"):
+                head_on = (g.prev_pos == self.pacman.pos and g.pos == self.pacman.prev_pos)
 
-            collision = (g.pos == self.pacman.pos) or (g.prev_pos is not None and g.pos == getattr(self.pacman, 'prev_pos', None)) # generic
-            
-            # Let's do robust collision:
-            if g.pos == self.pacman.pos:
-                collision = True
-
-            if collision:
+            if same_tile or head_on:
                 if g.frightened and g.respawn_timer == 0:
                     self.combo_count += 1
                     self.score += 200 * (2 ** (self.combo_count - 1))
@@ -268,12 +233,10 @@ class PacManGame:
                     g.frightened = False
                     g.pos = g.spawn
                 elif not g.frightened and g.respawn_timer == 0:
-                    # Pac-man dies
                     self.lives -= 1
                     if self.lives <= 0:
                         self.status = "lost"
                     else:
-                        # Reset positions
                         self.pacman.pos = self.pacman.spawn
                         self.pacman.direction = None
                         self.pacman.pending_direction = None
@@ -304,14 +267,12 @@ class PacManGame:
     def render_ascii(self) -> str:
         display_grid = [list(row) for row in self.grid]
 
-        # Place ghosts
         for g in self.ghosts:
             if g.respawn_timer == 0:
                 r, c = g.pos
                 if 0 <= r < len(display_grid) and 0 <= c < len(display_grid[0]):
                     display_grid[r][c] = "M" if g.frightened else "G"
 
-        # Place pacman
         rp, cp = self.pacman.pos
         if 0 <= rp < len(display_grid) and 0 <= cp < len(display_grid[0]):
             display_grid[rp][cp] = "P"
