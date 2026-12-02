@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import os
 import sqlite3
 from functools import wraps
@@ -487,6 +486,18 @@ def api_search_comments(course_id: int):
     return jsonify({"results": posts_repo.search_comments(course_id, request.args.get("keyword", ""))})
 
 
+@app.get("/api/courses/<int:course_id>/search/posts/<string:keyword>")
+@require_course_member
+def api_search_posts_path(course_id: int, keyword: str):
+    return jsonify({"results": posts_repo.search_posts(course_id, keyword)})
+
+
+@app.get("/api/courses/<int:course_id>/search/comments/<string:keyword>")
+@require_course_member
+def api_search_comments_path(course_id: int, keyword: str):
+    return jsonify({"results": posts_repo.search_comments(course_id, keyword)})
+
+
 @app.get("/courses/<int:course_id>/assignments")
 @require_course_member
 def assignments_page(course_id: int):
@@ -562,6 +573,12 @@ def api_list_assignment_submissions(course_id: int, assignment_id: int):
     return jsonify({"submissions": submissions_repo.list_submissions_for_assignment(assignment_id)})
 
 
+@app.get("/api/courses/<int:course_id>/assignments/<int:assignment_id>/submission")
+@require_login
+def api_list_assignment_submission_alias(course_id: int, assignment_id: int):
+    return jsonify({"submissions": submissions_repo.list_submissions_for_assignment(assignment_id)})
+
+
 @app.post("/api/courses/<int:course_id>/assignments/<int:assignment_id>/submissions/<int:submission_id>")
 @require_login
 def api_update_submission(course_id: int, assignment_id: int, submission_id: int):
@@ -619,6 +636,15 @@ def api_download_upload(course_id: int, upload_id: int):
     if not upload:
         return json_error("not found", 404)
     return send_file(upload["storage_path"], as_attachment=True, download_name=upload["original_name"])
+
+
+@app.get("/api/courses/<int:course_id>/uploads/<int:upload_id>")
+@require_course_member
+def api_get_upload(course_id: int, upload_id: int):
+    upload = uploads_repo.get_upload(upload_id)
+    if not upload:
+        return json_error("not found", 404)
+    return jsonify({"upload": upload})
 
 
 @app.post("/api/courses/<int:course_id>/uploads/<int:upload_id>/delete")
@@ -735,6 +761,14 @@ def api_configure_quiz_question(course_id: int, quiz_id: int):
     return jsonify({"ok": True})
 
 
+@app.post("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/questions/<int:question_id>")
+@require_login
+def api_configure_quiz_question_alias(course_id: int, quiz_id: int, question_id: int):
+    data = request.get_json(force=True, silent=True) or {}
+    quizzes_repo.upsert_quiz_question(quiz_id, question_id, int(data.get("points", 1)), int(data.get("position", 1)))
+    return jsonify({"ok": True})
+
+
 @app.delete("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/questions/<int:question_id>")
 @require_login
 def api_delete_quiz_question(course_id: int, quiz_id: int, question_id: int):
@@ -755,6 +789,14 @@ def api_start_attempt(course_id: int, quiz_id: int):
 def api_answer_question(course_id: int, quiz_id: int, attempt_id: int):
     data = request.get_json(force=True, silent=True) or {}
     quizzes_repo.upsert_answer(attempt_id, int(data.get("question_id")), data.get("answer_json"))
+    return jsonify({"ok": True})
+
+
+@app.post("/api/courses/<int:course_id>/quizzes/<int:quiz_id>/attempts/<int:attempt_id>/answers/<int:question_id>")
+@require_login
+def api_answer_question_alias(course_id: int, quiz_id: int, attempt_id: int, question_id: int):
+    data = request.get_json(force=True, silent=True) or {}
+    quizzes_repo.upsert_answer(attempt_id, question_id, data.get("answer_json"))
     return jsonify({"ok": True})
 
 
