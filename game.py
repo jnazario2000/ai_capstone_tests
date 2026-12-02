@@ -1,5 +1,4 @@
-import sys
-from typing import List, Tuple, Callable, Optional, Dict, Any
+from typing import List, Callable, Optional, Dict, Any
 from board import Board
 from entities import PacMan, Ghost
 from ai import select_ghost_move
@@ -61,10 +60,13 @@ class PacManGame:
                 "lives": self.lives,
                 "status": self.status,
                 "pacman_pos": self.pacman.pos,
-                "remaining_pellets": self.remaining_pellets,
+                .remaining_pellets: self.remaining_pellets,
             }
 
         self.tick += 1
+
+        # Track whether power pellet was activated this tick
+        power_pellet_activated = False
 
         # 1. Move Pac-Man
         pacman_prev_pos = self.pacman.pos
@@ -97,6 +99,7 @@ class PacManGame:
             self.frightened_timer = self.frightened_duration
             self.combo_count = 0
             self.frightened_tick_counter = 0
+            power_pellet_activated = True
             for ghost in self.ghosts:
                 if ghost.respawn_timer == 0:
                     ghost.frightened = True
@@ -183,9 +186,7 @@ class PacManGame:
                     ghost.prev_pos = ghost.spawn
 
         # 6. Decrement frightened_timer at end of tick on ticks AFTER power-pellet activation
-        if self.frightened_timer > 0:
-            # Check if this tick was the activation tick. On activation tick, timer is set but we decrement on subsequent ticks.
-            # Actually, standard behavior: decrement each tick after activation.
+        if self.frightened_timer > 0 and not power_pellet_activated:
             self.frightened_timer -= 1
             if self.frightened_timer == 0:
                 for ghost in self.ghosts:
@@ -221,7 +222,7 @@ class PacManGame:
             gr, gc = ghost.pos
             if 0 <= gr < len(grid_matrix) and 0 <= gc < len(grid_matrix[0]):
                 if ghost.respawn_timer > 0:
-                    grid_matrix[gr][gc] = 'G'  # Or spawn indicator, but specs say G
+                    grid_matrix[gr][gc] = 'G'
                 elif ghost.frightened:
                     grid_matrix[gr][gc] = 'g'
                 else:
@@ -260,7 +261,6 @@ def run_cli(
         screen_output = f"{board_str}\n{hud}"
 
         if clear_screen:
-            # ANSI escape to clear screen and move cursor to top-left safely
             output_fn("\033[2J\033[H")
 
         output_fn(screen_output)
@@ -286,14 +286,11 @@ def run_cli(
         elif cmd in ("d", "right"):
             game.step("RIGHT")
         elif cmd == "":
-            # Repeat current direction / step without changing direction
             game.step()
         else:
             output_fn(f"Unknown command: '{raw_input}'. Use W, A, S, D, or Q.")
-            # Small pause or continue so user can read hint if interactive
             continue
 
-    # Final summary display
     board_str = game.render_ascii()
     final_hud = f"=== GAME OVER ({game.status.upper()}) ===\nFinal Score: {game.score} | Lives: {game.lives}"
     if clear_screen:

@@ -1,0 +1,240 @@
+{
+  "summary": {
+    "node_count": 16,
+    "edge_count": 19,
+    "files_indexed": 4,
+    "classes_indexed": 3,
+    "functions_indexed": 9,
+    "tests_indexed": 0,
+    "import_edges": 2,
+    "call_edges": 5,
+    "coverage_edges": 0
+  },
+  "nodes": [
+    {
+      "id": "class:board.py:Board",
+      "type": "class",
+      "file": "board.py",
+      "symbol": "Board",
+      "start_line": 4,
+      "end_line": 88
+    },
+    {
+      "id": "class:entities.py:Ghost",
+      "type": "class",
+      "file": "entities.py",
+      "symbol": "Ghost",
+      "start_line": 14,
+      "end_line": 24
+    },
+    {
+      "id": "class:entities.py:PacMan",
+      "type": "class",
+      "file": "entities.py",
+      "symbol": "PacMan",
+      "start_line": 6,
+      "end_line": 10
+    },
+    {
+      "id": "file:ai.py",
+      "type": "file",
+      "file": "ai.py",
+      "symbol": "ai.py",
+      "start_line": 1,
+      "end_line": 93
+    },
+    {
+      "id": "file:board.py",
+      "type": "file",
+      "file": "board.py",
+      "symbol": "board.py",
+      "start_line": 1,
+      "end_line": 88
+    },
+    {
+      "id": "file:entities.py",
+      "type": "file",
+      "file": "entities.py",
+      "symbol": "entities.py",
+      "start_line": 1,
+      "end_line": 24
+    },
+    {
+      "id": "file:game.py",
+      "type": "file",
+      "file": "game.py",
+      "symbol": "game.py",
+      "start_line": 1,
+      "end_line": 304
+    },
+    {
+      "id": "func:ai.py:get_valid_moves",
+      "type": "function",
+      "file": "ai.py",
+      "symbol": "get_valid_moves",
+      "start_line": 27,
+      "end_line": 40
+    },
+    {
+      "id": "func:ai.py:manhattan_distance",
+      "type": "function",
+      "file": "ai.py",
+      "symbol": "manhattan_distance",
+      "start_line": 23,
+      "end_line": 24
+    },
+    {
+      "id": "func:ai.py:select_ghost_move",
+      "type": "function",
+      "file": "ai.py",
+      "symbol": "select_ghost_move",
+      "start_line": 43,
+      "end_line": 93
+    },
+    {
+      "id": "func:board.py:Board.__init__",
+      "type": "function",
+      "file": "board.py",
+      "symbol": "Board.__init__",
+      "start_line": 5,
+      "end_line": 19
+    },
+    {
+      "id": "func:board.py:Board._parse_map",
+      "type": "function",
+      "file": "board.py",
+      "symbol": "Board._parse_map",
+      "start_line": 21,
+      "end_line": 45
+    },
+    {
+      "id": "func:board.py:Board.get_next_position",
+      "type": "function",
+      "file": "board.py",
+      "symbol": "Board.get_next_position",
+      "start_line": 64,
+      "end_line": 88
+    },
+    {
+      "id": "func:board.py:Board.is_wall",
+      "type": "function",
+      "file": "board.py",
+      "symbol": "Board.is_wall",
+      "start_line": 47,
+      "end_line": 54
+    },
+    {
+      "id": "func:board.py:Board.wrap_position",
+      "type": "function",
+      "file": "board.py",
+      "symbol": "Board.wrap_position",
+      "start_line": 56,
+      "end_line": 62
+    },
+    {
+      "id": "func:entities.py:Ghost.__post_init__",
+      "type": "function",
+      "file": "entities.py",
+      "symbol": "Ghost.__post_init__",
+      "start_line": 22,
+      "end_line": 24
+    }
+  ],
+  "edges": [
+    {
+      "source": "class:board.py:Board",
+      "target": "func:board.py:Board.__init__",
+      "relation": "defines"
+    },
+    {
+      "source": "class:board.py:Board",
+      "target": "func:board.py:Board._parse_map",
+      "relation": "defines"
+    },
+    {
+      "source": "class:board.py:Board",
+      "target": "func:board.py:Board.get_next_position",
+      "relation": "defines"
+    },
+    {
+      "source": "class:board.py:Board",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "defines"
+    },
+    {
+      "source": "class:board.py:Board",
+      "target": "func:board.py:Board.wrap_position",
+      "relation": "defines"
+    },
+    {
+      "source": "class:entities.py:Ghost",
+      "target": "func:entities.py:Ghost.__post_init__",
+      "relation": "defines"
+    },
+    {
+      "source": "file:ai.py",
+      "target": "file:board.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:ai.py",
+      "target": "file:entities.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:ai.py",
+      "target": "func:ai.py:get_valid_moves",
+      "relation": "defines"
+    },
+    {
+      "source": "file:ai.py",
+      "target": "func:ai.py:manhattan_distance",
+      "relation": "defines"
+    },
+    {
+      "source": "file:ai.py",
+      "target": "func:ai.py:select_ghost_move",
+      "relation": "defines"
+    },
+    {
+      "source": "file:board.py",
+      "target": "class:board.py:Board",
+      "relation": "defines"
+    },
+    {
+      "source": "file:entities.py",
+      "target": "class:entities.py:Ghost",
+      "relation": "defines"
+    },
+    {
+      "source": "file:entities.py",
+      "target": "class:entities.py:PacMan",
+      "relation": "defines"
+    },
+    {
+      "source": "func:ai.py:get_valid_moves",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "calls"
+    },
+    {
+      "source": "func:ai.py:select_ghost_move",
+      "target": "func:ai.py:get_valid_moves",
+      "relation": "calls"
+    },
+    {
+      "source": "func:ai.py:select_ghost_move",
+      "target": "func:ai.py:manhattan_distance",
+      "relation": "calls"
+    },
+    {
+      "source": "func:board.py:Board.__init__",
+      "target": "func:board.py:Board._parse_map",
+      "relation": "calls"
+    },
+    {
+      "source": "func:board.py:Board.get_next_position",
+      "target": "func:board.py:Board.is_wall",
+      "relation": "calls"
+    }
+  ]
+}

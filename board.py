@@ -80,6 +80,7 @@ class Board:
             wrapped_c = self.width - 1 if nc < 0 else 0
             if not self.is_wall((nr, wrapped_c)):
                 return (nr, wrapped_c)
+            return pos
         
         if not self.is_wall((nr, nc)):
             return (nr, nc)
