@@ -60,7 +60,7 @@ class PacManGame:
                 "lives": self.lives,
                 "status": self.status,
                 "pacman_pos": self.pacman.pos,
-                .remaining_pellets: self.remaining_pellets,
+                "remaining_pellets": self.remaining_pellets,
             }
 
         self.tick += 1
