@@ -20,7 +20,7 @@ def calculate_ghost_move(
     pacman_pos: tuple[int, int],
     board: Board,
     frightened_tick_count: int,
-) -> tuple[int, int], str | None:
+) -> tuple[tuple[int, int], str | None]:
     """Determines next position and direction for a ghost based on AI rules."""
     if ghost.respawn_timer > 0:
         return ghost.pos, ghost.direction
