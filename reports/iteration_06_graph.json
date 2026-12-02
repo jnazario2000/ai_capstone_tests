@@ -1,0 +1,5973 @@
+{
+  "summary": {
+    "node_count": 207,
+    "edge_count": 861,
+    "files_indexed": 15,
+    "classes_indexed": 0,
+    "functions_indexed": 187,
+    "tests_indexed": 5,
+    "import_edges": 37,
+    "call_edges": 432,
+    "coverage_edges": 205
+  },
+  "nodes": [
+    {
+      "id": "file:app.py",
+      "type": "file",
+      "file": "app.py",
+      "symbol": "app.py",
+      "start_line": 1,
+      "end_line": 1312
+    },
+    {
+      "id": "file:db.py",
+      "type": "file",
+      "file": "db.py",
+      "symbol": "db.py",
+      "start_line": 1,
+      "end_line": 23
+    },
+    {
+      "id": "file:repos/__init__.py",
+      "type": "file",
+      "file": "repos/__init__.py",
+      "symbol": "repos/__init__.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "id": "file:repos/assignments_repo.py",
+      "type": "file",
+      "file": "repos/assignments_repo.py",
+      "symbol": "repos/assignments_repo.py",
+      "start_line": 1,
+      "end_line": 53
+    },
+    {
+      "id": "file:repos/auth_repo.py",
+      "type": "file",
+      "file": "repos/auth_repo.py",
+      "symbol": "repos/auth_repo.py",
+      "start_line": 1,
+      "end_line": 34
+    },
+    {
+      "id": "file:repos/comments_repo.py",
+      "type": "file",
+      "file": "repos/comments_repo.py",
+      "symbol": "repos/comments_repo.py",
+      "start_line": 1,
+      "end_line": 51
+    },
+    {
+      "id": "file:repos/courses_repo.py",
+      "type": "file",
+      "file": "repos/courses_repo.py",
+      "symbol": "repos/courses_repo.py",
+      "start_line": 1,
+      "end_line": 54
+    },
+    {
+      "id": "file:repos/memberships_repo.py",
+      "type": "file",
+      "file": "repos/memberships_repo.py",
+      "symbol": "repos/memberships_repo.py",
+      "start_line": 1,
+      "end_line": 73
+    },
+    {
+      "id": "file:repos/posts_repo.py",
+      "type": "file",
+      "file": "repos/posts_repo.py",
+      "symbol": "repos/posts_repo.py",
+      "start_line": 1,
+      "end_line": 46
+    },
+    {
+      "id": "file:repos/questions_repo.py",
+      "type": "file",
+      "file": "repos/questions_repo.py",
+      "symbol": "repos/questions_repo.py",
+      "start_line": 1,
+      "end_line": 50
+    },
+    {
+      "id": "file:repos/quiz_attempts_repo.py",
+      "type": "file",
+      "file": "repos/quiz_attempts_repo.py",
+      "symbol": "repos/quiz_attempts_repo.py",
+      "start_line": 1,
+      "end_line": 59
+    },
+    {
+      "id": "file:repos/quizzes_repo.py",
+      "type": "file",
+      "file": "repos/quizzes_repo.py",
+      "symbol": "repos/quizzes_repo.py",
+      "start_line": 1,
+      "end_line": 86
+    },
+    {
+      "id": "file:repos/schema.py",
+      "type": "file",
+      "file": "repos/schema.py",
+      "symbol": "repos/schema.py",
+      "start_line": 1,
+      "end_line": 156
+    },
+    {
+      "id": "file:repos/submissions_repo.py",
+      "type": "file",
+      "file": "repos/submissions_repo.py",
+      "symbol": "repos/submissions_repo.py",
+      "start_line": 1,
+      "end_line": 81
+    },
+    {
+      "id": "file:repos/uploads_repo.py",
+      "type": "file",
+      "file": "repos/uploads_repo.py",
+      "symbol": "repos/uploads_repo.py",
+      "start_line": 1,
+      "end_line": 49
+    },
+    {
+      "id": "func:app.py:add_member_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "add_member_page",
+      "start_line": 423,
+      "end_line": 428
+    },
+    {
+      "id": "func:app.py:add_quiz_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "add_quiz_question_page",
+      "start_line": 837,
+      "end_line": 842
+    },
+    {
+      "id": "func:app.py:admin_users_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "admin_users_page",
+      "start_line": 324,
+      "end_line": 328
+    },
+    {
+      "id": "func:app.py:answer_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "answer_question_page",
+      "start_line": 864,
+      "end_line": 870
+    },
+    {
+      "id": "func:app.py:api_assignment_detail",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_assignment_detail",
+      "start_line": 1103,
+      "end_line": 1118
+    },
+    {
+      "id": "func:app.py:api_assignment_submissions",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_assignment_submissions",
+      "start_line": 1159,
+      "end_line": 1170
+    },
+    {
+      "id": "func:app.py:api_assignments",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_assignments",
+      "start_line": 1088,
+      "end_line": 1099
+    },
+    {
+      "id": "func:app.py:api_attempt_answer",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_attempt_answer",
+      "start_line": 1285,
+      "end_line": 1291
+    },
+    {
+      "id": "func:app.py:api_attempt_submit",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_attempt_submit",
+      "start_line": 1295,
+      "end_line": 1300
+    },
+    {
+      "id": "func:app.py:api_comment_detail",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_comment_detail",
+      "start_line": 1055,
+      "end_line": 1064
+    },
+    {
+      "id": "func:app.py:api_comments",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_comments",
+      "start_line": 1040,
+      "end_line": 1051
+    },
+    {
+      "id": "func:app.py:api_course_detail",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_course_detail",
+      "start_line": 948,
+      "end_line": 963
+    },
+    {
+      "id": "func:app.py:api_courses",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_courses",
+      "start_line": 936,
+      "end_line": 944
+    },
+    {
+      "id": "func:app.py:api_delete_upload",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_delete_upload",
+      "start_line": 1150,
+      "end_line": 1155
+    },
+    {
+      "id": "func:app.py:api_download_upload",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_download_upload",
+      "start_line": 1139,
+      "end_line": 1146
+    },
+    {
+      "id": "func:app.py:api_error",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_error",
+      "start_line": 131,
+      "end_line": 134
+    },
+    {
+      "id": "func:app.py:api_login",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_login",
+      "start_line": 907,
+      "end_line": 913
+    },
+    {
+      "id": "func:app.py:api_logout",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_logout",
+      "start_line": 917,
+      "end_line": 919
+    },
+    {
+      "id": "func:app.py:api_me",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_me",
+      "start_line": 923,
+      "end_line": 927
+    },
+    {
+      "id": "func:app.py:api_member_detail",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_member_detail",
+      "start_line": 982,
+      "end_line": 994
+    },
+    {
+      "id": "func:app.py:api_members",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_members",
+      "start_line": 967,
+      "end_line": 978
+    },
+    {
+      "id": "func:app.py:api_memberships",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_memberships",
+      "start_line": 998,
+      "end_line": 1002
+    },
+    {
+      "id": "func:app.py:api_my_attempts",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_my_attempts",
+      "start_line": 1304,
+      "end_line": 1308
+    },
+    {
+      "id": "func:app.py:api_my_submissions",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_my_submissions",
+      "start_line": 1184,
+      "end_line": 1188
+    },
+    {
+      "id": "func:app.py:api_post_detail",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_post_detail",
+      "start_line": 1021,
+      "end_line": 1036
+    },
+    {
+      "id": "func:app.py:api_posts",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_posts",
+      "start_line": 1006,
+      "end_line": 1017
+    },
+    {
+      "id": "func:app.py:api_question_detail",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_question_detail",
+      "start_line": 1207,
+      "end_line": 1219
+    },
+    {
+      "id": "func:app.py:api_questions",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_questions",
+      "start_line": 1192,
+      "end_line": 1203
+    },
+    {
+      "id": "func:app.py:api_quiz_detail",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_quiz_detail",
+      "start_line": 1238,
+      "end_line": 1253
+    },
+    {
+      "id": "func:app.py:api_quiz_questions",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_quiz_questions",
+      "start_line": 1257,
+      "end_line": 1263
+    },
+    {
+      "id": "func:app.py:api_quiz_questions_delete",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_quiz_questions_delete",
+      "start_line": 1267,
+      "end_line": 1272
+    },
+    {
+      "id": "func:app.py:api_quizzes",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_quizzes",
+      "start_line": 1223,
+      "end_line": 1234
+    },
+    {
+      "id": "func:app.py:api_register",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_register",
+      "start_line": 891,
+      "end_line": 903
+    },
+    {
+      "id": "func:app.py:api_search_comments",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_search_comments",
+      "start_line": 1078,
+      "end_line": 1084
+    },
+    {
+      "id": "func:app.py:api_search_posts",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_search_posts",
+      "start_line": 1068,
+      "end_line": 1074
+    },
+    {
+      "id": "func:app.py:api_start_attempt",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_start_attempt",
+      "start_line": 1276,
+      "end_line": 1281
+    },
+    {
+      "id": "func:app.py:api_submission_update",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_submission_update",
+      "start_line": 1174,
+      "end_line": 1180
+    },
+    {
+      "id": "func:app.py:api_uploads",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_uploads",
+      "start_line": 1122,
+      "end_line": 1135
+    },
+    {
+      "id": "func:app.py:api_users",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "api_users",
+      "start_line": 931,
+      "end_line": 932
+    },
+    {
+      "id": "func:app.py:assignment_detail_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "assignment_detail_page",
+      "start_line": 587,
+      "end_line": 594
+    },
+    {
+      "id": "func:app.py:assignment_submissions_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "assignment_submissions_page",
+      "start_line": 649,
+      "end_line": 653
+    },
+    {
+      "id": "func:app.py:assignments_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "assignments_page",
+      "start_line": 562,
+      "end_line": 566
+    },
+    {
+      "id": "func:app.py:bootstrap",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "bootstrap",
+      "start_line": 100,
+      "end_line": 104
+    },
+    {
+      "id": "func:app.py:course_detail_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "course_detail_page",
+      "start_line": 356,
+      "end_line": 363
+    },
+    {
+      "id": "func:app.py:course_member_role",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "course_member_role",
+      "start_line": 146,
+      "end_line": 148
+    },
+    {
+      "id": "func:app.py:courses_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "courses_page",
+      "start_line": 340,
+      "end_line": 344
+    },
+    {
+      "id": "func:app.py:create_assignment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_assignment_page",
+      "start_line": 578,
+      "end_line": 583
+    },
+    {
+      "id": "func:app.py:create_comment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_comment_page",
+      "start_line": 515,
+      "end_line": 520
+    },
+    {
+      "id": "func:app.py:create_course_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_course_page",
+      "start_line": 378,
+      "end_line": 385
+    },
+    {
+      "id": "func:app.py:create_post_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_post_page",
+      "start_line": 469,
+      "end_line": 474
+    },
+    {
+      "id": "func:app.py:create_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_question_page",
+      "start_line": 729,
+      "end_line": 734
+    },
+    {
+      "id": "func:app.py:create_quiz_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_quiz_page",
+      "start_line": 791,
+      "end_line": 796
+    },
+    {
+      "id": "func:app.py:create_submission_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "create_submission_page",
+      "start_line": 632,
+      "end_line": 645
+    },
+    {
+      "id": "func:app.py:current_user",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "current_user",
+      "start_line": 112,
+      "end_line": 116
+    },
+    {
+      "id": "func:app.py:delete_assignment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_assignment_page",
+      "start_line": 615,
+      "end_line": 620
+    },
+    {
+      "id": "func:app.py:delete_comment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_comment_page",
+      "start_line": 533,
+      "end_line": 538
+    },
+    {
+      "id": "func:app.py:delete_course_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_course_page",
+      "start_line": 398,
+      "end_line": 403
+    },
+    {
+      "id": "func:app.py:delete_member_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_member_page",
+      "start_line": 444,
+      "end_line": 449
+    },
+    {
+      "id": "func:app.py:delete_post_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_post_page",
+      "start_line": 506,
+      "end_line": 511
+    },
+    {
+      "id": "func:app.py:delete_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_question_page",
+      "start_line": 766,
+      "end_line": 771
+    },
+    {
+      "id": "func:app.py:delete_quiz_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_quiz_page",
+      "start_line": 828,
+      "end_line": 833
+    },
+    {
+      "id": "func:app.py:delete_upload_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "delete_upload_page",
+      "start_line": 704,
+      "end_line": 709
+    },
+    {
+      "id": "func:app.py:download_upload_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "download_upload_page",
+      "start_line": 693,
+      "end_line": 700
+    },
+    {
+      "id": "func:app.py:edit_assignment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "edit_assignment_page",
+      "start_line": 598,
+      "end_line": 602
+    },
+    {
+      "id": "func:app.py:edit_course_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "edit_course_page",
+      "start_line": 367,
+      "end_line": 374
+    },
+    {
+      "id": "func:app.py:edit_post_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "edit_post_page",
+      "start_line": 489,
+      "end_line": 493
+    },
+    {
+      "id": "func:app.py:edit_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "edit_question_page",
+      "start_line": 749,
+      "end_line": 753
+    },
+    {
+      "id": "func:app.py:edit_quiz_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "edit_quiz_page",
+      "start_line": 811,
+      "end_line": 815
+    },
+    {
+      "id": "func:app.py:get_post_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "get_post_page",
+      "start_line": 478,
+      "end_line": 485
+    },
+    {
+      "id": "func:app.py:get_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "get_question_page",
+      "start_line": 738,
+      "end_line": 745
+    },
+    {
+      "id": "func:app.py:get_quiz_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "get_quiz_page",
+      "start_line": 800,
+      "end_line": 807
+    },
+    {
+      "id": "func:app.py:handle_http_exception",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "handle_http_exception",
+      "start_line": 258,
+      "end_line": 269
+    },
+    {
+      "id": "func:app.py:index",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "index",
+      "start_line": 273,
+      "end_line": 276
+    },
+    {
+      "id": "func:app.py:inject_user",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "inject_user",
+      "start_line": 108,
+      "end_line": 109
+    },
+    {
+      "id": "func:app.py:jsonable",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "jsonable",
+      "start_line": 93,
+      "end_line": 96
+    },
+    {
+      "id": "func:app.py:login_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "login_page",
+      "start_line": 296,
+      "end_line": 305
+    },
+    {
+      "id": "func:app.py:login_user",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "login_user",
+      "start_line": 119,
+      "end_line": 120
+    },
+    {
+      "id": "func:app.py:logout_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "logout_page",
+      "start_line": 309,
+      "end_line": 311
+    },
+    {
+      "id": "func:app.py:logout_user",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "logout_user",
+      "start_line": 123,
+      "end_line": 124
+    },
+    {
+      "id": "func:app.py:me_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "me_page",
+      "start_line": 315,
+      "end_line": 320
+    },
+    {
+      "id": "func:app.py:members_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "members_page",
+      "start_line": 407,
+      "end_line": 411
+    },
+    {
+      "id": "func:app.py:memberships_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "memberships_page",
+      "start_line": 332,
+      "end_line": 336
+    },
+    {
+      "id": "func:app.py:my_quizzes_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "my_quizzes_page",
+      "start_line": 883,
+      "end_line": 887
+    },
+    {
+      "id": "func:app.py:my_submissions_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "my_submissions_page",
+      "start_line": 657,
+      "end_line": 661
+    },
+    {
+      "id": "func:app.py:new_assignment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_assignment_page",
+      "start_line": 570,
+      "end_line": 574
+    },
+    {
+      "id": "func:app.py:new_course_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_course_page",
+      "start_line": 348,
+      "end_line": 352
+    },
+    {
+      "id": "func:app.py:new_member_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_member_page",
+      "start_line": 415,
+      "end_line": 419
+    },
+    {
+      "id": "func:app.py:new_post_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_post_page",
+      "start_line": 461,
+      "end_line": 465
+    },
+    {
+      "id": "func:app.py:new_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_question_page",
+      "start_line": 721,
+      "end_line": 725
+    },
+    {
+      "id": "func:app.py:new_quiz_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_quiz_page",
+      "start_line": 783,
+      "end_line": 787
+    },
+    {
+      "id": "func:app.py:new_upload_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "new_upload_page",
+      "start_line": 673,
+      "end_line": 677
+    },
+    {
+      "id": "func:app.py:now_iso",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "now_iso",
+      "start_line": 89,
+      "end_line": 90
+    },
+    {
+      "id": "func:app.py:parse_json_body",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "parse_json_body",
+      "start_line": 233,
+      "end_line": 236
+    },
+    {
+      "id": "func:app.py:posts_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "posts_page",
+      "start_line": 453,
+      "end_line": 457
+    },
+    {
+      "id": "func:app.py:questions_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "questions_page",
+      "start_line": 713,
+      "end_line": 717
+    },
+    {
+      "id": "func:app.py:quizzes_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "quizzes_page",
+      "start_line": 775,
+      "end_line": 779
+    },
+    {
+      "id": "func:app.py:register_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "register_page",
+      "start_line": 280,
+      "end_line": 292
+    },
+    {
+      "id": "func:app.py:remove_quiz_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "remove_quiz_question_page",
+      "start_line": 846,
+      "end_line": 851
+    },
+    {
+      "id": "func:app.py:render_or_json",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "render_or_json",
+      "start_line": 251,
+      "end_line": 254
+    },
+    {
+      "id": "func:app.py:require_attempt_owner",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "require_attempt_owner",
+      "start_line": 221,
+      "end_line": 230
+    },
+    {
+      "id": "func:app.py:require_course_member",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "require_course_member",
+      "start_line": 151,
+      "end_line": 157
+    },
+    {
+      "id": "func:app.py:require_login",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "require_login",
+      "start_line": 137,
+      "end_line": 143
+    },
+    {
+      "id": "func:app.py:require_owner_or_staff_for_comment",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "require_owner_or_staff_for_comment",
+      "start_line": 187,
+      "end_line": 201
+    },
+    {
+      "id": "func:app.py:require_owner_or_staff_for_post",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "require_owner_or_staff_for_post",
+      "start_line": 170,
+      "end_line": 184
+    },
+    {
+      "id": "func:app.py:require_staff",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "require_staff",
+      "start_line": 160,
+      "end_line": 167
+    },
+    {
+      "id": "func:app.py:require_submission_owner_or_staff",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "require_submission_owner_or_staff",
+      "start_line": 204,
+      "end_line": 218
+    },
+    {
+      "id": "func:app.py:response_payload",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "response_payload",
+      "start_line": 247,
+      "end_line": 248
+    },
+    {
+      "id": "func:app.py:search_comments_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "search_comments_page",
+      "start_line": 552,
+      "end_line": 558
+    },
+    {
+      "id": "func:app.py:search_posts_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "search_posts_page",
+      "start_line": 542,
+      "end_line": 548
+    },
+    {
+      "id": "func:app.py:serialize_maybe_json",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "serialize_maybe_json",
+      "start_line": 239,
+      "end_line": 244
+    },
+    {
+      "id": "func:app.py:start_attempt_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "start_attempt_page",
+      "start_line": 855,
+      "end_line": 860
+    },
+    {
+      "id": "func:app.py:submit_assignment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "submit_assignment_page",
+      "start_line": 624,
+      "end_line": 628
+    },
+    {
+      "id": "func:app.py:submit_attempt_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "submit_attempt_page",
+      "start_line": 874,
+      "end_line": 879
+    },
+    {
+      "id": "func:app.py:update_assignment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_assignment_page",
+      "start_line": 606,
+      "end_line": 611
+    },
+    {
+      "id": "func:app.py:update_comment_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_comment_page",
+      "start_line": 524,
+      "end_line": 529
+    },
+    {
+      "id": "func:app.py:update_course_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_course_page",
+      "start_line": 389,
+      "end_line": 394
+    },
+    {
+      "id": "func:app.py:update_member_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_member_page",
+      "start_line": 432,
+      "end_line": 440
+    },
+    {
+      "id": "func:app.py:update_post_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_post_page",
+      "start_line": 497,
+      "end_line": 502
+    },
+    {
+      "id": "func:app.py:update_question_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_question_page",
+      "start_line": 757,
+      "end_line": 762
+    },
+    {
+      "id": "func:app.py:update_quiz_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "update_quiz_page",
+      "start_line": 819,
+      "end_line": 824
+    },
+    {
+      "id": "func:app.py:upload_file_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "upload_file_page",
+      "start_line": 681,
+      "end_line": 689
+    },
+    {
+      "id": "func:app.py:uploads_page",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "uploads_page",
+      "start_line": 665,
+      "end_line": 669
+    },
+    {
+      "id": "func:app.py:wants_json",
+      "type": "function",
+      "file": "app.py",
+      "symbol": "wants_json",
+      "start_line": 127,
+      "end_line": 128
+    },
+    {
+      "id": "func:db.py:ensure_data_dirs",
+      "type": "function",
+      "file": "db.py",
+      "symbol": "ensure_data_dirs",
+      "start_line": 13,
+      "end_line": 15
+    },
+    {
+      "id": "func:db.py:get_connection",
+      "type": "function",
+      "file": "db.py",
+      "symbol": "get_connection",
+      "start_line": 18,
+      "end_line": 23
+    },
+    {
+      "id": "func:repos/assignments_repo.py:create_assignment",
+      "type": "function",
+      "file": "repos/assignments_repo.py",
+      "symbol": "create_assignment",
+      "start_line": 9,
+      "end_line": 19
+    },
+    {
+      "id": "func:repos/assignments_repo.py:delete_assignment",
+      "type": "function",
+      "file": "repos/assignments_repo.py",
+      "symbol": "delete_assignment",
+      "start_line": 50,
+      "end_line": 53
+    },
+    {
+      "id": "func:repos/assignments_repo.py:get_assignment",
+      "type": "function",
+      "file": "repos/assignments_repo.py",
+      "symbol": "get_assignment",
+      "start_line": 22,
+      "end_line": 25
+    },
+    {
+      "id": "func:repos/assignments_repo.py:list_assignments",
+      "type": "function",
+      "file": "repos/assignments_repo.py",
+      "symbol": "list_assignments",
+      "start_line": 28,
+      "end_line": 34
+    },
+    {
+      "id": "func:repos/assignments_repo.py:update_assignment",
+      "type": "function",
+      "file": "repos/assignments_repo.py",
+      "symbol": "update_assignment",
+      "start_line": 37,
+      "end_line": 47
+    },
+    {
+      "id": "func:repos/auth_repo.py:create_user",
+      "type": "function",
+      "file": "repos/auth_repo.py",
+      "symbol": "create_user",
+      "start_line": 9,
+      "end_line": 16
+    },
+    {
+      "id": "func:repos/auth_repo.py:get_user_by_id",
+      "type": "function",
+      "file": "repos/auth_repo.py",
+      "symbol": "get_user_by_id",
+      "start_line": 19,
+      "end_line": 22
+    },
+    {
+      "id": "func:repos/auth_repo.py:get_user_by_username",
+      "type": "function",
+      "file": "repos/auth_repo.py",
+      "symbol": "get_user_by_username",
+      "start_line": 25,
+      "end_line": 28
+    },
+    {
+      "id": "func:repos/auth_repo.py:list_users",
+      "type": "function",
+      "file": "repos/auth_repo.py",
+      "symbol": "list_users",
+      "start_line": 31,
+      "end_line": 34
+    },
+    {
+      "id": "func:repos/comments_repo.py:create_comment",
+      "type": "function",
+      "file": "repos/comments_repo.py",
+      "symbol": "create_comment",
+      "start_line": 9,
+      "end_line": 19
+    },
+    {
+      "id": "func:repos/comments_repo.py:delete_comment",
+      "type": "function",
+      "file": "repos/comments_repo.py",
+      "symbol": "delete_comment",
+      "start_line": 48,
+      "end_line": 51
+    },
+    {
+      "id": "func:repos/comments_repo.py:get_comment",
+      "type": "function",
+      "file": "repos/comments_repo.py",
+      "symbol": "get_comment",
+      "start_line": 22,
+      "end_line": 25
+    },
+    {
+      "id": "func:repos/comments_repo.py:list_comments",
+      "type": "function",
+      "file": "repos/comments_repo.py",
+      "symbol": "list_comments",
+      "start_line": 28,
+      "end_line": 36
+    },
+    {
+      "id": "func:repos/comments_repo.py:update_comment",
+      "type": "function",
+      "file": "repos/comments_repo.py",
+      "symbol": "update_comment",
+      "start_line": 39,
+      "end_line": 45
+    },
+    {
+      "id": "func:repos/courses_repo.py:create_course",
+      "type": "function",
+      "file": "repos/courses_repo.py",
+      "symbol": "create_course",
+      "start_line": 9,
+      "end_line": 27
+    },
+    {
+      "id": "func:repos/courses_repo.py:delete_course",
+      "type": "function",
+      "file": "repos/courses_repo.py",
+      "symbol": "delete_course",
+      "start_line": 51,
+      "end_line": 54
+    },
+    {
+      "id": "func:repos/courses_repo.py:get_course",
+      "type": "function",
+      "file": "repos/courses_repo.py",
+      "symbol": "get_course",
+      "start_line": 30,
+      "end_line": 33
+    },
+    {
+      "id": "func:repos/courses_repo.py:list_courses",
+      "type": "function",
+      "file": "repos/courses_repo.py",
+      "symbol": "list_courses",
+      "start_line": 36,
+      "end_line": 39
+    },
+    {
+      "id": "func:repos/courses_repo.py:update_course",
+      "type": "function",
+      "file": "repos/courses_repo.py",
+      "symbol": "update_course",
+      "start_line": 42,
+      "end_line": 48
+    },
+    {
+      "id": "func:repos/memberships_repo.py:add_or_replace_membership",
+      "type": "function",
+      "file": "repos/memberships_repo.py",
+      "symbol": "add_or_replace_membership",
+      "start_line": 9,
+      "end_line": 28
+    },
+    {
+      "id": "func:repos/memberships_repo.py:delete_membership",
+      "type": "function",
+      "file": "repos/memberships_repo.py",
+      "symbol": "delete_membership",
+      "start_line": 70,
+      "end_line": 73
+    },
+    {
+      "id": "func:repos/memberships_repo.py:get_membership",
+      "type": "function",
+      "file": "repos/memberships_repo.py",
+      "symbol": "get_membership",
+      "start_line": 31,
+      "end_line": 34
+    },
+    {
+      "id": "func:repos/memberships_repo.py:get_membership_by_course_and_user",
+      "type": "function",
+      "file": "repos/memberships_repo.py",
+      "symbol": "get_membership_by_course_and_user",
+      "start_line": 37,
+      "end_line": 43
+    },
+    {
+      "id": "func:repos/memberships_repo.py:list_course_members",
+      "type": "function",
+      "file": "repos/memberships_repo.py",
+      "symbol": "list_course_members",
+      "start_line": 52,
+      "end_line": 58
+    },
+    {
+      "id": "func:repos/memberships_repo.py:list_memberships",
+      "type": "function",
+      "file": "repos/memberships_repo.py",
+      "symbol": "list_memberships",
+      "start_line": 46,
+      "end_line": 49
+    },
+    {
+      "id": "func:repos/memberships_repo.py:list_user_memberships",
+      "type": "function",
+      "file": "repos/memberships_repo.py",
+      "symbol": "list_user_memberships",
+      "start_line": 61,
+      "end_line": 67
+    },
+    {
+      "id": "func:repos/posts_repo.py:create_post",
+      "type": "function",
+      "file": "repos/posts_repo.py",
+      "symbol": "create_post",
+      "start_line": 9,
+      "end_line": 19
+    },
+    {
+      "id": "func:repos/posts_repo.py:delete_post",
+      "type": "function",
+      "file": "repos/posts_repo.py",
+      "symbol": "delete_post",
+      "start_line": 43,
+      "end_line": 46
+    },
+    {
+      "id": "func:repos/posts_repo.py:get_post",
+      "type": "function",
+      "file": "repos/posts_repo.py",
+      "symbol": "get_post",
+      "start_line": 22,
+      "end_line": 25
+    },
+    {
+      "id": "func:repos/posts_repo.py:list_posts",
+      "type": "function",
+      "file": "repos/posts_repo.py",
+      "symbol": "list_posts",
+      "start_line": 28,
+      "end_line": 31
+    },
+    {
+      "id": "func:repos/posts_repo.py:update_post",
+      "type": "function",
+      "file": "repos/posts_repo.py",
+      "symbol": "update_post",
+      "start_line": 34,
+      "end_line": 40
+    },
+    {
+      "id": "func:repos/questions_repo.py:create_question",
+      "type": "function",
+      "file": "repos/questions_repo.py",
+      "symbol": "create_question",
+      "start_line": 9,
+      "end_line": 19
+    },
+    {
+      "id": "func:repos/questions_repo.py:delete_question",
+      "type": "function",
+      "file": "repos/questions_repo.py",
+      "symbol": "delete_question",
+      "start_line": 47,
+      "end_line": 50
+    },
+    {
+      "id": "func:repos/questions_repo.py:get_question",
+      "type": "function",
+      "file": "repos/questions_repo.py",
+      "symbol": "get_question",
+      "start_line": 22,
+      "end_line": 25
+    },
+    {
+      "id": "func:repos/questions_repo.py:list_questions",
+      "type": "function",
+      "file": "repos/questions_repo.py",
+      "symbol": "list_questions",
+      "start_line": 28,
+      "end_line": 31
+    },
+    {
+      "id": "func:repos/questions_repo.py:update_question",
+      "type": "function",
+      "file": "repos/questions_repo.py",
+      "symbol": "update_question",
+      "start_line": 34,
+      "end_line": 44
+    },
+    {
+      "id": "func:repos/quiz_attempts_repo.py:create_attempt",
+      "type": "function",
+      "file": "repos/quiz_attempts_repo.py",
+      "symbol": "create_attempt",
+      "start_line": 9,
+      "end_line": 19
+    },
+    {
+      "id": "func:repos/quiz_attempts_repo.py:create_or_replace_answer",
+      "type": "function",
+      "file": "repos/quiz_attempts_repo.py",
+      "symbol": "create_or_replace_answer",
+      "start_line": 28,
+      "end_line": 41
+    },
+    {
+      "id": "func:repos/quiz_attempts_repo.py:get_attempt",
+      "type": "function",
+      "file": "repos/quiz_attempts_repo.py",
+      "symbol": "get_attempt",
+      "start_line": 22,
+      "end_line": 25
+    },
+    {
+      "id": "func:repos/quiz_attempts_repo.py:list_my_attempts",
+      "type": "function",
+      "file": "repos/quiz_attempts_repo.py",
+      "symbol": "list_my_attempts",
+      "start_line": 53,
+      "end_line": 59
+    },
+    {
+      "id": "func:repos/quiz_attempts_repo.py:submit_attempt",
+      "type": "function",
+      "file": "repos/quiz_attempts_repo.py",
+      "symbol": "submit_attempt",
+      "start_line": 44,
+      "end_line": 50
+    },
+    {
+      "id": "func:repos/quizzes_repo.py:add_quiz_question",
+      "type": "function",
+      "file": "repos/quizzes_repo.py",
+      "symbol": "add_quiz_question",
+      "start_line": 53,
+      "end_line": 62
+    },
+    {
+      "id": "func:repos/quizzes_repo.py:create_quiz",
+      "type": "function",
+      "file": "repos/quizzes_repo.py",
+      "symbol": "create_quiz",
+      "start_line": 9,
+      "end_line": 19
+    },
+    {
+      "id": "func:repos/quizzes_repo.py:delete_quiz",
+      "type": "function",
+      "file": "repos/quizzes_repo.py",
+      "symbol": "delete_quiz",
+      "start_line": 47,
+      "end_line": 50
+    },
+    {
+      "id": "func:repos/quizzes_repo.py:get_quiz",
+      "type": "function",
+      "file": "repos/quizzes_repo.py",
+      "symbol": "get_quiz",
+      "start_line": 22,
+      "end_line": 25
+    },
+    {
+      "id": "func:repos/quizzes_repo.py:list_quiz_questions",
+      "type": "function",
+      "file": "repos/quizzes_repo.py",
+      "symbol": "list_quiz_questions",
+      "start_line": 74,
+      "end_line": 86
+    },
+    {
+      "id": "func:repos/quizzes_repo.py:list_quizzes",
+      "type": "function",
+      "file": "repos/quizzes_repo.py",
+      "symbol": "list_quizzes",
+      "start_line": 28,
+      "end_line": 31
+    },
+    {
+      "id": "func:repos/quizzes_repo.py:remove_quiz_question",
+      "type": "function",
+      "file": "repos/quizzes_repo.py",
+      "symbol": "remove_quiz_question",
+      "start_line": 65,
+      "end_line": 71
+    },
+    {
+      "id": "func:repos/quizzes_repo.py:update_quiz",
+      "type": "function",
+      "file": "repos/quizzes_repo.py",
+      "symbol": "update_quiz",
+      "start_line": 34,
+      "end_line": 44
+    },
+    {
+      "id": "func:repos/schema.py:init_db",
+      "type": "function",
+      "file": "repos/schema.py",
+      "symbol": "init_db",
+      "start_line": 12,
+      "end_line": 143
+    },
+    {
+      "id": "func:repos/schema.py:now_iso",
+      "type": "function",
+      "file": "repos/schema.py",
+      "symbol": "now_iso",
+      "start_line": 8,
+      "end_line": 9
+    },
+    {
+      "id": "func:repos/schema.py:seed_admin",
+      "type": "function",
+      "file": "repos/schema.py",
+      "symbol": "seed_admin",
+      "start_line": 146,
+      "end_line": 156
+    },
+    {
+      "id": "func:repos/submissions_repo.py:create_submission",
+      "type": "function",
+      "file": "repos/submissions_repo.py",
+      "symbol": "create_submission",
+      "start_line": 9,
+      "end_line": 35
+    },
+    {
+      "id": "func:repos/submissions_repo.py:get_submission",
+      "type": "function",
+      "file": "repos/submissions_repo.py",
+      "symbol": "get_submission",
+      "start_line": 38,
+      "end_line": 41
+    },
+    {
+      "id": "func:repos/submissions_repo.py:get_submission_by_assignment_and_student",
+      "type": "function",
+      "file": "repos/submissions_repo.py",
+      "symbol": "get_submission_by_assignment_and_student",
+      "start_line": 44,
+      "end_line": 50
+    },
+    {
+      "id": "func:repos/submissions_repo.py:list_assignment_submissions",
+      "type": "function",
+      "file": "repos/submissions_repo.py",
+      "symbol": "list_assignment_submissions",
+      "start_line": 53,
+      "end_line": 59
+    },
+    {
+      "id": "func:repos/submissions_repo.py:list_my_submissions",
+      "type": "function",
+      "file": "repos/submissions_repo.py",
+      "symbol": "list_my_submissions",
+      "start_line": 62,
+      "end_line": 68
+    },
+    {
+      "id": "func:repos/submissions_repo.py:update_submission",
+      "type": "function",
+      "file": "repos/submissions_repo.py",
+      "symbol": "update_submission",
+      "start_line": 71,
+      "end_line": 81
+    },
+    {
+      "id": "func:repos/uploads_repo.py:delete_upload",
+      "type": "function",
+      "file": "repos/uploads_repo.py",
+      "symbol": "delete_upload",
+      "start_line": 40,
+      "end_line": 49
+    },
+    {
+      "id": "func:repos/uploads_repo.py:get_upload",
+      "type": "function",
+      "file": "repos/uploads_repo.py",
+      "symbol": "get_upload",
+      "start_line": 28,
+      "end_line": 31
+    },
+    {
+      "id": "func:repos/uploads_repo.py:list_uploads",
+      "type": "function",
+      "file": "repos/uploads_repo.py",
+      "symbol": "list_uploads",
+      "start_line": 34,
+      "end_line": 37
+    },
+    {
+      "id": "func:repos/uploads_repo.py:save_upload",
+      "type": "function",
+      "file": "repos/uploads_repo.py",
+      "symbol": "save_upload",
+      "start_line": 11,
+      "end_line": 25
+    },
+    {
+      "id": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "type": "test",
+      "file": "tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py",
+      "symbol": "test_requirement_01_bootstrapping_auth_user_course",
+      "nodeid": "tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course"
+    },
+    {
+      "id": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "type": "test",
+      "file": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py",
+      "symbol": "test_requirement_02_membership_role_enforcement",
+      "nodeid": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement"
+    },
+    {
+      "id": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "type": "test",
+      "file": "tests/functional_tests/test_requirement_03_post_comment_search.py",
+      "symbol": "test_requirement_03_post_comment_search",
+      "nodeid": "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search"
+    },
+    {
+      "id": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "type": "test",
+      "file": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py",
+      "symbol": "test_requirement_04_assignment_submission_upload",
+      "nodeid": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload"
+    },
+    {
+      "id": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "type": "test",
+      "file": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py",
+      "symbol": "test_requirement_05_question_bank_quiz_attempts",
+      "nodeid": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:app.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:repos/__init__.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:repos/assignments_repo.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:repos/auth_repo.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:repos/comments_repo.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:repos/courses_repo.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:repos/memberships_repo.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:repos/posts_repo.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:repos/questions_repo.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:repos/quiz_attempts_repo.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:repos/quizzes_repo.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:repos/schema.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:repos/submissions_repo.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "file:repos/uploads_repo.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:add_member_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:add_quiz_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:admin_users_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:answer_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_assignment_detail",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_assignment_submissions",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_assignments",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_attempt_answer",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_attempt_submit",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_comment_detail",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_comments",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_course_detail",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_courses",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_delete_upload",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_download_upload",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_error",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_login",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_logout",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_me",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_member_detail",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_members",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_memberships",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_my_attempts",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_my_submissions",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_post_detail",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_posts",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_question_detail",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_questions",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_quiz_detail",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_quiz_questions",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_quiz_questions_delete",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_quizzes",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_register",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_search_comments",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_search_posts",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_start_attempt",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_submission_update",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_uploads",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:api_users",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:assignment_detail_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:assignment_submissions_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:assignments_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:bootstrap",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:course_detail_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:course_member_role",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:courses_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_assignment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_comment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_course_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_post_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_quiz_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:create_submission_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:current_user",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_assignment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_comment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_course_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_member_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_post_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_quiz_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:delete_upload_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:download_upload_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:edit_assignment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:edit_course_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:edit_post_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:edit_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:edit_quiz_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:get_post_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:get_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:get_quiz_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:handle_http_exception",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:index",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:inject_user",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:jsonable",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:login_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:login_user",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:logout_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:logout_user",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:me_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:members_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:memberships_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:my_quizzes_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:my_submissions_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_assignment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_course_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_member_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_post_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_quiz_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:new_upload_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:now_iso",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:parse_json_body",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:posts_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:questions_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:quizzes_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:register_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:remove_quiz_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:render_or_json",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:require_attempt_owner",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:require_course_member",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:require_login",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:require_owner_or_staff_for_comment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:require_owner_or_staff_for_post",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:require_staff",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:require_submission_owner_or_staff",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:response_payload",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:search_comments_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:search_posts_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:serialize_maybe_json",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:start_attempt_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:submit_assignment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:submit_attempt_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_assignment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_comment_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_course_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_member_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_post_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_question_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:update_quiz_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:upload_file_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:uploads_page",
+      "relation": "defines"
+    },
+    {
+      "source": "file:app.py",
+      "target": "func:app.py:wants_json",
+      "relation": "defines"
+    },
+    {
+      "source": "file:db.py",
+      "target": "func:db.py:ensure_data_dirs",
+      "relation": "defines"
+    },
+    {
+      "source": "file:db.py",
+      "target": "func:db.py:get_connection",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/assignments_repo.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/assignments_repo.py",
+      "target": "file:repos/schema.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/assignments_repo.py",
+      "target": "func:repos/assignments_repo.py:create_assignment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/assignments_repo.py",
+      "target": "func:repos/assignments_repo.py:delete_assignment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/assignments_repo.py",
+      "target": "func:repos/assignments_repo.py:get_assignment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/assignments_repo.py",
+      "target": "func:repos/assignments_repo.py:list_assignments",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/assignments_repo.py",
+      "target": "func:repos/assignments_repo.py:update_assignment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/auth_repo.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/auth_repo.py",
+      "target": "file:repos/schema.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/auth_repo.py",
+      "target": "func:repos/auth_repo.py:create_user",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/auth_repo.py",
+      "target": "func:repos/auth_repo.py:get_user_by_id",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/auth_repo.py",
+      "target": "func:repos/auth_repo.py:get_user_by_username",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/auth_repo.py",
+      "target": "func:repos/auth_repo.py:list_users",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/comments_repo.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/comments_repo.py",
+      "target": "file:repos/schema.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/comments_repo.py",
+      "target": "func:repos/comments_repo.py:create_comment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/comments_repo.py",
+      "target": "func:repos/comments_repo.py:delete_comment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/comments_repo.py",
+      "target": "func:repos/comments_repo.py:get_comment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/comments_repo.py",
+      "target": "func:repos/comments_repo.py:list_comments",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/comments_repo.py",
+      "target": "func:repos/comments_repo.py:update_comment",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/courses_repo.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/courses_repo.py",
+      "target": "file:repos/schema.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/courses_repo.py",
+      "target": "func:repos/courses_repo.py:create_course",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/courses_repo.py",
+      "target": "func:repos/courses_repo.py:delete_course",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/courses_repo.py",
+      "target": "func:repos/courses_repo.py:get_course",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/courses_repo.py",
+      "target": "func:repos/courses_repo.py:list_courses",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/courses_repo.py",
+      "target": "func:repos/courses_repo.py:update_course",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/memberships_repo.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/memberships_repo.py",
+      "target": "file:repos/schema.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/memberships_repo.py",
+      "target": "func:repos/memberships_repo.py:add_or_replace_membership",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/memberships_repo.py",
+      "target": "func:repos/memberships_repo.py:delete_membership",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/memberships_repo.py",
+      "target": "func:repos/memberships_repo.py:get_membership",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/memberships_repo.py",
+      "target": "func:repos/memberships_repo.py:get_membership_by_course_and_user",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/memberships_repo.py",
+      "target": "func:repos/memberships_repo.py:list_course_members",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/memberships_repo.py",
+      "target": "func:repos/memberships_repo.py:list_memberships",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/memberships_repo.py",
+      "target": "func:repos/memberships_repo.py:list_user_memberships",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/posts_repo.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/posts_repo.py",
+      "target": "file:repos/schema.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/posts_repo.py",
+      "target": "func:repos/posts_repo.py:create_post",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/posts_repo.py",
+      "target": "func:repos/posts_repo.py:delete_post",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/posts_repo.py",
+      "target": "func:repos/posts_repo.py:get_post",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/posts_repo.py",
+      "target": "func:repos/posts_repo.py:list_posts",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/posts_repo.py",
+      "target": "func:repos/posts_repo.py:update_post",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/questions_repo.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/questions_repo.py",
+      "target": "file:repos/schema.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/questions_repo.py",
+      "target": "func:repos/questions_repo.py:create_question",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/questions_repo.py",
+      "target": "func:repos/questions_repo.py:delete_question",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/questions_repo.py",
+      "target": "func:repos/questions_repo.py:get_question",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/questions_repo.py",
+      "target": "func:repos/questions_repo.py:list_questions",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/questions_repo.py",
+      "target": "func:repos/questions_repo.py:update_question",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/quiz_attempts_repo.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/quiz_attempts_repo.py",
+      "target": "file:repos/schema.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/quiz_attempts_repo.py",
+      "target": "func:repos/quiz_attempts_repo.py:create_attempt",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/quiz_attempts_repo.py",
+      "target": "func:repos/quiz_attempts_repo.py:create_or_replace_answer",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/quiz_attempts_repo.py",
+      "target": "func:repos/quiz_attempts_repo.py:get_attempt",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/quiz_attempts_repo.py",
+      "target": "func:repos/quiz_attempts_repo.py:list_my_attempts",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/quiz_attempts_repo.py",
+      "target": "func:repos/quiz_attempts_repo.py:submit_attempt",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/quizzes_repo.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/quizzes_repo.py",
+      "target": "file:repos/schema.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/quizzes_repo.py",
+      "target": "func:repos/quizzes_repo.py:add_quiz_question",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/quizzes_repo.py",
+      "target": "func:repos/quizzes_repo.py:create_quiz",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/quizzes_repo.py",
+      "target": "func:repos/quizzes_repo.py:delete_quiz",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/quizzes_repo.py",
+      "target": "func:repos/quizzes_repo.py:get_quiz",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/quizzes_repo.py",
+      "target": "func:repos/quizzes_repo.py:list_quiz_questions",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/quizzes_repo.py",
+      "target": "func:repos/quizzes_repo.py:list_quizzes",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/quizzes_repo.py",
+      "target": "func:repos/quizzes_repo.py:remove_quiz_question",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/quizzes_repo.py",
+      "target": "func:repos/quizzes_repo.py:update_quiz",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/schema.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/schema.py",
+      "target": "func:repos/schema.py:init_db",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/schema.py",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/schema.py",
+      "target": "func:repos/schema.py:seed_admin",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/submissions_repo.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/submissions_repo.py",
+      "target": "file:repos/schema.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/submissions_repo.py",
+      "target": "func:repos/submissions_repo.py:create_submission",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/submissions_repo.py",
+      "target": "func:repos/submissions_repo.py:get_submission",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/submissions_repo.py",
+      "target": "func:repos/submissions_repo.py:get_submission_by_assignment_and_student",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/submissions_repo.py",
+      "target": "func:repos/submissions_repo.py:list_assignment_submissions",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/submissions_repo.py",
+      "target": "func:repos/submissions_repo.py:list_my_submissions",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/submissions_repo.py",
+      "target": "func:repos/submissions_repo.py:update_submission",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/uploads_repo.py",
+      "target": "file:db.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/uploads_repo.py",
+      "target": "file:repos/schema.py",
+      "relation": "imports"
+    },
+    {
+      "source": "file:repos/uploads_repo.py",
+      "target": "func:repos/uploads_repo.py:delete_upload",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/uploads_repo.py",
+      "target": "func:repos/uploads_repo.py:get_upload",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/uploads_repo.py",
+      "target": "func:repos/uploads_repo.py:list_uploads",
+      "relation": "defines"
+    },
+    {
+      "source": "file:repos/uploads_repo.py",
+      "target": "func:repos/uploads_repo.py:save_upload",
+      "relation": "defines"
+    },
+    {
+      "source": "func:app.py:add_member_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:add_member_page",
+      "target": "func:repos/memberships_repo.py:add_or_replace_membership",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:add_quiz_question_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:add_quiz_question_page",
+      "target": "func:repos/quizzes_repo.py:add_quiz_question",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:admin_users_page",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:admin_users_page",
+      "target": "func:repos/auth_repo.py:list_users",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:answer_question_page",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:answer_question_page",
+      "target": "func:app.py:require_attempt_owner",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:answer_question_page",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:answer_question_page",
+      "target": "func:app.py:serialize_maybe_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:answer_question_page",
+      "target": "func:repos/quiz_attempts_repo.py:create_or_replace_answer",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_detail",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_detail",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_detail",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_detail",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_detail",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_detail",
+      "target": "func:repos/assignments_repo.py:delete_assignment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_detail",
+      "target": "func:repos/assignments_repo.py:get_assignment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_detail",
+      "target": "func:repos/assignments_repo.py:update_assignment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_submissions",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_submissions",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_submissions",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_submissions",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_submissions",
+      "target": "func:repos/submissions_repo.py:create_submission",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignment_submissions",
+      "target": "func:repos/submissions_repo.py:list_assignment_submissions",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignments",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignments",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignments",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignments",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignments",
+      "target": "func:repos/assignments_repo.py:create_assignment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_assignments",
+      "target": "func:repos/assignments_repo.py:list_assignments",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_attempt_answer",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_attempt_answer",
+      "target": "func:app.py:require_attempt_owner",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_attempt_answer",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_attempt_answer",
+      "target": "func:app.py:serialize_maybe_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_attempt_answer",
+      "target": "func:repos/quiz_attempts_repo.py:create_or_replace_answer",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_attempt_submit",
+      "target": "func:app.py:require_attempt_owner",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_attempt_submit",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_attempt_submit",
+      "target": "func:repos/quiz_attempts_repo.py:submit_attempt",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_comment_detail",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_comment_detail",
+      "target": "func:app.py:require_owner_or_staff_for_comment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_comment_detail",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_comment_detail",
+      "target": "func:repos/comments_repo.py:delete_comment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_comment_detail",
+      "target": "func:repos/comments_repo.py:update_comment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_comments",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_comments",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_comments",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_comments",
+      "target": "func:repos/comments_repo.py:create_comment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_comments",
+      "target": "func:repos/comments_repo.py:list_comments",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_course_detail",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_course_detail",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_course_detail",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_course_detail",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_course_detail",
+      "target": "func:repos/courses_repo.py:delete_course",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_course_detail",
+      "target": "func:repos/courses_repo.py:get_course",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_course_detail",
+      "target": "func:repos/courses_repo.py:update_course",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_courses",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_courses",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_courses",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_courses",
+      "target": "func:repos/courses_repo.py:create_course",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_courses",
+      "target": "func:repos/courses_repo.py:list_courses",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_delete_upload",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_delete_upload",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_delete_upload",
+      "target": "func:repos/uploads_repo.py:delete_upload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_download_upload",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_download_upload",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_download_upload",
+      "target": "func:repos/uploads_repo.py:get_upload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_login",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_login",
+      "target": "func:app.py:login_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_login",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_login",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_login",
+      "target": "func:repos/auth_repo.py:get_user_by_username",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_logout",
+      "target": "func:app.py:logout_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_logout",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_me",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_me",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_me",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_member_detail",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_member_detail",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_member_detail",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_member_detail",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_member_detail",
+      "target": "func:repos/memberships_repo.py:add_or_replace_membership",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_member_detail",
+      "target": "func:repos/memberships_repo.py:delete_membership",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_member_detail",
+      "target": "func:repos/memberships_repo.py:get_membership",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_members",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_members",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_members",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_members",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_members",
+      "target": "func:repos/memberships_repo.py:add_or_replace_membership",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_members",
+      "target": "func:repos/memberships_repo.py:list_course_members",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_memberships",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_memberships",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_memberships",
+      "target": "func:repos/memberships_repo.py:list_user_memberships",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_my_attempts",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_my_attempts",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_my_attempts",
+      "target": "func:repos/quiz_attempts_repo.py:list_my_attempts",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_my_submissions",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_my_submissions",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_my_submissions",
+      "target": "func:repos/submissions_repo.py:list_my_submissions",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_post_detail",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_post_detail",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_post_detail",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_post_detail",
+      "target": "func:app.py:require_owner_or_staff_for_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_post_detail",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_post_detail",
+      "target": "func:repos/posts_repo.py:delete_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_post_detail",
+      "target": "func:repos/posts_repo.py:get_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_post_detail",
+      "target": "func:repos/posts_repo.py:update_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_posts",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_posts",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_posts",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_posts",
+      "target": "func:repos/posts_repo.py:create_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_posts",
+      "target": "func:repos/posts_repo.py:list_posts",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_question_detail",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_question_detail",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_question_detail",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_question_detail",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_question_detail",
+      "target": "func:app.py:serialize_maybe_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_question_detail",
+      "target": "func:repos/questions_repo.py:delete_question",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_question_detail",
+      "target": "func:repos/questions_repo.py:get_question",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_question_detail",
+      "target": "func:repos/questions_repo.py:update_question",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_questions",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_questions",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_questions",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_questions",
+      "target": "func:app.py:serialize_maybe_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_questions",
+      "target": "func:repos/questions_repo.py:create_question",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_questions",
+      "target": "func:repos/questions_repo.py:list_questions",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_detail",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_detail",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_detail",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_detail",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_detail",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_detail",
+      "target": "func:repos/quizzes_repo.py:delete_quiz",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_detail",
+      "target": "func:repos/quizzes_repo.py:get_quiz",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_detail",
+      "target": "func:repos/quizzes_repo.py:update_quiz",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_questions",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_questions",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_questions",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_questions",
+      "target": "func:repos/quizzes_repo.py:add_quiz_question",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_questions_delete",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_questions_delete",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quiz_questions_delete",
+      "target": "func:repos/quizzes_repo.py:remove_quiz_question",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quizzes",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quizzes",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quizzes",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quizzes",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quizzes",
+      "target": "func:repos/quizzes_repo.py:create_quiz",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_quizzes",
+      "target": "func:repos/quizzes_repo.py:list_quizzes",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_register",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_register",
+      "target": "func:app.py:login_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_register",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_register",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_register",
+      "target": "func:repos/auth_repo.py:create_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_register",
+      "target": "func:repos/auth_repo.py:get_user_by_id",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_register",
+      "target": "func:repos/auth_repo.py:get_user_by_username",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_search_comments",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_search_comments",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_search_comments",
+      "target": "func:repos/comments_repo.py:list_comments",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_search_posts",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_search_posts",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_search_posts",
+      "target": "func:repos/posts_repo.py:list_posts",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_start_attempt",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_start_attempt",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_start_attempt",
+      "target": "func:repos/quiz_attempts_repo.py:create_attempt",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_submission_update",
+      "target": "func:app.py:parse_json_body",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_submission_update",
+      "target": "func:app.py:require_submission_owner_or_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_submission_update",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_submission_update",
+      "target": "func:repos/submissions_repo.py:update_submission",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_uploads",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_uploads",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_uploads",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_uploads",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_uploads",
+      "target": "func:repos/uploads_repo.py:list_uploads",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_uploads",
+      "target": "func:repos/uploads_repo.py:save_upload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_users",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:api_users",
+      "target": "func:repos/auth_repo.py:list_users",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:assignment_detail_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:assignment_detail_page",
+      "target": "func:repos/assignments_repo.py:get_assignment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:assignment_submissions_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:assignment_submissions_page",
+      "target": "func:repos/submissions_repo.py:list_assignment_submissions",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:assignments_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:assignments_page",
+      "target": "func:repos/assignments_repo.py:list_assignments",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:bootstrap",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:bootstrap",
+      "target": "func:db.py:ensure_data_dirs",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:bootstrap",
+      "target": "func:repos/schema.py:init_db",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:bootstrap",
+      "target": "func:repos/schema.py:seed_admin",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:course_detail_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:course_detail_page",
+      "target": "func:repos/courses_repo.py:get_course",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:course_member_role",
+      "target": "func:repos/memberships_repo.py:get_membership_by_course_and_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:courses_page",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:courses_page",
+      "target": "func:repos/courses_repo.py:list_courses",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_assignment_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_assignment_page",
+      "target": "func:repos/assignments_repo.py:create_assignment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_comment_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_comment_page",
+      "target": "func:repos/comments_repo.py:create_comment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_course_page",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_course_page",
+      "target": "func:repos/courses_repo.py:create_course",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_post_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_post_page",
+      "target": "func:repos/posts_repo.py:create_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_question_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_question_page",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_question_page",
+      "target": "func:app.py:serialize_maybe_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_question_page",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_question_page",
+      "target": "func:repos/questions_repo.py:create_question",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_quiz_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_quiz_page",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_quiz_page",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_quiz_page",
+      "target": "func:repos/quizzes_repo.py:create_quiz",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_submission_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_submission_page",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_submission_page",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:create_submission_page",
+      "target": "func:repos/submissions_repo.py:create_submission",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:current_user",
+      "target": "func:repos/auth_repo.py:get_user_by_id",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_assignment_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_assignment_page",
+      "target": "func:repos/assignments_repo.py:delete_assignment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_comment_page",
+      "target": "func:app.py:require_owner_or_staff_for_comment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_comment_page",
+      "target": "func:repos/comments_repo.py:delete_comment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_course_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_course_page",
+      "target": "func:repos/courses_repo.py:delete_course",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_member_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_member_page",
+      "target": "func:repos/memberships_repo.py:delete_membership",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_post_page",
+      "target": "func:app.py:require_owner_or_staff_for_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_post_page",
+      "target": "func:repos/posts_repo.py:delete_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_question_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_question_page",
+      "target": "func:repos/questions_repo.py:delete_question",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_quiz_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_quiz_page",
+      "target": "func:repos/quizzes_repo.py:delete_quiz",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_upload_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:delete_upload_page",
+      "target": "func:repos/uploads_repo.py:delete_upload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:download_upload_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:download_upload_page",
+      "target": "func:repos/uploads_repo.py:get_upload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:edit_assignment_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:edit_assignment_page",
+      "target": "func:repos/assignments_repo.py:get_assignment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:edit_course_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:edit_course_page",
+      "target": "func:repos/courses_repo.py:get_course",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:edit_post_page",
+      "target": "func:app.py:require_owner_or_staff_for_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:edit_post_page",
+      "target": "func:repos/posts_repo.py:get_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:edit_question_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:edit_question_page",
+      "target": "func:repos/questions_repo.py:get_question",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:edit_quiz_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:edit_quiz_page",
+      "target": "func:repos/quizzes_repo.py:get_quiz",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:get_post_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:get_post_page",
+      "target": "func:repos/comments_repo.py:list_comments",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:get_post_page",
+      "target": "func:repos/posts_repo.py:get_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:get_question_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:get_question_page",
+      "target": "func:repos/questions_repo.py:get_question",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:get_quiz_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:get_quiz_page",
+      "target": "func:repos/quizzes_repo.py:get_quiz",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:get_quiz_page",
+      "target": "func:repos/quizzes_repo.py:list_quiz_questions",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:handle_http_exception",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:index",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:login_page",
+      "target": "func:app.py:login_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:login_page",
+      "target": "func:repos/auth_repo.py:get_user_by_username",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:logout_page",
+      "target": "func:app.py:logout_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:me_page",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:me_page",
+      "target": "func:repos/memberships_repo.py:list_user_memberships",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:members_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:members_page",
+      "target": "func:repos/memberships_repo.py:list_course_members",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:memberships_page",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:memberships_page",
+      "target": "func:repos/memberships_repo.py:list_user_memberships",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:my_quizzes_page",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:my_quizzes_page",
+      "target": "func:repos/quiz_attempts_repo.py:list_my_attempts",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:my_submissions_page",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:my_submissions_page",
+      "target": "func:repos/submissions_repo.py:list_my_submissions",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:new_assignment_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:new_course_page",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:new_member_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:new_member_page",
+      "target": "func:repos/auth_repo.py:list_users",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:new_post_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:new_question_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:new_quiz_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:new_upload_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:posts_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:posts_page",
+      "target": "func:repos/posts_repo.py:list_posts",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:questions_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:questions_page",
+      "target": "func:repos/questions_repo.py:list_questions",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:quizzes_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:quizzes_page",
+      "target": "func:repos/quizzes_repo.py:list_quizzes",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:register_page",
+      "target": "func:app.py:login_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:register_page",
+      "target": "func:repos/auth_repo.py:create_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:register_page",
+      "target": "func:repos/auth_repo.py:get_user_by_id",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:register_page",
+      "target": "func:repos/auth_repo.py:get_user_by_username",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:remove_quiz_question_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:remove_quiz_question_page",
+      "target": "func:repos/quizzes_repo.py:remove_quiz_question",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:render_or_json",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_attempt_owner",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_attempt_owner",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_attempt_owner",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_attempt_owner",
+      "target": "func:repos/quiz_attempts_repo.py:get_attempt",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_course_member",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_course_member",
+      "target": "func:app.py:course_member_role",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_course_member",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_course_member",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_login",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_login",
+      "target": "func:app.py:current_user",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_login",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_owner_or_staff_for_comment",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_owner_or_staff_for_comment",
+      "target": "func:app.py:course_member_role",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_owner_or_staff_for_comment",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_owner_or_staff_for_comment",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_owner_or_staff_for_comment",
+      "target": "func:repos/comments_repo.py:get_comment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_owner_or_staff_for_post",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_owner_or_staff_for_post",
+      "target": "func:app.py:course_member_role",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_owner_or_staff_for_post",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_owner_or_staff_for_post",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_owner_or_staff_for_post",
+      "target": "func:repos/posts_repo.py:get_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_staff",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_staff",
+      "target": "func:app.py:course_member_role",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_staff",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_staff",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_submission_owner_or_staff",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_submission_owner_or_staff",
+      "target": "func:app.py:course_member_role",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_submission_owner_or_staff",
+      "target": "func:app.py:require_login",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_submission_owner_or_staff",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:require_submission_owner_or_staff",
+      "target": "func:repos/submissions_repo.py:get_submission",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:search_comments_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:search_comments_page",
+      "target": "func:repos/comments_repo.py:list_comments",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:search_posts_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:search_posts_page",
+      "target": "func:repos/posts_repo.py:list_posts",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:start_attempt_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:start_attempt_page",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:start_attempt_page",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:start_attempt_page",
+      "target": "func:repos/quiz_attempts_repo.py:create_attempt",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:submit_assignment_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:submit_attempt_page",
+      "target": "func:app.py:require_attempt_owner",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:submit_attempt_page",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:submit_attempt_page",
+      "target": "func:repos/quiz_attempts_repo.py:submit_attempt",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_assignment_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_assignment_page",
+      "target": "func:repos/assignments_repo.py:update_assignment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_comment_page",
+      "target": "func:app.py:require_owner_or_staff_for_comment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_comment_page",
+      "target": "func:repos/comments_repo.py:update_comment",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_course_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_course_page",
+      "target": "func:repos/courses_repo.py:update_course",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_member_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_member_page",
+      "target": "func:repos/memberships_repo.py:add_or_replace_membership",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_member_page",
+      "target": "func:repos/memberships_repo.py:get_membership",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_post_page",
+      "target": "func:app.py:require_owner_or_staff_for_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_post_page",
+      "target": "func:repos/posts_repo.py:update_post",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_question_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_question_page",
+      "target": "func:app.py:serialize_maybe_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_question_page",
+      "target": "func:repos/questions_repo.py:update_question",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_quiz_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:update_quiz_page",
+      "target": "func:repos/quizzes_repo.py:update_quiz",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:upload_file_page",
+      "target": "func:app.py:api_error",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:upload_file_page",
+      "target": "func:app.py:require_staff",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:upload_file_page",
+      "target": "func:app.py:response_payload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:upload_file_page",
+      "target": "func:app.py:wants_json",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:upload_file_page",
+      "target": "func:repos/uploads_repo.py:save_upload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:uploads_page",
+      "target": "func:app.py:require_course_member",
+      "relation": "calls"
+    },
+    {
+      "source": "func:app.py:uploads_page",
+      "target": "func:repos/uploads_repo.py:list_uploads",
+      "relation": "calls"
+    },
+    {
+      "source": "func:db.py:get_connection",
+      "target": "func:db.py:ensure_data_dirs",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/assignments_repo.py:create_assignment",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/assignments_repo.py:create_assignment",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/assignments_repo.py:delete_assignment",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/assignments_repo.py:get_assignment",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/assignments_repo.py:list_assignments",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/assignments_repo.py:update_assignment",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/assignments_repo.py:update_assignment",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/auth_repo.py:create_user",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/auth_repo.py:create_user",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/auth_repo.py:get_user_by_id",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/auth_repo.py:get_user_by_username",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/auth_repo.py:list_users",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/comments_repo.py:create_comment",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/comments_repo.py:create_comment",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/comments_repo.py:delete_comment",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/comments_repo.py:get_comment",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/comments_repo.py:list_comments",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/comments_repo.py:update_comment",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/comments_repo.py:update_comment",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/courses_repo.py:create_course",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/courses_repo.py:create_course",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/courses_repo.py:delete_course",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/courses_repo.py:get_course",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/courses_repo.py:list_courses",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/courses_repo.py:update_course",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/memberships_repo.py:add_or_replace_membership",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/memberships_repo.py:add_or_replace_membership",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/memberships_repo.py:delete_membership",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/memberships_repo.py:get_membership",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/memberships_repo.py:get_membership_by_course_and_user",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/memberships_repo.py:list_course_members",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/memberships_repo.py:list_memberships",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/memberships_repo.py:list_user_memberships",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/posts_repo.py:create_post",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/posts_repo.py:create_post",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/posts_repo.py:delete_post",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/posts_repo.py:get_post",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/posts_repo.py:list_posts",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/posts_repo.py:update_post",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/posts_repo.py:update_post",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/questions_repo.py:create_question",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/questions_repo.py:create_question",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/questions_repo.py:delete_question",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/questions_repo.py:get_question",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/questions_repo.py:list_questions",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/questions_repo.py:update_question",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/questions_repo.py:update_question",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quiz_attempts_repo.py:create_attempt",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quiz_attempts_repo.py:create_attempt",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quiz_attempts_repo.py:create_or_replace_answer",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quiz_attempts_repo.py:create_or_replace_answer",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quiz_attempts_repo.py:get_attempt",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quiz_attempts_repo.py:list_my_attempts",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quiz_attempts_repo.py:submit_attempt",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quiz_attempts_repo.py:submit_attempt",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quizzes_repo.py:add_quiz_question",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quizzes_repo.py:create_quiz",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quizzes_repo.py:create_quiz",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quizzes_repo.py:delete_quiz",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quizzes_repo.py:get_quiz",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quizzes_repo.py:list_quiz_questions",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quizzes_repo.py:list_quizzes",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quizzes_repo.py:remove_quiz_question",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quizzes_repo.py:update_quiz",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/quizzes_repo.py:update_quiz",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/schema.py:init_db",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/schema.py:seed_admin",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/schema.py:seed_admin",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/submissions_repo.py:create_submission",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/submissions_repo.py:create_submission",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/submissions_repo.py:get_submission",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/submissions_repo.py:get_submission_by_assignment_and_student",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/submissions_repo.py:list_assignment_submissions",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/submissions_repo.py:list_my_submissions",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/submissions_repo.py:update_submission",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/submissions_repo.py:update_submission",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/uploads_repo.py:delete_upload",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/uploads_repo.py:delete_upload",
+      "target": "func:repos/uploads_repo.py:get_upload",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/uploads_repo.py:get_upload",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/uploads_repo.py:list_uploads",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/uploads_repo.py:save_upload",
+      "target": "func:db.py:get_connection",
+      "relation": "calls"
+    },
+    {
+      "source": "func:repos/uploads_repo.py:save_upload",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "calls"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:api_course_detail",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:api_courses",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:api_error",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:api_login",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:api_logout",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:api_me",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:api_register",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:api_users",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:bootstrap",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:course_member_role",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:current_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:index",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:login_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:logout_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:parse_json_body",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:require_login",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:require_staff",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:app.py:response_payload",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:db.py:ensure_data_dirs",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:db.py:get_connection",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:repos/auth_repo.py:create_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:repos/auth_repo.py:get_user_by_id",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:repos/auth_repo.py:get_user_by_username",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:repos/auth_repo.py:list_users",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:repos/courses_repo.py:create_course",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:repos/courses_repo.py:delete_course",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:repos/courses_repo.py:get_course",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:repos/courses_repo.py:list_courses",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:repos/courses_repo.py:update_course",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:repos/memberships_repo.py:get_membership_by_course_and_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:repos/schema.py:init_db",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "target": "func:repos/schema.py:seed_admin",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:api_courses",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:api_login",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:api_member_detail",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:api_members",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:api_memberships",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:api_register",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:bootstrap",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:course_member_role",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:current_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:index",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:login_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:parse_json_body",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:require_course_member",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:require_login",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:require_staff",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:app.py:response_payload",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:db.py:ensure_data_dirs",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:db.py:get_connection",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:repos/auth_repo.py:create_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:repos/auth_repo.py:get_user_by_id",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:repos/auth_repo.py:get_user_by_username",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:repos/courses_repo.py:create_course",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:repos/memberships_repo.py:add_or_replace_membership",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:repos/memberships_repo.py:delete_membership",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:repos/memberships_repo.py:get_membership",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:repos/memberships_repo.py:get_membership_by_course_and_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:repos/memberships_repo.py:list_course_members",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:repos/memberships_repo.py:list_user_memberships",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:repos/schema.py:init_db",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "target": "func:repos/schema.py:seed_admin",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:api_comment_detail",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:api_comments",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:api_courses",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:api_login",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:api_members",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:api_post_detail",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:api_posts",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:api_register",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:api_search_comments",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:api_search_posts",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:bootstrap",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:course_member_role",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:current_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:index",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:login_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:parse_json_body",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:require_course_member",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:require_login",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:require_owner_or_staff_for_comment",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:require_owner_or_staff_for_post",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:require_staff",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:app.py:response_payload",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:db.py:ensure_data_dirs",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:db.py:get_connection",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/auth_repo.py:create_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/auth_repo.py:get_user_by_id",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/auth_repo.py:get_user_by_username",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/comments_repo.py:create_comment",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/comments_repo.py:delete_comment",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/comments_repo.py:get_comment",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/comments_repo.py:list_comments",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/comments_repo.py:update_comment",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/courses_repo.py:create_course",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/memberships_repo.py:add_or_replace_membership",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/memberships_repo.py:get_membership_by_course_and_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/posts_repo.py:create_post",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/posts_repo.py:delete_post",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/posts_repo.py:get_post",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/posts_repo.py:list_posts",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/posts_repo.py:update_post",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/schema.py:init_db",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "target": "func:repos/schema.py:seed_admin",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:api_assignment_detail",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:api_assignment_submissions",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:api_assignments",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:api_courses",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:api_delete_upload",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:api_download_upload",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:api_login",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:api_members",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:api_my_submissions",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:api_register",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:api_submission_update",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:api_uploads",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:bootstrap",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:course_member_role",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:current_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:index",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:login_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:parse_json_body",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:require_course_member",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:require_login",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:require_staff",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:require_submission_owner_or_staff",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:app.py:response_payload",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:db.py:ensure_data_dirs",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:db.py:get_connection",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/assignments_repo.py:create_assignment",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/assignments_repo.py:delete_assignment",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/assignments_repo.py:get_assignment",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/assignments_repo.py:list_assignments",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/assignments_repo.py:update_assignment",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/auth_repo.py:create_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/auth_repo.py:get_user_by_id",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/auth_repo.py:get_user_by_username",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/courses_repo.py:create_course",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/memberships_repo.py:add_or_replace_membership",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/memberships_repo.py:get_membership_by_course_and_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/schema.py:init_db",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/schema.py:seed_admin",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/submissions_repo.py:create_submission",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/submissions_repo.py:get_submission",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/submissions_repo.py:list_assignment_submissions",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/submissions_repo.py:list_my_submissions",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/submissions_repo.py:update_submission",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/uploads_repo.py:delete_upload",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/uploads_repo.py:get_upload",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/uploads_repo.py:list_uploads",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "target": "func:repos/uploads_repo.py:save_upload",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:api_attempt_answer",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:api_attempt_submit",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:api_courses",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:api_login",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:api_members",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:api_my_attempts",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:api_question_detail",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:api_questions",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:api_quiz_detail",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:api_quiz_questions",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:api_quizzes",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:api_register",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:api_start_attempt",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:bootstrap",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:course_member_role",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:current_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:index",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:login_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:parse_json_body",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:require_attempt_owner",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:require_course_member",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:require_login",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:require_staff",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:response_payload",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:app.py:serialize_maybe_json",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:db.py:ensure_data_dirs",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:db.py:get_connection",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/auth_repo.py:create_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/auth_repo.py:get_user_by_id",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/auth_repo.py:get_user_by_username",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/courses_repo.py:create_course",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/memberships_repo.py:add_or_replace_membership",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/memberships_repo.py:get_membership_by_course_and_user",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/questions_repo.py:create_question",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/questions_repo.py:get_question",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/questions_repo.py:list_questions",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/questions_repo.py:update_question",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/quiz_attempts_repo.py:create_attempt",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/quiz_attempts_repo.py:create_or_replace_answer",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/quiz_attempts_repo.py:get_attempt",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/quiz_attempts_repo.py:list_my_attempts",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/quiz_attempts_repo.py:submit_attempt",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/quizzes_repo.py:add_quiz_question",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/quizzes_repo.py:create_quiz",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/quizzes_repo.py:get_quiz",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/quizzes_repo.py:list_quizzes",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/quizzes_repo.py:update_quiz",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/schema.py:init_db",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/schema.py:now_iso",
+      "relation": "covers"
+    },
+    {
+      "source": "test:tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "target": "func:repos/schema.py:seed_admin",
+      "relation": "covers"
+    }
+  ]
+}

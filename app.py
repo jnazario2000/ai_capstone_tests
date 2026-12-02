@@ -134,7 +134,7 @@ def api_error(message: str, status: int = 400) -> Response:
     return resp
 
 
-def require_login() -> dict[str, Any] | Response:
+def require_login() -> dict[str, Any] | Any:
     user = current_user()
     if not user:
         if wants_json():
