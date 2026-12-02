@@ -21,7 +21,7 @@ def utcnow() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
-def json_response(data: dict[str, Any], status: int = 200) -> Response:
+def json_response(data: dict[str, Any], status: int = 200) -> tuple[Response, int]:
     return jsonify(data), status
 
 
@@ -146,7 +146,7 @@ def index() -> Any:
     return json_response({"ok": True})
 
 
-@app.post("/api/auth/register")
+@app.route("/api/auth/register", methods=["POST", "OPTIONS"])
 def api_register() -> Any:
     payload = request.get_json(silent=True) or {}
     username = str(payload.get("username", "")).strip()
@@ -172,7 +172,7 @@ def api_register() -> Any:
     )
 
 
-@app.post("/api/auth/login")
+@app.route("/api/auth/login", methods=["POST", "OPTIONS"])
 def api_login() -> Any:
     payload = request.get_json(silent=True) or {}
     username = str(payload.get("username", "")).strip()
@@ -184,13 +184,13 @@ def api_login() -> Any:
     return json_response({"user": {"user_id": user["user_id"], "username": user["username"], "display_name": user["display_name"]}})
 
 
-@app.post("/api/auth/logout")
+@app.route("/api/auth/logout", methods=["POST", "OPTIONS"])
 def api_logout() -> Any:
     logout_user()
     return json_response({"ok": True})
 
 
-@app.get("/api/auth/me")
+@app.route("/api/auth/me", methods=["GET", "OPTIONS"])
 def api_me() -> Any:
     user = current_user()
     if not user:
@@ -198,15 +198,20 @@ def api_me() -> Any:
     return json_response({"user": {"user_id": user["user_id"], "username": user["username"], "display_name": user["display_name"]}})
 
 
-@app.get("/api/users")
+@app.route("/api/users", methods=["GET", "OPTIONS"])
 def api_users() -> Any:
     if not current_user():
         return json_response({"error": "unauthorized"}, 401)
     return json_response({"users": fetch_all("SELECT user_id, username, display_name FROM users ORDER BY user_id")})
 
 
-@app.post("/api/courses")
+@app.route("/api/courses", methods=["POST", "GET", "OPTIONS"])
 def api_courses_create() -> Any:
+    if request.method == "GET":
+        user = login_required_json()
+        if isinstance(user, Response):
+            return user
+        return json_response({"courses": fetch_all("SELECT * FROM courses ORDER BY course_id")})
     user = login_required_json()
     if isinstance(user, Response):
         return user
@@ -219,16 +224,14 @@ def api_courses_create() -> Any:
     return json_response({"course_id": course_id}, 201)
 
 
-@app.get("/api/courses")
-def api_courses_list() -> Any:
-    user = login_required_json()
-    if isinstance(user, Response):
-        return user
-    return json_response({"courses": fetch_all("SELECT * FROM courses ORDER BY course_id")})
-
-
-@app.get("/api/courses/<int:course_id>")
+@app.route("/api/courses/<int:course_id>", methods=["GET", "DELETE", "OPTIONS"])
 def api_course_detail(course_id: int) -> Any:
+    if request.method == "DELETE":
+        staff_required(course_id)
+        with get_conn() as conn:
+            conn.execute("DELETE FROM courses WHERE course_id = ?", (course_id,))
+            conn.commit()
+        return json_response({"ok": True})
     course_member_required(course_id)
     course = fetch_one("SELECT * FROM courses WHERE course_id = ?", (course_id,))
     if not course:
@@ -236,30 +239,18 @@ def api_course_detail(course_id: int) -> Any:
     return json_response({"course": course})
 
 
-@app.delete("/api/courses/<int:course_id>")
-def api_course_delete(course_id: int) -> Any:
-    staff_required(course_id)
-    with get_conn() as conn:
-        conn.execute("DELETE FROM courses WHERE course_id = ?", (course_id,))
-        conn.commit()
-    return json_response({"ok": True})
-
-
-@app.post("/api/courses/<int:course_id>/members")
-def api_course_members_create(course_id: int) -> Any:
+@app.route("/api/courses/<int:course_id>/members", methods=["POST", "GET", "OPTIONS"])
+def api_course_members(course_id: int) -> Any:
+    if request.method == "GET":
+        course_member_required(course_id)
+        return json_response({"members": fetch_all("SELECT membership_id, user_id, role_in_course FROM memberships WHERE course_id = ? ORDER BY membership_id", (course_id,))})
     staff_required(course_id)
     payload = request.get_json(silent=True) or {}
     membership_id = add_membership(course_id, int(payload.get("user_id", 0)), str(payload.get("role_in_course", "student")))
     return json_response({"membership_id": membership_id}, 201)
 
 
-@app.get("/api/courses/<int:course_id>/members")
-def api_course_members_list(course_id: int) -> Any:
-    course_member_required(course_id)
-    return json_response({"members": fetch_all("SELECT membership_id, user_id, role_in_course FROM memberships WHERE course_id = ? ORDER BY membership_id", (course_id,))})
-
-
-@app.get("/api/memberships")
+@app.route("/api/memberships", methods=["GET", "OPTIONS"])
 def api_memberships_list() -> Any:
     user = login_required_json()
     if isinstance(user, Response):
@@ -267,8 +258,11 @@ def api_memberships_list() -> Any:
     return json_response({"memberships": fetch_all("SELECT * FROM memberships ORDER BY membership_id")})
 
 
-@app.post("/api/courses/<int:course_id>/posts")
-def api_posts_create(course_id: int) -> Any:
+@app.route("/api/courses/<int:course_id>/posts", methods=["POST", "GET", "OPTIONS"])
+def api_posts(course_id: int) -> Any:
+    if request.method == "GET":
+        course_member_required(course_id)
+        return json_response({"posts": fetch_all("SELECT * FROM posts WHERE course_id = ? ORDER BY post_id", (course_id,))})
     user = course_member_required(course_id)
     payload = request.get_json(silent=True) or {}
     post_id = insert_and_return_id(
@@ -278,13 +272,7 @@ def api_posts_create(course_id: int) -> Any:
     return json_response({"post_id": post_id}, 201)
 
 
-@app.get("/api/courses/<int:course_id>/posts")
-def api_posts_list(course_id: int) -> Any:
-    course_member_required(course_id)
-    return json_response({"posts": fetch_all("SELECT * FROM posts WHERE course_id = ? ORDER BY post_id", (course_id,))})
-
-
-@app.get("/api/courses/<int:course_id>/posts/<int:post_id>")
+@app.route("/api/courses/<int:course_id>/posts/<int:post_id>", methods=["GET", "OPTIONS"])
 def api_post_detail(course_id: int, post_id: int) -> Any:
     course_member_required(course_id)
     post = fetch_one("SELECT * FROM posts WHERE post_id = ? AND course_id = ?", (post_id, course_id))
@@ -293,8 +281,11 @@ def api_post_detail(course_id: int, post_id: int) -> Any:
     return json_response({"post": post})
 
 
-@app.post("/api/courses/<int:course_id>/posts/<int:post_id>/comments")
-def api_comment_create(course_id: int, post_id: int) -> Any:
+@app.route("/api/courses/<int:course_id>/posts/<int:post_id>/comments", methods=["POST", "GET", "OPTIONS"])
+def api_comments(course_id: int, post_id: int) -> Any:
+    if request.method == "GET":
+        course_member_required(course_id)
+        return json_response({"comments": fetch_all("SELECT * FROM comments WHERE course_id = ? AND post_id = ? ORDER BY comment_id", (course_id, post_id))})
     user = course_member_required(course_id)
     payload = request.get_json(silent=True) or {}
     comment_id = insert_and_return_id(
@@ -304,28 +295,25 @@ def api_comment_create(course_id: int, post_id: int) -> Any:
     return json_response({"comment_id": comment_id}, 201)
 
 
-@app.get("/api/courses/<int:course_id>/posts/<int:post_id>/comments")
-def api_comment_list(course_id: int, post_id: int) -> Any:
-    course_member_required(course_id)
-    return json_response({"comments": fetch_all("SELECT * FROM comments WHERE course_id = ? AND post_id = ? ORDER BY comment_id", (course_id, post_id))})
-
-
-@app.get("/api/courses/<int:course_id>/search/posts")
+@app.route("/api/courses/<int:course_id>/search/posts", methods=["GET", "OPTIONS"])
 def api_search_posts(course_id: int) -> Any:
     course_member_required(course_id)
     keyword = f"%{request.args.get('keyword', '')}%"
     return json_response({"results": fetch_all("SELECT * FROM posts WHERE course_id = ? AND (title LIKE ? OR body LIKE ?) ORDER BY post_id", (course_id, keyword, keyword))})
 
 
-@app.get("/api/courses/<int:course_id>/search/comments")
+@app.route("/api/courses/<int:course_id>/search/comments", methods=["GET", "OPTIONS"])
 def api_search_comments(course_id: int) -> Any:
     course_member_required(course_id)
     keyword = f"%{request.args.get('keyword', '')}%"
     return json_response({"results": fetch_all("SELECT * FROM comments WHERE course_id = ? AND body LIKE ? ORDER BY comment_id", (course_id, keyword))})
 
 
-@app.post("/api/courses/<int:course_id>/assignments")
-def api_assignments_create(course_id: int) -> Any:
+@app.route("/api/courses/<int:course_id>/assignments", methods=["POST", "GET", "OPTIONS"])
+def api_assignments(course_id: int) -> Any:
+    if request.method == "GET":
+        course_member_required(course_id)
+        return json_response({"assignments": fetch_all("SELECT * FROM assignments WHERE course_id = ? ORDER BY assignment_id", (course_id,))})
     user = staff_required(course_id)
     payload = request.get_json(silent=True) or {}
     assignment_id = insert_and_return_id(
@@ -343,13 +331,7 @@ def api_assignments_create(course_id: int) -> Any:
     return json_response({"assignment_id": assignment_id}, 201)
 
 
-@app.get("/api/courses/<int:course_id>/assignments")
-def api_assignments_list(course_id: int) -> Any:
-    course_member_required(course_id)
-    return json_response({"assignments": fetch_all("SELECT * FROM assignments WHERE course_id = ? ORDER BY assignment_id", (course_id,))})
-
-
-@app.get("/api/courses/<int:course_id>/assignments/<int:assignment_id>")
+@app.route("/api/courses/<int:course_id>/assignments/<int:assignment_id>", methods=["GET", "OPTIONS"])
 def api_assignment_detail(course_id: int, assignment_id: int) -> Any:
     course_member_required(course_id)
     assignment = fetch_one("SELECT * FROM assignments WHERE assignment_id = ? AND course_id = ?", (assignment_id, course_id))
@@ -358,8 +340,11 @@ def api_assignment_detail(course_id: int, assignment_id: int) -> Any:
     return json_response({"assignment": assignment})
 
 
-@app.route("/api/courses/<int:course_id>/uploads", methods=["POST", "OPTIONS"])
-def api_upload_create(course_id: int) -> Any:
+@app.route("/api/courses/<int:course_id>/uploads", methods=["POST", "GET", "OPTIONS"])
+def api_uploads(course_id: int) -> Any:
+    if request.method == "GET":
+        course_member_required(course_id)
+        return json_response({"uploads": fetch_all("SELECT * FROM uploads WHERE course_id = ? ORDER BY upload_id", (course_id,))})
     user = staff_required(course_id)
     f = request.files.get("file")
     if not f:
@@ -376,13 +361,7 @@ def api_upload_create(course_id: int) -> Any:
     return json_response({"upload_id": upload_id}, 201)
 
 
-@app.get("/api/courses/<int:course_id>/uploads")
-def api_uploads_list(course_id: int) -> Any:
-    course_member_required(course_id)
-    return json_response({"uploads": fetch_all("SELECT * FROM uploads WHERE course_id = ? ORDER BY upload_id", (course_id,))})
-
-
-@app.get("/api/courses/<int:course_id>/uploads/<int:upload_id>/download")
+@app.route("/api/courses/<int:course_id>/uploads/<int:upload_id>/download", methods=["GET", "OPTIONS"])
 def api_upload_download(course_id: int, upload_id: int) -> Any:
     course_member_required(course_id)
     upload = fetch_one("SELECT * FROM uploads WHERE upload_id = ? AND course_id = ?", (upload_id, course_id))
@@ -391,8 +370,11 @@ def api_upload_download(course_id: int, upload_id: int) -> Any:
     return send_file(upload["storage_path"], as_attachment=True, download_name=upload["original_name"])
 
 
-@app.post("/api/courses/<int:course_id>/assignments/<int:assignment_id>/submissions")
-def api_submission_create(course_id: int, assignment_id: int) -> Any:
+@app.route("/api/courses/<int:course_id>/assignments/<int:assignment_id>/submissions", methods=["POST", "GET", "OPTIONS"])
+def api_submissions(course_id: int, assignment_id: int) -> Any:
+    if request.method == "GET":
+        staff_required(course_id)
+        return json_response({"submissions": fetch_all("SELECT * FROM submissions WHERE course_id = ? AND assignment_id = ? ORDER BY submission_id", (course_id, assignment_id))})
     user = course_member_required(course_id)
     payload = request.get_json(silent=True) or {}
     submission_id = insert_and_return_id(
@@ -410,7 +392,7 @@ def api_submission_create(course_id: int, assignment_id: int) -> Any:
     return json_response({"submission_id": submission_id}, 201)
 
 
-@app.get("/api/my/submissions")
+@app.route("/api/my/submissions", methods=["GET", "OPTIONS"])
 def api_my_submissions() -> Any:
     user = login_required_json()
     if isinstance(user, Response):
@@ -418,14 +400,11 @@ def api_my_submissions() -> Any:
     return json_response({"submissions": fetch_all("SELECT * FROM submissions WHERE student_id = ? ORDER BY submission_id", (user["user_id"],))})
 
 
-@app.get("/api/courses/<int:course_id>/assignments/<int:assignment_id>/submissions")
-def api_assignment_submissions(course_id: int, assignment_id: int) -> Any:
-    staff_required(course_id)
-    return json_response({"submissions": fetch_all("SELECT * FROM submissions WHERE course_id = ? AND assignment_id = ? ORDER BY submission_id", (course_id, assignment_id))})
-
-
-@app.post("/api/courses/<int:course_id>/questions")
-def api_questions_create(course_id: int) -> Any:
+@app.route("/api/courses/<int:course_id>/questions", methods=["POST", "GET", "OPTIONS"])
+def api_questions(course_id: int) -> Any:
+    if request.method == "GET":
+        course_member_required(course_id)
+        return json_response({"questions": fetch_all("SELECT * FROM questions WHERE course_id = ? ORDER BY question_id", (course_id,))})
     user = staff_required(course_id)
     payload = request.get_json(silent=True) or {}
     options_json = serialize_if_needed(payload.get("options_json"))
@@ -437,13 +416,7 @@ def api_questions_create(course_id: int) -> Any:
     return json_response({"question_id": question_id}, 201)
 
 
-@app.get("/api/courses/<int:course_id>/questions")
-def api_questions_list(course_id: int) -> Any:
-    course_member_required(course_id)
-    return json_response({"questions": fetch_all("SELECT * FROM questions WHERE course_id = ? ORDER BY question_id", (course_id,))})
-
-
-@app.get("/api/courses/<int:course_id>/questions/<int:question_id>")
+@app.route("/api/courses/<int:course_id>/questions/<int:question_id>", methods=["GET", "OPTIONS"])
 def api_question_detail(course_id: int, question_id: int) -> Any:
     course_member_required(course_id)
     question = fetch_one("SELECT * FROM questions WHERE question_id = ? AND course_id = ?", (question_id, course_id))
@@ -452,8 +425,11 @@ def api_question_detail(course_id: int, question_id: int) -> Any:
     return json_response({"question": question})
 
 
-@app.post("/api/courses/<int:course_id>/quizzes")
-def api_quizzes_create(course_id: int) -> Any:
+@app.route("/api/courses/<int:course_id>/quizzes", methods=["POST", "GET", "OPTIONS"])
+def api_quizzes(course_id: int) -> Any:
+    if request.method == "GET":
+        course_member_required(course_id)
+        return json_response({"quizzes": fetch_all("SELECT * FROM quizzes WHERE course_id = ? ORDER BY quiz_id", (course_id,))})
     user = staff_required(course_id)
     payload = request.get_json(silent=True) or {}
     quiz_id = insert_and_return_id(
@@ -472,13 +448,7 @@ def api_quizzes_create(course_id: int) -> Any:
     return json_response({"quiz_id": quiz_id}, 201)
 
 
-@app.get("/api/courses/<int:course_id>/quizzes")
-def api_quizzes_list(course_id: int) -> Any:
-    course_member_required(course_id)
-    return json_response({"quizzes": fetch_all("SELECT * FROM quizzes WHERE course_id = ? ORDER BY quiz_id", (course_id,))})
-
-
-@app.get("/api/courses/<int:course_id>/quizzes/<int:quiz_id>")
+@app.route("/api/courses/<int:course_id>/quizzes/<int:quiz_id>", methods=["GET", "OPTIONS"])
 def api_quiz_detail(course_id: int, quiz_id: int) -> Any:
     course_member_required(course_id)
     quiz = fetch_one("SELECT * FROM quizzes WHERE quiz_id = ? AND course_id = ?", (quiz_id, course_id))
@@ -535,7 +505,7 @@ def api_submit_attempt(course_id: int, quiz_id: int, attempt_id: int) -> Any:
     return json_response({"ok": True})
 
 
-@app.get("/api/my/quizzes/attempts")
+@app.route("/api/my/quizzes/attempts", methods=["GET", "OPTIONS"])
 def api_my_attempts() -> Any:
     user = login_required_json()
     if isinstance(user, Response):
