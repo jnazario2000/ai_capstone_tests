@@ -78,7 +78,11 @@ class PacManGame:
             if next_pos != self.pacman.pos:
                 self.pacman.pos = next_pos
                 self.pacman.direction = self.pacman.pending_direction
+                self.pacman.pending_direction = None
                 moved = True
+            else:
+                # If pending direction is blocked, keep it buffered or check current direction
+                pass
 
         # If not moved with pending, try current direction
         if not moved and self.pacman.direction:

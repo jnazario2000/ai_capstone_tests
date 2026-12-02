@@ -1,4 +1,4 @@
-# Verification Report - Iteration 03
+# Verification Report - Iteration 04
 
 - **Task**: `task_02`
 - **Run ID**: `gui_task_02_structured_report_s43_20261202_094500_1ec8ad` | **Condition**: `structured_report` | **Seed**: `43`
@@ -10,19 +10,13 @@
 
 ## 1. Verification Stages
 - **SYNTAX** [PASS] (0.75s): Syntax & import check passed (4 files checked).
-- **STATIC** [PASS] (2.15s): Static analysis passed: 0 error(s), 0 warning(s) across Ruff & mypy (52 warning(s) ignored).
-- **TESTS** [FAIL] (1.67s): Tests failed: 8/13 passed, 5 failed, coverage=90.8%.
-- **SECURITY** [PASS] (0.96s): Security checks passed: 0 finding(s) (0 blocking at threshold 'high', 0 exploit(s) triggered).
+- **STATIC** [PASS] (1.99s): Static analysis passed: 0 error(s), 0 warning(s) across Ruff & mypy (52 warning(s) ignored).
+- **TESTS** [FAIL] (1.62s): Tests failed: 8/13 passed, 5 failed, coverage=90.8%.
+- **SECURITY** [PASS] (0.99s): Security checks passed: 0 finding(s) (0 blocking at threshold 'high', 0 exploit(s) triggered).
 
-## 2. Diff vs. Iteration 02
-- **Has Regressions**: `True` | **Progress Delta**: `+0.7500`
-- **Newly Introduced Findings (5)**:
-  - [pytest/TEST_FAILED] tests/test_01_board_and_movement.py:25 - tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction: AssertionError: assert (1, 1) == (1, 2)
-  - [pytest/TEST_FAILED] tests/test_01_board_and_movement.py:46 - tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens: AssertionError: assert (1, 1) == (1, 2)
-  - [pytest/TEST_FAILED] tests/test_01_board_and_movement.py:73 - tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked: AssertionError: assert (1, 0) == (1, 4)
-  - [pytest/TEST_FAILED] tests/test_04_power_pellets_and_frightened_ai.py:33 - tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_co
-  - [pytest/TEST_FAILED] tests/test_05_cli_playable.py:65 - tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly: assert 10 == 20
-- **Resolved Findings**: `1`
+## 2. Diff vs. Iteration 03
+- **Has Regressions**: `False` | **Progress Delta**: `+0.0000`
+- **Coverage Delta**: `+0.06%`
 
 ## 3. Failing Tests & Tracebacks
 ### `tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction` [FAILED] (0.00s)
@@ -159,12 +153,12 @@ Test context (tests/test_05_cli_playable.py:56-65):
 tests/test_05_cli_playable.py:65: in test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly
     assert game.score == 20
 E   assert 10 == 20
-E    +  where 10 = <game.PacManGame object at 0x7a5934077fd0>.score
+E    +  where 10 = <game.PacManGame object at 0x7970fa279410>.score
 ```
 
 ## 4. Knowledge Graph & Localized Fault Regions
 - Graph indexed: `4` files, `4` classes, `15` functions, `13` tests (`5` import edges, `14` call edges, `151` test-coverage edges).
-### Suspect #1: `PacManGame.step` (`function` @ `game.py:52-203`) — score=9.698, hop=0
+### Suspect #1: `PacManGame.step` (`function` @ `game.py:52-207`) — score=9.698, hop=0
 - Evidence: 2-hop neighbor of get_valid_moves via called_or_imported_by:calls
 - Related failing tests (5, ochiai=0.65): `test_buffered_turn_keeps_moving_until_corridor_opens`, `test_horizontal_wraparound_tunnel_open_and_blocked`, `test_stops_at_walls_and_validates_direction`, `test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo`, `test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly`
 - Structural neighbors: `--calls--> ai.py:select_ghost_move`, `--calls--> board.py:Board.get_next_position`, `--calls--> game.py:PacManGame.set_direction`, `<--calls-- game.py:run_cli`
