@@ -1,45 +1,27 @@
-# Verification Report - Iteration 05
+# Verification Report - Iteration 06
 
 - **Task**: `task_02`
 - **Run ID**: `gui_task_02_baseline_raw_s44_20261202_113416_7e5dd5` | **Condition**: `baseline_raw` | **Seed**: `44`
 - **Overall Status**: FAIL
-- **Progress Score**: `0.8500`
-- **Functional Tests**: `10/13` passed (`3` failed)
-- **Coverage**: `88.4%`
-- **Total Findings**: `3`
+- **Progress Score**: `0.9000`
+- **Functional Tests**: `11/13` passed (`2` failed)
+- **Coverage**: `90.0%`
+- **Total Findings**: `2`
 
 ## 1. Verification Stages
-- **SYNTAX** [PASS] (0.80s): Syntax & import check passed (4 files checked).
-- **STATIC** [PASS] (2.06s): Static analysis passed: 0 error(s), 0 warning(s) across Ruff & mypy (43 warning(s) ignored).
-- **TESTS** [FAIL] (1.67s): Tests failed: 10/13 passed, 3 failed, coverage=88.4%.
-- **SECURITY** [PASS] (0.99s): Security checks passed: 0 finding(s) (0 blocking at threshold 'high', 0 exploit(s) triggered).
+- **SYNTAX** [PASS] (0.79s): Syntax & import check passed (4 files checked).
+- **STATIC** [PASS] (2.11s): Static analysis passed: 0 error(s), 0 warning(s) across Ruff & mypy (42 warning(s) ignored).
+- **TESTS** [FAIL] (1.74s): Tests failed: 11/13 passed, 2 failed, coverage=90.0%.
+- **SECURITY** [PASS] (1.07s): Security checks passed: 0 finding(s) (0 blocking at threshold 'high', 0 exploit(s) triggered).
 
-## 2. Diff vs. Iteration 04
-- **Has Regressions**: `False` | **Progress Delta**: `+0.0000`
-- **Coverage Delta**: `-0.17%`
+## 2. Diff vs. Iteration 05
+- **Has Regressions**: `False` | **Progress Delta**: `+0.0500`
+- **Coverage Delta**: `+1.58%`
+- **Fixes (Newly Passing Tests)**:
+  - `tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision`
+- **Resolved Findings**: `1`
 
 ## 3. Failing Tests & Tracebacks
-### `tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision` [FAILED] (0.00s)
-- Summary: assert 0 == 1
-```text
-Test context (tests/test_03_ghost_collisions_and_swaps.py:38-48):
-    38:     level = [
-    39:         "######",
-    40:         "#PG .#",
-    41:         "######",
-    42:     ]
-    43:     g = PacManGame(level, lives=2)
-    44:     assert g.pacman.pos == (1, 1)
-    45:     assert g.ghosts[0].pos == (1, 2)
-    46: 
-    47:     g.step("RIGHT")
->>> 48:     assert g.lives == 1
-
-tests/test_03_ghost_collisions_and_swaps.py:48: in test_head_on_tile_swap_counts_as_collision
-    assert g.lives == 1
-E   assert 0 == 1
-E    +  where 0 = <game.PacManGame object at 0x77712d0f0dd0>.lives
-```
 ### `tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo` [FAILED] (0.00s)
 - Summary: AssertionError: assert (1, 6) == (1, 5)
 ```text
@@ -88,7 +70,7 @@ Test context (tests/test_04_power_pellets_and_frightened_ai.py:40-50):
 tests/test_04_power_pellets_and_frightened_ai.py:50: in test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless
     assert g.score == 250
 E   assert 50 == 250
-E    +  where 50 = <game.PacManGame object at 0x77712d955a50>.score
+E    +  where 50 = <game.PacManGame object at 0x725a81934c10>.score
 ```
 
 ## 5. Ranked Findings (Syntax / Security / Static)

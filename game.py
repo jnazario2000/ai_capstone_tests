@@ -57,13 +57,12 @@ class PacManGame:
         self.tick += 1
         self._power_pellet_activated_this_tick = False
 
+        # Store ghost and pacman positions before any movement this tick
+        ghost_prev_positions = {id(g): g.pos for g in self.ghosts}
+        pacman_prev_pos = self.pacman.pos
+
         # 1. Move Pac-Man (buffered turn + tunnel wrap)
         self._move_pacman()
-
-        # Check immediate collision after Pac-Man moves
-        if self._check_and_resolve_immediate_collision():
-            if self.status != "playing":
-                return self._get_status_dict()
 
         # 2. Resolve tile pickup
         self._resolve_pellet_pickup()
@@ -72,10 +71,6 @@ class PacManGame:
         if self.remaining_pellets == 0:
             self.status = "won"
             return self._get_status_dict()
-
-        # Store ghost and pacman positions before ghosts move
-        ghost_prev_positions = {id(g): g.pos for g in self.ghosts}
-        pacman_before_ghosts_pos = self.pacman.pos
 
         # Decrement respawn timers for respawning ghosts first
         for g in self.ghosts:
@@ -92,8 +87,8 @@ class PacManGame:
                 continue
             get_ghost_next_move(g, self.pacman.pos, self.board, self.frightened_tick_counter)
 
-        # 5. Resolve collisions (same-tile AND head-on swap)
-        self._resolve_collisions(pacman_before_ghosts_pos, ghost_prev_positions)
+        # 5. Resolve collisions (same-tile AND head-on swap) using pre-move positions where appropriate
+        self._resolve_collisions(pacman_prev_pos, ghost_prev_positions)
 
         if self.status != "playing":
             return self._get_status_dict()
@@ -128,28 +123,6 @@ class PacManGame:
                 p.pos = next_pos
                 return
 
-    def _check_and_resolve_immediate_collision(self) -> bool:
-        for g in self.ghosts:
-            if g.respawn_timer > 0:
-                continue
-            if self.pacman.pos == g.pos:
-                if g.frightened:
-                    points = 200 * (2 ** self.combo_count)
-                    self.score += points
-                    self.combo_count += 1
-                    g.frightened = False
-                    g.respawn_timer = self.respawn_duration
-                    g.pos = g.spawn
-                    g.direction = None
-                else:
-                    self.lives -= 1
-                    if self.lives <= 0:
-                        self.status = "lost"
-                    else:
-                        self._reset_positions_after_death()
-                    return True
-        return False
-
     def _resolve_pellet_pickup(self) -> None:
         pos = self.pacman.pos
         if pos in self.board.pellets:
@@ -167,9 +140,11 @@ class PacManGame:
                     g.frightened = True
                     if g.direction is not None:
                         opp = OPPOSITE_DIRECTION.get(g.direction)
-                        if opp and not self.board.is_wall(self.board.get_next_pos(g.pos, opp)):
-                            g.direction = opp
-                            g.pos = self.board.get_next_pos(g.pos, opp)
+                        if opp:
+                            next_opp_pos = self.board.get_next_pos(g.pos, opp)
+                            if not self.board.is_wall(next_opp_pos):
+                                g.direction = opp
+                                g.pos = next_opp_pos
 
     def power_pellets_set(self) -> set:
         return self.board.power_pellets
