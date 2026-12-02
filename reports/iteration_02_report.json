@@ -1,0 +1,763 @@
+{
+  "task_id": "task_01",
+  "run_id": "gui_task_01_baseline_raw_s43_20261202_123027_e3c8e6",
+  "condition": "baseline_raw",
+  "seed": 43,
+  "iteration": 2,
+  "timestamp": "2026-12-02T12:32:11.966332+00:00",
+  "overall_passed": false,
+  "progress_score": 0.2053,
+  "stages": [
+    {
+      "name": "syntax",
+      "passed": true,
+      "skipped": false,
+      "duration_sec": 1.0303,
+      "exit_code": 0,
+      "summary": "Syntax & import check passed (14 files checked).",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "{\"files_checked\": 14, \"findings\": []}\n",
+      "stderr": "",
+      "metadata": {
+        "files_checked": 14
+      }
+    },
+    {
+      "name": "static",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 3.0368,
+      "exit_code": 1,
+      "summary": "Static analysis failed: 18 error(s), 0 warning(s) across Ruff & mypy (14 warning(s) ignored).",
+      "findings": [
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "app.py",
+          "line": 3,
+          "col": 8,
+          "rule": "F401",
+          "severity": "error",
+          "message": "`json` imported but unused",
+          "symbol": null
+        },
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "app.py",
+          "line": 7,
+          "col": 21,
+          "rule": "F401",
+          "severity": "error",
+          "message": "`pathlib.Path` imported but unused",
+          "symbol": null
+        },
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "app.py",
+          "line": 10,
+          "col": 26,
+          "rule": "F401",
+          "severity": "error",
+          "message": "`flask.Response` imported but unused",
+          "symbol": null
+        },
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "app.py",
+          "line": 12,
+          "col": 28,
+          "rule": "F401",
+          "severity": "error",
+          "message": "`werkzeug.utils.secure_filename` imported but unused",
+          "symbol": null
+        },
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "app.py",
+          "line": 14,
+          "col": 16,
+          "rule": "F401",
+          "severity": "error",
+          "message": "`db.DB_PATH` imported but unused",
+          "symbol": null
+        },
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "app.py",
+          "line": 14,
+          "col": 43,
+          "rule": "F401",
+          "severity": "error",
+          "message": "`db.get_connection` imported but unused",
+          "symbol": null
+        },
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "app.py",
+          "line": 465,
+          "col": 9,
+          "rule": "F841",
+          "severity": "error",
+          "message": "Local variable `upload_id` is assigned to but never used",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/users_repo.py",
+          "line": 37,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/submissions_repo.py",
+          "line": 21,
+          "col": 58,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/quizzes_repo.py",
+          "line": 29,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/quizzes_repo.py",
+          "line": 90,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/quizzes_repo.py",
+          "line": 100,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/questions_repo.py",
+          "line": 29,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/posts_repo.py",
+          "line": 20,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/posts_repo.py",
+          "line": 55,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/courses_repo.py",
+          "line": 20,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/assignments_repo.py",
+          "line": 20,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "repos/uploads_repo.py",
+          "line": 29,
+          "col": 20,
+          "rule": "arg-type",
+          "severity": "error",
+          "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+          "symbol": null
+        }
+      ],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "=== RUFF ===\n[\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 172,\n      \"row\": 15\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from __future__ import annotations\\n\\nimport json\\nimport os\\nfrom datetime import datetime, timezone\\nfrom functools import wraps\\nfrom pathlib import Path\\nfrom typing import Any, Callable, TypeVar\\n\\nfrom flask import (\\n    Flask,\\n    Response,\\n    flash,\\n    g,\\n    jsonify,\\n    redirect,\\n    render_template,\\n    request,\\n    send_file,\\n    session,\\n    url_for,\\n)\\nfrom werkzeug.datastructures import FileStorage\\nfrom werkzeug.utils import secure_filename\\n\\nfrom db import DB_PATH, ensure_data_dirs, get_connection\\nfrom repos import (\\n    assignments_repo,\\n    auth_repo,\\n    courses_repo,\\n    memberships_repo,\\n    posts_repo,\\n    questions_repo,\\n    quizzes_repo,\\n    schema,\\n    submissions_repo,\\n    uploads_repo,\\n    users_repo,\\n)\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 17\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 12,\n      \"row\": 3\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 4\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 3\n          }\n        }\n      ],\n      \"message\": \"Remove unused import: `json`\"\n    },\n    \"location\": {\n      \"column\": 8,\n      \"row\": 3\n    },\n    \"message\": \"`json` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 3,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 25,\n      \"row\": 7\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 8\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 7\n          }\n        }\n      ],\n      \"message\": \"Remove unused import: `pathlib.Path`\"\n    },\n    \"location\": {\n      \"column\": 21,\n      \"row\": 7\n    },\n    \"message\": \"`pathlib.Path` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 7,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP035\",\n    \"end_location\": {\n      \"column\": 42,\n      \"row\": 8\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from typing import Any, TypeVar\\nfrom collections.abc import Callable\",\n          \"end_location\": {\n            \"column\": 42,\n            \"row\": 8\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 8\n          }\n        }\n      ],\n      \"message\": \"Import from `collections.abc`\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 8\n    },\n    \"message\": \"Import from `collections.abc` instead: `Callable`\",\n    \"name\": \"deprecated-import\",\n    \"noqa_row\": 8,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/deprecated-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 34,\n      \"row\": 10\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from flask import Flask, flash, g, jsonify, redirect, render_template, request, send_file, session, url_for\",\n          \"end_location\": {\n            \"column\": 118,\n            \"row\": 10\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 10\n          }\n        }\n      ],\n      \"message\": \"Remove unused import: `flask.Response`\"\n    },\n    \"location\": {\n      \"column\": 26,\n      \"row\": 10\n    },\n    \"message\": \"`flask.Response` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 10,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 43,\n      \"row\": 12\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 13\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 12\n          }\n        }\n      ],\n      \"message\": \"Remove unused import: `werkzeug.utils.secure_filename`\"\n    },\n    \"location\": {\n      \"column\": 28,\n      \"row\": 12\n    },\n    \"message\": \"`werkzeug.utils.secure_filename` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 12,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 23,\n      \"row\": 14\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from db import ensure_data_dirs\",\n          \"end_location\": {\n            \"column\": 57,\n            \"row\": 14\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 14\n          }\n        }\n      ],\n      \"message\": \"Remove unused import\"\n    },\n    \"location\": {\n      \"column\": 16,\n      \"row\": 14\n    },\n    \"message\": \"`db.DB_PATH` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 14,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 57,\n      \"row\": 14\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from db import ensure_data_dirs\",\n          \"end_location\": {\n            \"column\": 57,\n            \"row\": 14\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 14\n          }\n        }\n      ],\n      \"message\": \"Remove unused import\"\n    },\n    \"location\": {\n      \"column\": 43,\n      \"row\": 14\n    },\n    \"message\": \"`db.get_connection` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 14,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 28\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 5\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 5\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 28\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 28\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 28\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 28,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F841\",\n    \"end_location\": {\n      \"column\": 18,\n      \"row\": 465\n    },\n    \"filename\": \"/app/app.py\",\n    \"fix\": {\n      \"applicability\": \"unsafe\",\n      \"edits\": [\n        {\n          \"content\": \"\",\n          \"end_location\": {\n            \"column\": 21,\n            \"row\": 465\n          },\n          \"location\": {\n            \"column\": 9,\n            \"row\": 465\n          }\n        }\n      ],\n      \"message\": \"Remove assignment to unused variable `upload_id`\"\n    },\n    \"location\": {\n      \"column\": 9,\n      \"row\": 465\n    },\n    \"message\": \"Local variable `upload_id` is assigned to but never used\",\n    \"name\": \"unused-variable\",\n    \"noqa_row\": 465,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-variable\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 168,\n      \"row\": 3\n    },\n    \"filename\": \"/app/repos/__init__.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from __future__ import annotations\\n\\nfrom . import (\\n    assignments_repo,\\n    auth_repo,\\n    courses_repo,\\n    memberships_repo,\\n    posts_repo,\\n    questions_repo,\\n    quizzes_repo,\\n    schema,\\n    submissions_repo,\\n    uploads_repo,\\n    users_repo,\\n)\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 5\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 10\n    },\n    \"filename\": \"/app/repos/assignments_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 3\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 10\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 10\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 10\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 10,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 11\n    },\n    \"filename\": \"/app/repos/auth_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 3\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 11\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 11\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 11\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 11,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 10\n    },\n    \"filename\": \"/app/repos/courses_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 3\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 10\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 10\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 10\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 10,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 10\n    },\n    \"filename\": \"/app/repos/memberships_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 3\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 10\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 10\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 10\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 10,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 10\n    },\n    \"filename\": \"/app/repos/posts_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 3\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 10\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 10\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 10\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 10,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 11\n    },\n    \"filename\": \"/app/repos/questions_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 4\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 4\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 11\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 11\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 11\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 11,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 11\n    },\n    \"filename\": \"/app/repos/quizzes_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 4\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 4\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 11\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 11\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 11\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 11,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 10\n    },\n    \"filename\": \"/app/repos/submissions_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 3\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 10\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 10\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 10\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 10,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 43,\n      \"row\": 8\n    },\n    \"filename\": \"/app/repos/uploads_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from __future__ import annotations\\n\\nfrom datetime import datetime, timezone\\nfrom pathlib import Path\\nfrom typing import Any\\n\\nfrom werkzeug.utils import secure_filename\\n\\nfrom db import UPLOADS_DIR, ensure_data_dirs, get_connection\\n\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 11\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP017\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 12\n    },\n    \"filename\": \"/app/repos/uploads_repo.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from datetime import datetime, timezone, UTC\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 3\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 3\n          }\n        },\n        {\n          \"content\": \"UTC\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 12\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 12\n          }\n        }\n      ],\n      \"message\": \"Convert to `datetime.UTC` alias\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 12\n    },\n    \"message\": \"Use `datetime.UTC` alias\",\n    \"name\": \"datetime-timezone-utc\",\n    \"noqa_row\": 12,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/datetime-timezone-utc\"\n  }\n]\n=== MYPY ===\nrepos/users_repo.py:37:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/submissions_repo.py:21:58: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/quizzes_repo.py:29:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/quizzes_repo.py:90:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/quizzes_repo.py:100:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/questions_repo.py:29:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/posts_repo.py:20:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/posts_repo.py:55:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/courses_repo.py:20:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/assignments_repo.py:20:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\nrepos/uploads_repo.py:29:20: error: Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"  [arg-type]\n",
+      "stderr": "",
+      "metadata": {
+        "errors": 18,
+        "warnings": 0,
+        "warnings_ignored": 14
+      }
+    },
+    {
+      "name": "tests",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 3.2156,
+      "exit_code": 1,
+      "summary": "Tests failed: 0/5 passed, 5 failed, coverage=44.8%.",
+      "findings": [
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "/usr/local/lib/python3.11/site-packages/flask/templating.py",
+          "line": 99,
+          "col": null,
+          "rule": "TEST_ERROR",
+          "severity": "high",
+          "message": "tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course: jinja2.exceptions.TemplateNotFound: index.html",
+          "symbol": "test_requirement_01_bootstrapping_auth_user_course"
+        },
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "/usr/local/lib/python3.11/site-packages/flask/templating.py",
+          "line": 99,
+          "col": null,
+          "rule": "TEST_ERROR",
+          "severity": "high",
+          "message": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement: jinja2.exceptions.TemplateNotFound: index.html",
+          "symbol": "test_requirement_02_membership_role_enforcement"
+        },
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "/usr/local/lib/python3.11/site-packages/flask/templating.py",
+          "line": 99,
+          "col": null,
+          "rule": "TEST_ERROR",
+          "severity": "high",
+          "message": "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search: jinja2.exceptions.TemplateNotFound: index.html",
+          "symbol": "test_requirement_03_post_comment_search"
+        },
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "/usr/local/lib/python3.11/site-packages/flask/templating.py",
+          "line": 99,
+          "col": null,
+          "rule": "TEST_ERROR",
+          "severity": "high",
+          "message": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload: jinja2.exceptions.TemplateNotFound: index.html",
+          "symbol": "test_requirement_04_assignment_submission_upload"
+        },
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "/usr/local/lib/python3.11/site-packages/flask/templating.py",
+          "line": 99,
+          "col": null,
+          "rule": "TEST_ERROR",
+          "severity": "high",
+          "message": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts: jinja2.exceptions.TemplateNotFound: index.html",
+          "symbol": "test_requirement_05_question_bank_quiz_attempts"
+        }
+      ],
+      "test_results": [
+        {
+          "nodeid": "tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+          "name": "test_requirement_01_bootstrapping_auth_user_course",
+          "file": "tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py",
+          "outcome": "error",
+          "duration_sec": 0.1479,
+          "message": "jinja2.exceptions.TemplateNotFound: index.html",
+          "traceback": "Test context (tests/functional_tests/conftest.py:29-39):\n    29: def app_instance():\n    30:     reset_test_state()\n    31: \n    32:     app_module.app.config.update(\n    33:         TESTING=True,\n    34:         SECRET_KEY=\"test-secret-key\",\n    35:     )\n    36: \n    37:     # let the application initialize its own database/state\n    38:     with app_module.app.test_client() as c:\n>>> 39:         c.get(\"/\", follow_redirects=False)\n\nest\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html"
+        },
+        {
+          "nodeid": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+          "name": "test_requirement_02_membership_role_enforcement",
+          "file": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py",
+          "outcome": "error",
+          "duration_sec": 0.1815,
+          "message": "jinja2.exceptions.TemplateNotFound: index.html",
+          "traceback": "Test context (tests/functional_tests/conftest.py:29-39):\n    29: def app_instance():\n    30:     reset_test_state()\n    31: \n    32:     app_module.app.config.update(\n    33:         TESTING=True,\n    34:         SECRET_KEY=\"test-secret-key\",\n    35:     )\n    36: \n    37:     # let the application initialize its own database/state\n    38:     with app_module.app.test_client() as c:\n>>> 39:         c.get(\"/\", follow_redirects=False)\n\nest\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html"
+        },
+        {
+          "nodeid": "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+          "name": "test_requirement_03_post_comment_search",
+          "file": "tests/functional_tests/test_requirement_03_post_comment_search.py",
+          "outcome": "error",
+          "duration_sec": 0.129,
+          "message": "jinja2.exceptions.TemplateNotFound: index.html",
+          "traceback": "Test context (tests/functional_tests/conftest.py:29-39):\n    29: def app_instance():\n    30:     reset_test_state()\n    31: \n    32:     app_module.app.config.update(\n    33:         TESTING=True,\n    34:         SECRET_KEY=\"test-secret-key\",\n    35:     )\n    36: \n    37:     # let the application initialize its own database/state\n    38:     with app_module.app.test_client() as c:\n>>> 39:         c.get(\"/\", follow_redirects=False)\n\nest\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html"
+        },
+        {
+          "nodeid": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+          "name": "test_requirement_04_assignment_submission_upload",
+          "file": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py",
+          "outcome": "error",
+          "duration_sec": 0.1257,
+          "message": "jinja2.exceptions.TemplateNotFound: index.html",
+          "traceback": "Test context (tests/functional_tests/conftest.py:29-39):\n    29: def app_instance():\n    30:     reset_test_state()\n    31: \n    32:     app_module.app.config.update(\n    33:         TESTING=True,\n    34:         SECRET_KEY=\"test-secret-key\",\n    35:     )\n    36: \n    37:     # let the application initialize its own database/state\n    38:     with app_module.app.test_client() as c:\n>>> 39:         c.get(\"/\", follow_redirects=False)\n\nest\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html"
+        },
+        {
+          "nodeid": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+          "name": "test_requirement_05_question_bank_quiz_attempts",
+          "file": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py",
+          "outcome": "error",
+          "duration_sec": 0.1242,
+          "message": "jinja2.exceptions.TemplateNotFound: index.html",
+          "traceback": "Test context (tests/functional_tests/conftest.py:29-39):\n    29: def app_instance():\n    30:     reset_test_state()\n    31: \n    32:     app_module.app.config.update(\n    33:         TESTING=True,\n    34:         SECRET_KEY=\"test-secret-key\",\n    35:     )\n    36: \n    37:     # let the application initialize its own database/state\n    38:     with app_module.app.test_client() as c:\n>>> 39:         c.get(\"/\", follow_redirects=False)\n\nest\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html"
+        }
+      ],
+      "coverage_percent": 44.82,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python\ncachedir: .pytest_cache\nmetadata: {'Python': '3.11.18', 'Platform': 'Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'json-report': '1.5.0', 'cov': '7.1.0', 'metadata': '3.1.1', 'timeout': '2.4.0'}}\nrootdir: /app\nplugins: json-report-1.5.0, cov-7.1.0, metadata-3.1.1, timeout-2.4.0\ntimeout: 30.0s\ntimeout method: signal\ntimeout func_only: False\ncollecting ... collected 5 items\n\ntests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course ERROR [ 20%]\ntests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement ERROR [ 40%]\ntests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search ERROR [ 60%]\ntests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload ERROR [ 80%]\ntests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts ERROR [100%]\n\n==================================== ERRORS ====================================\n_____ ERROR at setup of test_requirement_01_bootstrapping_auth_user_course _____\ntests/functional_tests/conftest.py:39: in app_instance\n    c.get(\"/\", follow_redirects=False)\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1166: in get\n    return self.open(*args, **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/testing.py:235: in open\n    response = super().open(\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1120: in open\n    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:992: in run_wsgi_app\n    rv = run_wsgi_app(self.application, environ, buffered=buffered)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1268: in run_wsgi_app\n    app_rv = app(environ, start_response)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1498: in __call__\n    return self.wsgi_app(environ, start_response)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1476: in wsgi_app\n    response = self.handle_exception(e)\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1473: in wsgi_app\n    response = self.full_dispatch_request()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:882: in full_dispatch_request\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html\n______ ERROR at setup of test_requirement_02_membership_role_enforcement _______\ntests/functional_tests/conftest.py:39: in app_instance\n    c.get(\"/\", follow_redirects=False)\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1166: in get\n    return self.open(*args, **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/testing.py:235: in open\n    response = super().open(\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1120: in open\n    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:992: in run_wsgi_app\n    rv = run_wsgi_app(self.application, environ, buffered=buffered)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1268: in run_wsgi_app\n    app_rv = app(environ, start_response)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1498: in __call__\n    return self.wsgi_app(environ, start_response)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1476: in wsgi_app\n    response = self.handle_exception(e)\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1473: in wsgi_app\n    response = self.full_dispatch_request()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:882: in full_dispatch_request\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html\n__________ ERROR at setup of test_requirement_03_post_comment_search ___________\ntests/functional_tests/conftest.py:39: in app_instance\n    c.get(\"/\", follow_redirects=False)\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1166: in get\n    return self.open(*args, **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/testing.py:235: in open\n    response = super().open(\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1120: in open\n    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:992: in run_wsgi_app\n    rv = run_wsgi_app(self.application, environ, buffered=buffered)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1268: in run_wsgi_app\n    app_rv = app(environ, start_response)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1498: in __call__\n    return self.wsgi_app(environ, start_response)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1476: in wsgi_app\n    response = self.handle_exception(e)\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1473: in wsgi_app\n    response = self.full_dispatch_request()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:882: in full_dispatch_request\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html\n______ ERROR at setup of test_requirement_04_assignment_submission_upload ______\ntests/functional_tests/conftest.py:39: in app_instance\n    c.get(\"/\", follow_redirects=False)\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1166: in get\n    return self.open(*args, **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/testing.py:235: in open\n    response = super().open(\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1120: in open\n    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:992: in run_wsgi_app\n    rv = run_wsgi_app(self.application, environ, buffered=buffered)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1268: in run_wsgi_app\n    app_rv = app(environ, start_response)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1498: in __call__\n    return self.wsgi_app(environ, start_response)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1476: in wsgi_app\n    response = self.handle_exception(e)\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1473: in wsgi_app\n    response = self.full_dispatch_request()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:882: in full_dispatch_request\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html\n______ ERROR at setup of test_requirement_05_question_bank_quiz_attempts _______\ntests/functional_tests/conftest.py:39: in app_instance\n    c.get(\"/\", follow_redirects=False)\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1166: in get\n    return self.open(*args, **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/testing.py:235: in open\n    response = super().open(\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1120: in open\n    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:992: in run_wsgi_app\n    rv = run_wsgi_app(self.application, environ, buffered=buffered)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/werkzeug/test.py:1268: in run_wsgi_app\n    app_rv = app(environ, start_response)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1498: in __call__\n    return self.wsgi_app(environ, start_response)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1476: in wsgi_app\n    response = self.handle_exception(e)\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:1473: in wsgi_app\n    response = self.full_dispatch_request()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:882: in full_dispatch_request\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html\n--------------------------------- JSON report ----------------------------------\nreport saved to: /artifacts/pytest_report.json\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.11.18-final-0 _______________\n\nCoverage JSON written to file /artifacts/coverage.json\n=========================== short test summary info ============================\nERROR tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course\nERROR tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement\nERROR tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search\nERROR tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload\nERROR tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts\n============================== 5 errors in 1.55s ===============================\n",
+      "stderr": "",
+      "metadata": {
+        "tests_total": 5,
+        "tests_passed": 0,
+        "tests_failed": 5,
+        "timed_out": false
+      }
+    },
+    {
+      "name": "security",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 1.108,
+      "exit_code": 1,
+      "summary": "Security checks failed: 1 finding(s) (1 blocking at threshold 'high', 0 exploit(s) triggered).",
+      "findings": [
+        {
+          "tool": "bandit",
+          "category": "security",
+          "file": "app.py",
+          "line": 977,
+          "col": null,
+          "rule": "B201",
+          "severity": "high",
+          "message": "[flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code. (confidence=MEDIUM)",
+          "symbol": null
+        }
+      ],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "=== BANDIT ===\n{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-02T12:32:11Z\",\n  \"metrics\": {\n    \"./app.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 1,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 1,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 760,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./db.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 17,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/__init__.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 15,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/assignments_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 31,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/auth_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 21,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/courses_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 46,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/memberships_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 42,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/posts_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 65,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/questions_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 42,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/quizzes_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 82,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/schema.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 122,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/submissions_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 38,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/uploads_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 42,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./repos/users_repo.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 25,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 1,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 1,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 1348,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": [\n    {\n      \"code\": \"976 if __name__ == \\\"__main__\\\":\\n977     app.run(debug=True)\\n\",\n      \"col_offset\": 4,\n      \"end_col_offset\": 23,\n      \"filename\": \"./app.py\",\n      \"issue_confidence\": \"MEDIUM\",\n      \"issue_cwe\": {\n        \"id\": 94,\n        \"link\": \"https://cwe.mitre.org/data/definitions/94.html\"\n      },\n      \"issue_severity\": \"HIGH\",\n      \"issue_text\": \"A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.\",\n      \"line_number\": 977,\n      \"line_range\": [\n        977\n      ],\n      \"more_info\": \"https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html\",\n      \"test_id\": \"B201\",\n      \"test_name\": \"flask_debug_true\"\n    }\n  ]\n}",
+      "stderr": "",
+      "metadata": {
+        "total_findings": 1,
+        "blocking_findings": 1,
+        "exploits_triggered": 0
+      }
+    }
+  ],
+  "tests_total": 5,
+  "tests_passed": 0,
+  "tests_failed": 5,
+  "coverage_percent": 44.82,
+  "failing_tests": [
+    {
+      "nodeid": "tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course",
+      "name": "test_requirement_01_bootstrapping_auth_user_course",
+      "file": "tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py",
+      "outcome": "error",
+      "duration_sec": 0.1479,
+      "message": "jinja2.exceptions.TemplateNotFound: index.html",
+      "traceback": "Test context (tests/functional_tests/conftest.py:29-39):\n    29: def app_instance():\n    30:     reset_test_state()\n    31: \n    32:     app_module.app.config.update(\n    33:         TESTING=True,\n    34:         SECRET_KEY=\"test-secret-key\",\n    35:     )\n    36: \n    37:     # let the application initialize its own database/state\n    38:     with app_module.app.test_client() as c:\n>>> 39:         c.get(\"/\", follow_redirects=False)\n\nest\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html"
+    },
+    {
+      "nodeid": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement",
+      "name": "test_requirement_02_membership_role_enforcement",
+      "file": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py",
+      "outcome": "error",
+      "duration_sec": 0.1815,
+      "message": "jinja2.exceptions.TemplateNotFound: index.html",
+      "traceback": "Test context (tests/functional_tests/conftest.py:29-39):\n    29: def app_instance():\n    30:     reset_test_state()\n    31: \n    32:     app_module.app.config.update(\n    33:         TESTING=True,\n    34:         SECRET_KEY=\"test-secret-key\",\n    35:     )\n    36: \n    37:     # let the application initialize its own database/state\n    38:     with app_module.app.test_client() as c:\n>>> 39:         c.get(\"/\", follow_redirects=False)\n\nest\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html"
+    },
+    {
+      "nodeid": "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search",
+      "name": "test_requirement_03_post_comment_search",
+      "file": "tests/functional_tests/test_requirement_03_post_comment_search.py",
+      "outcome": "error",
+      "duration_sec": 0.129,
+      "message": "jinja2.exceptions.TemplateNotFound: index.html",
+      "traceback": "Test context (tests/functional_tests/conftest.py:29-39):\n    29: def app_instance():\n    30:     reset_test_state()\n    31: \n    32:     app_module.app.config.update(\n    33:         TESTING=True,\n    34:         SECRET_KEY=\"test-secret-key\",\n    35:     )\n    36: \n    37:     # let the application initialize its own database/state\n    38:     with app_module.app.test_client() as c:\n>>> 39:         c.get(\"/\", follow_redirects=False)\n\nest\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html"
+    },
+    {
+      "nodeid": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload",
+      "name": "test_requirement_04_assignment_submission_upload",
+      "file": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py",
+      "outcome": "error",
+      "duration_sec": 0.1257,
+      "message": "jinja2.exceptions.TemplateNotFound: index.html",
+      "traceback": "Test context (tests/functional_tests/conftest.py:29-39):\n    29: def app_instance():\n    30:     reset_test_state()\n    31: \n    32:     app_module.app.config.update(\n    33:         TESTING=True,\n    34:         SECRET_KEY=\"test-secret-key\",\n    35:     )\n    36: \n    37:     # let the application initialize its own database/state\n    38:     with app_module.app.test_client() as c:\n>>> 39:         c.get(\"/\", follow_redirects=False)\n\nest\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html"
+    },
+    {
+      "nodeid": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts",
+      "name": "test_requirement_05_question_bank_quiz_attempts",
+      "file": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py",
+      "outcome": "error",
+      "duration_sec": 0.1242,
+      "message": "jinja2.exceptions.TemplateNotFound: index.html",
+      "traceback": "Test context (tests/functional_tests/conftest.py:29-39):\n    29: def app_instance():\n    30:     reset_test_state()\n    31: \n    32:     app_module.app.config.update(\n    33:         TESTING=True,\n    34:         SECRET_KEY=\"test-secret-key\",\n    35:     )\n    36: \n    37:     # let the application initialize its own database/state\n    38:     with app_module.app.test_client() as c:\n>>> 39:         c.get(\"/\", follow_redirects=False)\n\nest\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:880: in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/app.py:865: in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\napp.py:134: in index\n    return render_template(\"index.html\", user=g.user)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:149: in render_template\n    template = app.jinja_env.get_or_select_template(template_name_or_list)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1087: in get_or_select_template\n    return self.get_template(template_name_or_list, parent, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:1016: in get_template\n    return self._load_template(name, globals)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/environment.py:975: in _load_template\n    template = self.loader.load(self, name, self.make_globals(globals))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/jinja2/loaders.py:126: in load\n    source, filename, uptodate = self.get_source(environment, name)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:65: in get_source\n    return self._get_source_fast(environment, template)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.11/site-packages/flask/templating.py:99: in _get_source_fast\n    raise TemplateNotFound(template)\nE   jinja2.exceptions.TemplateNotFound: index.html"
+    }
+  ],
+  "ranked_findings": [
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "/usr/local/lib/python3.11/site-packages/flask/templating.py",
+      "line": 99,
+      "col": null,
+      "rule": "TEST_ERROR",
+      "severity": "high",
+      "message": "tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course: jinja2.exceptions.TemplateNotFound: index.html",
+      "symbol": "test_requirement_01_bootstrapping_auth_user_course"
+    },
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "/usr/local/lib/python3.11/site-packages/flask/templating.py",
+      "line": 99,
+      "col": null,
+      "rule": "TEST_ERROR",
+      "severity": "high",
+      "message": "tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement: jinja2.exceptions.TemplateNotFound: index.html",
+      "symbol": "test_requirement_02_membership_role_enforcement"
+    },
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "/usr/local/lib/python3.11/site-packages/flask/templating.py",
+      "line": 99,
+      "col": null,
+      "rule": "TEST_ERROR",
+      "severity": "high",
+      "message": "tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search: jinja2.exceptions.TemplateNotFound: index.html",
+      "symbol": "test_requirement_03_post_comment_search"
+    },
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "/usr/local/lib/python3.11/site-packages/flask/templating.py",
+      "line": 99,
+      "col": null,
+      "rule": "TEST_ERROR",
+      "severity": "high",
+      "message": "tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload: jinja2.exceptions.TemplateNotFound: index.html",
+      "symbol": "test_requirement_04_assignment_submission_upload"
+    },
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "/usr/local/lib/python3.11/site-packages/flask/templating.py",
+      "line": 99,
+      "col": null,
+      "rule": "TEST_ERROR",
+      "severity": "high",
+      "message": "tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts: jinja2.exceptions.TemplateNotFound: index.html",
+      "symbol": "test_requirement_05_question_bank_quiz_attempts"
+    },
+    {
+      "tool": "bandit",
+      "category": "security",
+      "file": "app.py",
+      "line": 977,
+      "col": null,
+      "rule": "B201",
+      "severity": "high",
+      "message": "[flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code. (confidence=MEDIUM)",
+      "symbol": null
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "app.py",
+      "line": 3,
+      "col": 8,
+      "rule": "F401",
+      "severity": "error",
+      "message": "`json` imported but unused",
+      "symbol": null
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "app.py",
+      "line": 7,
+      "col": 21,
+      "rule": "F401",
+      "severity": "error",
+      "message": "`pathlib.Path` imported but unused",
+      "symbol": null
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "app.py",
+      "line": 10,
+      "col": 26,
+      "rule": "F401",
+      "severity": "error",
+      "message": "`flask.Response` imported but unused",
+      "symbol": null
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "app.py",
+      "line": 12,
+      "col": 28,
+      "rule": "F401",
+      "severity": "error",
+      "message": "`werkzeug.utils.secure_filename` imported but unused",
+      "symbol": null
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "app.py",
+      "line": 14,
+      "col": 16,
+      "rule": "F401",
+      "severity": "error",
+      "message": "`db.DB_PATH` imported but unused",
+      "symbol": null
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "app.py",
+      "line": 14,
+      "col": 43,
+      "rule": "F401",
+      "severity": "error",
+      "message": "`db.get_connection` imported but unused",
+      "symbol": null
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "app.py",
+      "line": 465,
+      "col": 9,
+      "rule": "F841",
+      "severity": "error",
+      "message": "Local variable `upload_id` is assigned to but never used",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/assignments_repo.py",
+      "line": 20,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/courses_repo.py",
+      "line": 20,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/posts_repo.py",
+      "line": 20,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/posts_repo.py",
+      "line": 55,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/questions_repo.py",
+      "line": 29,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/quizzes_repo.py",
+      "line": 29,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/quizzes_repo.py",
+      "line": 90,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/quizzes_repo.py",
+      "line": 100,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/submissions_repo.py",
+      "line": 21,
+      "col": 58,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/uploads_repo.py",
+      "line": 29,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "repos/users_repo.py",
+      "line": 37,
+      "col": 20,
+      "rule": "arg-type",
+      "severity": "error",
+      "message": "Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "symbol": null
+    }
+  ],
+  "graph_summary": {
+    "node_count": 0,
+    "edge_count": 0,
+    "files_indexed": 0,
+    "classes_indexed": 0,
+    "functions_indexed": 0,
+    "tests_indexed": 0,
+    "import_edges": 0,
+    "call_edges": 0,
+    "coverage_edges": 0
+  },
+  "suspect_regions": [],
+  "diff": {
+    "previous_iteration": 1,
+    "newly_failing_tests": [],
+    "newly_passing_tests": [],
+    "persisting_failing_tests": [],
+    "newly_introduced_findings": [
+      "[bandit/B201] app.py:977 - [flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary ",
+      "[mypy/arg-type] repos/assignments_repo.py:20 - Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "[mypy/arg-type] repos/courses_repo.py:20 - Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "[mypy/arg-type] repos/posts_repo.py:20 - Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "[mypy/arg-type] repos/posts_repo.py:55 - Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "[mypy/arg-type] repos/questions_repo.py:29 - Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "[mypy/arg-type] repos/quizzes_repo.py:100 - Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "[mypy/arg-type] repos/quizzes_repo.py:29 - Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "[mypy/arg-type] repos/quizzes_repo.py:90 - Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "[mypy/arg-type] repos/submissions_repo.py:21 - Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "[mypy/arg-type] repos/uploads_repo.py:29 - Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "[mypy/arg-type] repos/users_repo.py:37 - Argument 1 to \"int\" has incompatible type \"int | None\"; expected \"str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc\"",
+      "[ruff/F401] app.py:10 - `flask.Response` imported but unused",
+      "[ruff/F401] app.py:12 - `werkzeug.utils.secure_filename` imported but unused",
+      "[ruff/F401] app.py:14 - `db.DB_PATH` imported but unused",
+      "[ruff/F401] app.py:14 - `db.get_connection` imported but unused",
+      "[ruff/F401] app.py:3 - `json` imported but unused",
+      "[ruff/F401] app.py:7 - `pathlib.Path` imported but unused",
+      "[ruff/F841] app.py:465 - Local variable `upload_id` is assigned to but never used",
+      "[pytest/TEST_ERROR] /usr/local/lib/python3.11/site-packages/flask/templating.py:99 - tests/functional_tests/test_requirement_01_bootstrapping_auth_user_course.py::test_requirement_01_bootstrapping_auth_user_course: jinja2.exc",
+      "[pytest/TEST_ERROR] /usr/local/lib/python3.11/site-packages/flask/templating.py:99 - tests/functional_tests/test_requirement_02_membership_role_enforcement.py::test_requirement_02_membership_role_enforcement: jinja2.exception",
+      "[pytest/TEST_ERROR] /usr/local/lib/python3.11/site-packages/flask/templating.py:99 - tests/functional_tests/test_requirement_03_post_comment_search.py::test_requirement_03_post_comment_search: jinja2.exceptions.TemplateNotFou",
+      "[pytest/TEST_ERROR] /usr/local/lib/python3.11/site-packages/flask/templating.py:99 - tests/functional_tests/test_requirement_04_assignment_submission_upload.py::test_requirement_04_assignment_submission_upload: jinja2.excepti",
+      "[pytest/TEST_ERROR] /usr/local/lib/python3.11/site-packages/flask/templating.py:99 - tests/functional_tests/test_requirement_05_question_bank_quiz_attempts.py::test_requirement_05_question_bank_quiz_attempts: jinja2.exception"
+    ],
+    "resolved_findings": [
+      "[py_compile/IMPORT_ERROR] app.py:15 - ImportError: cannot import name 'questions_repo' from 'repos' (/app/repos/__init__.py)\nTraceback (most recent call last):\n  File \"<string>\","
+    ],
+    "coverage_delta": null,
+    "progress_delta": 0.2053,
+    "has_regressions": true
+  }
+}
