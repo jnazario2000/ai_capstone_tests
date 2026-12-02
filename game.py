@@ -35,6 +35,7 @@ class PacManGame:
         self.frightened_timer = 0
         self.combo_count = 0
         self.frightened_tick_counter = 0
+        self._power_pellet_activated_this_tick = False
 
         self.pacman = PacMan(spawn=self.board.pacman_spawn)
         self.ghosts: List[Ghost] = [Ghost(spawn=spawn) for spawn in self.board.ghost_spawns]
@@ -54,9 +55,15 @@ class PacManGame:
             return self._get_status_dict()
 
         self.tick += 1
+        self._power_pellet_activated_this_tick = False
 
         # 1. Move Pac-Man (buffered turn + tunnel wrap)
         self._move_pacman()
+
+        # Check immediate collision after Pac-Man moves
+        if self._check_and_resolve_immediate_collision():
+            if self.status != "playing":
+                return self._get_status_dict()
 
         # 2. Resolve tile pickup
         self._resolve_pellet_pickup()
@@ -70,8 +77,8 @@ class PacManGame:
         ghost_prev_positions = {id(g): g.pos for g in self.ghosts}
         pacman_before_ghosts_pos = self.pacman.pos
 
-        # Manage frightened ticking & counting
-        if self.frightened_timer > 0:
+        # Manage frightened ticking & counting (only if frightened and not activated this tick)
+        if self.frightened_timer > 0 and not self._power_pellet_activated_this_tick:
             self.frightened_tick_counter += 1
 
         # 4. Move ghosts
@@ -89,12 +96,16 @@ class PacManGame:
 
         # 6. Decrement frightened_timer at end of tick on ticks AFTER power-pellet activation
         if self.frightened_timer > 0:
-            self.frightened_timer -= 1
-            if self.frightened_timer == 0:
-                for g in self.ghosts:
-                    g.frightened = False
-                self.combo_count = 0
-                self.frightened_tick_counter = 0
+            if self._power_pellet_activated_this_tick:
+                # Do not decrement on the activation tick
+                pass
+            else:
+                self.frightened_timer -= 1
+                if self.frightened_timer == 0:
+                    for g in self.ghosts:
+                        g.frightened = False
+                    self.combo_count = 0
+                    self.frightened_tick_counter = 0
 
         return self._get_status_dict()
 
@@ -113,20 +124,40 @@ class PacManGame:
                 p.pos = next_pos
                 return
 
+    def _check_and_resolve_immediate_collision(self) -> bool:
+        for g in self.ghosts:
+            if g.respawn_timer > 0:
+                continue
+            if self.pacman.pos == g.pos:
+                if g.frightened:
+                    points = 200 * (2 ** self.combo_count)
+                    self.score += points
+                    self.combo_count += 1
+                    g.frightened = False
+                    g.respawn_timer = self.respawn_duration
+                    g.pos = g.spawn
+                    g.direction = None
+                else:
+                    self.lives -= 1
+                    if self.lives <= 0:
+                        self.status = "lost"
+                    else:
+                        self._reset_positions_after_death()
+                    return True
+        return False
+
     def _resolve_pellet_pickup(self) -> None:
         pos = self.pacman.pos
         if pos in self.board.pellets:
             self.board.pellets.remove(pos)
             self.score += 10
-        elif pos in self.power_pellets_set():
-            pass
-
-        if pos in self.board.power_pellets:
+        elif pos in self.board.power_pellets:
             self.board.power_pellets.remove(pos)
             self.score += 50
             self.frightened_timer = self.frightened_duration
             self.combo_count = 0
             self.frightened_tick_counter = 0
+            self._power_pellet_activated_this_tick = True
             for g in self.ghosts:
                 if g.respawn_timer == 0:
                     g.frightened = True
@@ -145,7 +176,7 @@ class PacManGame:
                 continue
 
             same_tile = (self.pacman.pos == g.pos)
-            head_on_swap = (self.pacman.pos == ghost_prev_positions[id(g)] and g.pos == pacman_prev_pos)
+            head_on_swap = (self.pacman.pos == ghost_prev_positions.get(id(g), g.pos) and g.pos == pacman_prev_pos)
 
             if same_tile or head_on_swap:
                 if g.frightened:
@@ -171,6 +202,7 @@ class PacManGame:
         self.frightened_timer = 0
         self.combo_count = 0
         self.frightened_tick_counter = 0
+        self._power_pellet_activated_this_tick = False
 
     def render_ascii(self) -> str:
         return self.board.render_ascii(self.pacman.pos, self.ghosts)
