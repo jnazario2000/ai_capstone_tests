@@ -9,10 +9,10 @@ DEFAULT_LEVEL = [
     "#.#   #   #   #   #.#",
     "#.###.###.#.###.###.#",
     "#.........P.........#",
-    "#.###.###.###.###.#.#",
-    "#.#     #   #     #.#",
-    "#.##### # # #####.#.#",
-    "#o....  G G  ....o#.#",
+    "#.###.#####.###.###.#",
+    "#.#     #     #   #.#",
+    "#.##### # #####.#.###",
+    "#o....  G  ....o#   #",
     "#####################",
 ]
 
@@ -124,7 +124,6 @@ class PacManGame:
 
         self.tick += 1
 
-        # Save previous position for collision tracking
         self.pacman.prev_pos = self.pacman.pos
 
         # 1. Move Pac-Man (buffered turn + tunnel wrap)
@@ -166,7 +165,7 @@ class PacManGame:
                         if g.direction in opp:
                             g.direction = opp[g.direction]
 
-        # 3. Check win condition immediately before ghost moves
+        # 3. Check win condition
         if self.remaining_pellets <= 0:
             self.status = "won"
             return {
@@ -249,11 +248,15 @@ class PacManGame:
 
         # 6. Decrement frightened_timer at end of tick on ticks AFTER power-pellet activation
         if self.frightened_timer > 0:
-            self.frightened_timer -= 1
-            if self.frightened_timer == 0:
-                for g in self.ghosts:
-                    g.frightened = False
-                self.combo_count = 0
+            if self.frightened_timer == self.frightened_duration:
+                # Do not decrement on the exact activation tick so timer equals frightened_duration initially
+                pass
+            else:
+                self.frightened_timer -= 1
+                if self.frightened_timer == 0:
+                    for g in self.ghosts:
+                        g.frightened = False
+                    self.combo_count = 0
 
         return {
             "tick": self.tick,
