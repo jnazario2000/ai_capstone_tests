@@ -12,7 +12,7 @@ DEFAULT_LEVEL = [
     "#.###.#####.###.###.#",
     "#.#     #     #   #.#",
     "#.##### # #####.#.###",
-    "#o....  G  ....o#   #",
+    "#o.... G G ....o#   #",
     "#####################",
 ]
 
@@ -123,7 +123,6 @@ class PacManGame:
             }
 
         self.tick += 1
-
         self.pacman.prev_pos = self.pacman.pos
 
         # 1. Move Pac-Man (buffered turn + tunnel wrap)
@@ -134,6 +133,7 @@ class PacManGame:
             if not self._is_wall(try_pos):
                 self.pacman.direction = self.pacman.pending_direction
                 self.pacman.pos = try_pos
+                self.pacman.pending_direction = None
                 moved = True
 
         if not moved and self.pacman.direction:
@@ -220,9 +220,9 @@ class PacManGame:
         # 5. Resolve collisions
         for g in self.ghosts:
             same_tile = (g.pos == self.pacman.pos)
-            head_on = (g.prev_pos == getattr(self.pacman, "prev_pos", self.pacman.pos) and g.pos == self.pacman.pos and g.pos == getattr(self.pacman, "prev_pos", self.pacman.pos))
-            if not head_on and hasattr(self.pacman, "prev_pos"):
-                head_on = (g.prev_pos == self.pacman.pos and g.pos == self.pacman.prev_pos)
+            head_on = False
+            if hasattr(self.pacman, "prev_pos") and g.prev_pos is not None:
+                head_on = (g.prev_pos == self.pacman.prev_pos and g.pos == self.pacman.pos) or (g.prev_pos == self.pacman.pos and g.pos == self.pacman.prev_pos)
 
             if same_tile or head_on:
                 if g.frightened and g.respawn_timer == 0:
@@ -249,7 +249,6 @@ class PacManGame:
         # 6. Decrement frightened_timer at end of tick on ticks AFTER power-pellet activation
         if self.frightened_timer > 0:
             if self.frightened_timer == self.frightened_duration:
-                # Do not decrement on the exact activation tick so timer equals frightened_duration initially
                 pass
             else:
                 self.frightened_timer -= 1

@@ -1,31 +1,27 @@
-# Verification Report - Iteration 06
+# Verification Report - Iteration 07
 
 - **Task**: `task_02`
 - **Run ID**: `gui_task_02_baseline_raw_s42_20261202_075415_14ebd9` | **Condition**: `baseline_raw` | **Seed**: `42`
 - **Overall Status**: FAIL
-- **Progress Score**: `0.6750`
-- **Functional Tests**: `8/13` passed (`5` failed)
-- **Coverage**: `86.1%`
-- **Total Findings**: `8`
+- **Progress Score**: `0.7250`
+- **Functional Tests**: `9/13` passed (`4` failed)
+- **Coverage**: `87.8%`
+- **Total Findings**: `7`
 
 ## 1. Verification Stages
-- **SYNTAX** [PASS] (0.76s): Syntax & import check passed (2 files checked).
-- **STATIC** [FAIL] (2.10s): Static analysis failed: 3 error(s), 0 warning(s) across Ruff & mypy (35 warning(s) ignored).
-- **TESTS** [FAIL] (1.78s): Tests failed: 8/13 passed, 5 failed, coverage=86.1%.
-- **SECURITY** [PASS] (0.98s): Security checks passed: 0 finding(s) (0 blocking at threshold 'high', 0 exploit(s) triggered).
+- **SYNTAX** [PASS] (0.79s): Syntax & import check passed (2 files checked).
+- **STATIC** [FAIL] (2.07s): Static analysis failed: 3 error(s), 0 warning(s) across Ruff & mypy (35 warning(s) ignored).
+- **TESTS** [FAIL] (1.65s): Tests failed: 9/13 passed, 4 failed, coverage=87.8%.
+- **SECURITY** [PASS] (1.01s): Security checks passed: 0 finding(s) (0 blocking at threshold 'high', 0 exploit(s) triggered).
 
-## 2. Diff vs. Iteration 05
+## 2. Diff vs. Iteration 06
 - **Has Regressions**: `True` | **Progress Delta**: `+0.0500`
-- **Coverage Delta**: `-2.86%`
-- **REGRESSIONS (Newly Failing Tests)**:
-  - `tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid`
+- **Coverage Delta**: `+1.74%`
 - **Fixes (Newly Passing Tests)**:
-  - `tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless`
-  - `tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo`
-- **Newly Introduced Findings (2)**:
-  - [mypy/attr-defined] game.py:127 - "PacMan" has no attribute "prev_pos"
-  - [pytest/TEST_FAILED] tests/test_05_cli_playable.py:24 - tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid: AssertionError: DEFAULT_LEVEL must contain at least 2 'G' spawns, f
-- **Resolved Findings**: `3`
+  - `tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid`
+- **Newly Introduced Findings (1)**:
+  - [mypy/attr-defined] game.py:126 - "PacMan" has no attribute "prev_pos"
+- **Resolved Findings**: `2`
 
 ## 3. Failing Tests & Tracebacks
 ### `tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction` [FAILED] (0.00s)
@@ -105,30 +101,7 @@ Test context (tests/test_02_pellets_scoring_and_win.py:19-29):
 tests/test_02_pellets_scoring_and_win.py:29: in test_pellet_pickup_scores_once_and_triggers_win
     assert g.score == 20
 E   assert 10 == 20
-E    +  where 10 = <game.PacManGame object at 0x7ea91a5ef310>.score
-```
-### `tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid` [FAILED] (0.00s)
-- Summary: AssertionError: DEFAULT_LEVEL must contain at least 2 'G' spawns, found 1
-```text
-Test context (tests/test_05_cli_playable.py:14-24):
-    14:     assert len(rows) >= 7, f"DEFAULT_LEVEL must have at least 7 rows, got {len(rows)}"
-    15:     row_lengths = [len(r) for r in rows]
-    16:     assert len(set(row_lengths)) == 1, (
-    17:         f"All rows in DEFAULT_LEVEL must have equal width (rectangular grid), got lengths: {row_lengths}"
-    18:     )
-    19:     assert row_lengths[0] >= 11, (
-    20:         f"DEFAULT_LEVEL must be at least 11 columns wide, got {row_lengths[0]}"
-    21:     )
-    22:     flat = "".join(rows)
-    23:     assert flat.count("P") == 1, f"DEFAULT_LEVEL must contain exactly 1 'P' spawn, found {flat.count('P')}"
->>> 24:     assert flat.count("G") >= 2, f"DEFAULT_LEVEL must contain at least 2 'G' spawns, found {flat.count('G')}"
-
-tests/test_05_cli_playable.py:24: in test_default_level_is_playable_and_valid
-    assert flat.count("G") >= 2, f"DEFAULT_LEVEL must contain at least 2 'G' spawns, found {flat.count('G')}"
-E   AssertionError: DEFAULT_LEVEL must contain at least 2 'G' spawns, found 1
-E   assert 1 >= 2
-E    +  where 1 = <built-in method count of str object at 0x7ea91a605470>('G')
-E    +    where <built-in method count of str object at 0x7ea91a605470> = '######################o........#........o##.###.###.#.###.###.##.#   #   #   #   #.##.###.###.#.###.###.##.........P.........##.###.#####.###.###.##.#     #     #   #.##.##### # #####.#.####o....  G  ....o#   ######################'.count
+E    +  where 10 = <game.PacManGame object at 0x7bc62b13eb50>.score
 ```
 ### `tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly` [FAILED] (0.00s)
 - Summary: assert 10 == 20
@@ -148,10 +121,10 @@ Test context (tests/test_05_cli_playable.py:56-65):
 tests/test_05_cli_playable.py:65: in test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly
     assert game.score == 20
 E   assert 10 == 20
-E    +  where 10 = <game.PacManGame object at 0x7ea91a5ef2d0>.score
+E    +  where 10 = <game.PacManGame object at 0x7bc62ba636d0>.score
 ```
 
 ## 5. Ranked Findings (Syntax / Security / Static)
 1. **[ERROR | static | ruff F401]** `entities.py:1` — `dataclasses.field` imported but unused
 2. **[ERROR | static | ruff F401]** `game.py:1` — `sys` imported but unused
-3. **[ERROR | static | mypy attr-defined]** `game.py:127` — "PacMan" has no attribute "prev_pos"
+3. **[ERROR | static | mypy attr-defined]** `game.py:126` — "PacMan" has no attribute "prev_pos"

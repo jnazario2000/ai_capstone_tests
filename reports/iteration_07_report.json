@@ -1,0 +1,436 @@
+{
+  "task_id": "task_02",
+  "run_id": "gui_task_02_baseline_raw_s42_20261202_075415_14ebd9",
+  "condition": "baseline_raw",
+  "seed": 42,
+  "iteration": 7,
+  "timestamp": "2026-12-02T07:57:37.510505+00:00",
+  "overall_passed": false,
+  "progress_score": 0.725,
+  "stages": [
+    {
+      "name": "syntax",
+      "passed": true,
+      "skipped": false,
+      "duration_sec": 0.7922,
+      "exit_code": 0,
+      "summary": "Syntax & import check passed (2 files checked).",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "{\"files_checked\": 2, \"findings\": []}\n",
+      "stderr": "",
+      "metadata": {
+        "files_checked": 2
+      }
+    },
+    {
+      "name": "static",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 2.0703,
+      "exit_code": 1,
+      "summary": "Static analysis failed: 3 error(s), 0 warning(s) across Ruff & mypy (35 warning(s) ignored).",
+      "findings": [
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "entities.py",
+          "line": 1,
+          "col": 36,
+          "rule": "F401",
+          "severity": "error",
+          "message": "`dataclasses.field` imported but unused",
+          "symbol": null
+        },
+        {
+          "tool": "ruff",
+          "category": "static",
+          "file": "game.py",
+          "line": 1,
+          "col": 8,
+          "rule": "F401",
+          "severity": "error",
+          "message": "`sys` imported but unused",
+          "symbol": null
+        },
+        {
+          "tool": "mypy",
+          "category": "static",
+          "file": "game.py",
+          "line": 126,
+          "col": 9,
+          "rule": "attr-defined",
+          "severity": "error",
+          "message": "\"PacMan\" has no attribute \"prev_pos\"",
+          "symbol": null
+        }
+      ],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "=== RUFF ===\n[\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 41,\n      \"row\": 1\n    },\n    \"filename\": \"/app/entities.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from dataclasses import dataclass\",\n          \"end_location\": {\n            \"column\": 41,\n            \"row\": 1\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Remove unused import: `dataclasses.field`\"\n    },\n    \"location\": {\n      \"column\": 36,\n      \"row\": 1\n    },\n    \"message\": \"`dataclasses.field` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP035\",\n    \"end_location\": {\n      \"column\": 35,\n      \"row\": 2\n    },\n    \"filename\": \"/app/entities.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 1,\n      \"row\": 2\n    },\n    \"message\": \"`typing.Tuple` is deprecated, use `tuple` instead\",\n    \"name\": \"deprecated-import\",\n    \"noqa_row\": 2,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/deprecated-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 15,\n      \"row\": 7\n    },\n    \"filename\": \"/app/entities.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"tuple\",\n          \"end_location\": {\n            \"column\": 15,\n            \"row\": 7\n          },\n          \"location\": {\n            \"column\": 10,\n            \"row\": 7\n          }\n        }\n      ],\n      \"message\": \"Replace with `tuple`\"\n    },\n    \"location\": {\n      \"column\": 10,\n      \"row\": 7\n    },\n    \"message\": \"Use `tuple` instead of `Tuple` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 7,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 17,\n      \"row\": 8\n    },\n    \"filename\": \"/app/entities.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"tuple\",\n          \"end_location\": {\n            \"column\": 17,\n            \"row\": 8\n          },\n          \"location\": {\n            \"column\": 12,\n            \"row\": 8\n          }\n        }\n      ],\n      \"message\": \"Replace with `tuple`\"\n    },\n    \"location\": {\n      \"column\": 12,\n      \"row\": 8\n    },\n    \"message\": \"Use `tuple` instead of `Tuple` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 8,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP045\",\n    \"end_location\": {\n      \"column\": 29,\n      \"row\": 9\n    },\n    \"filename\": \"/app/entities.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"str | None\",\n          \"end_location\": {\n            \"column\": 29,\n            \"row\": 9\n          },\n          \"location\": {\n            \"column\": 16,\n            \"row\": 9\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | None`\"\n    },\n    \"location\": {\n      \"column\": 16,\n      \"row\": 9\n    },\n    \"message\": \"Use `X | None` for type annotations\",\n    \"name\": \"non-pep604-annotation-optional\",\n    \"noqa_row\": 9,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP045\",\n    \"end_location\": {\n      \"column\": 37,\n      \"row\": 10\n    },\n    \"filename\": \"/app/entities.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"str | None\",\n          \"end_location\": {\n            \"column\": 37,\n            \"row\": 10\n          },\n          \"location\": {\n            \"column\": 24,\n            \"row\": 10\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | None`\"\n    },\n    \"location\": {\n      \"column\": 24,\n      \"row\": 10\n    },\n    \"message\": \"Use `X | None` for type annotations\",\n    \"name\": \"non-pep604-annotation-optional\",\n    \"noqa_row\": 10,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 15,\n      \"row\": 15\n    },\n    \"filename\": \"/app/entities.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"tuple\",\n          \"end_location\": {\n            \"column\": 15,\n            \"row\": 15\n          },\n          \"location\": {\n            \"column\": 10,\n            \"row\": 15\n          }\n        }\n      ],\n      \"message\": \"Replace with `tuple`\"\n    },\n    \"location\": {\n      \"column\": 10,\n      \"row\": 15\n    },\n    \"message\": \"Use `tuple` instead of `Tuple` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 15,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 17,\n      \"row\": 16\n    },\n    \"filename\": \"/app/entities.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"tuple\",\n          \"end_location\": {\n            \"column\": 17,\n            \"row\": 16\n          },\n          \"location\": {\n            \"column\": 12,\n            \"row\": 16\n          }\n        }\n      ],\n      \"message\": \"Replace with `tuple`\"\n    },\n    \"location\": {\n      \"column\": 12,\n      \"row\": 16\n    },\n    \"message\": \"Use `tuple` instead of `Tuple` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 16,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP045\",\n    \"end_location\": {\n      \"column\": 29,\n      \"row\": 17\n    },\n    \"filename\": \"/app/entities.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"str | None\",\n          \"end_location\": {\n            \"column\": 29,\n            \"row\": 17\n          },\n          \"location\": {\n            \"column\": 16,\n            \"row\": 17\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | None`\"\n    },\n    \"location\": {\n      \"column\": 16,\n      \"row\": 17\n    },\n    \"message\": \"Use `X | None` for type annotations\",\n    \"name\": \"non-pep604-annotation-optional\",\n    \"noqa_row\": 17,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP045\",\n    \"end_location\": {\n      \"column\": 40,\n      \"row\": 20\n    },\n    \"filename\": \"/app/entities.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"Tuple[int, int] | None\",\n          \"end_location\": {\n            \"column\": 40,\n            \"row\": 20\n          },\n          \"location\": {\n            \"column\": 15,\n            \"row\": 20\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | None`\"\n    },\n    \"location\": {\n      \"column\": 15,\n      \"row\": 20\n    },\n    \"message\": \"Use `X | None` for type annotations\",\n    \"name\": \"non-pep604-annotation-optional\",\n    \"noqa_row\": 20,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 29,\n      \"row\": 20\n    },\n    \"filename\": \"/app/entities.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"tuple\",\n          \"end_location\": {\n            \"column\": 29,\n            \"row\": 20\n          },\n          \"location\": {\n            \"column\": 24,\n            \"row\": 20\n          }\n        }\n      ],\n      \"message\": \"Replace with `tuple`\"\n    },\n    \"location\": {\n      \"column\": 24,\n      \"row\": 20\n    },\n    \"message\": \"Use `tuple` instead of `Tuple` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 20,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"I001\",\n    \"end_location\": {\n      \"column\": 35,\n      \"row\": 3\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"import sys\\nfrom typing import Any, Callable, Dict, List, Optional, Tuple, Union\\n\\nfrom entities import Ghost, PacMan\\n\\n\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 5\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Organize imports\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 1\n    },\n    \"message\": \"Import block is un-sorted or un-formatted\",\n    \"name\": \"unsorted-imports\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 11,\n      \"row\": 1\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 2\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Remove unused import: `sys`\"\n    },\n    \"location\": {\n      \"column\": 8,\n      \"row\": 1\n    },\n    \"message\": \"`sys` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP035\",\n    \"end_location\": {\n      \"column\": 69,\n      \"row\": 2\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"from typing import List, Optional, Tuple, Union, Dict, Any\\nfrom collections.abc import Callable\",\n          \"end_location\": {\n            \"column\": 69,\n            \"row\": 2\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 2\n          }\n        }\n      ],\n      \"message\": \"Import from `collections.abc`\"\n    },\n    \"location\": {\n      \"column\": 1,\n      \"row\": 2\n    },\n    \"message\": \"Import from `collections.abc` instead: `Callable`\",\n    \"name\": \"deprecated-import\",\n    \"noqa_row\": 2,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/deprecated-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP035\",\n    \"end_location\": {\n      \"column\": 69,\n      \"row\": 2\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 1,\n      \"row\": 2\n    },\n    \"message\": \"`typing.Dict` is deprecated, use `dict` instead\",\n    \"name\": \"deprecated-import\",\n    \"noqa_row\": 2,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/deprecated-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP035\",\n    \"end_location\": {\n      \"column\": 69,\n      \"row\": 2\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 1,\n      \"row\": 2\n    },\n    \"message\": \"`typing.List` is deprecated, use `list` instead\",\n    \"name\": \"deprecated-import\",\n    \"noqa_row\": 2,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/deprecated-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP035\",\n    \"end_location\": {\n      \"column\": 69,\n      \"row\": 2\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 1,\n      \"row\": 2\n    },\n    \"message\": \"`typing.Tuple` is deprecated, use `tuple` instead\",\n    \"name\": \"deprecated-import\",\n    \"noqa_row\": 2,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/deprecated-import\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP007\",\n    \"end_location\": {\n      \"column\": 41,\n      \"row\": 30\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"List[str] | str\",\n          \"end_location\": {\n            \"column\": 41,\n            \"row\": 30\n          },\n          \"location\": {\n            \"column\": 20,\n            \"row\": 30\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | Y`\"\n    },\n    \"location\": {\n      \"column\": 20,\n      \"row\": 30\n    },\n    \"message\": \"Use `X | Y` for type annotations\",\n    \"name\": \"non-pep604-annotation-union\",\n    \"noqa_row\": 30,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-union\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 30,\n      \"row\": 30\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"list\",\n          \"end_location\": {\n            \"column\": 30,\n            \"row\": 30\n          },\n          \"location\": {\n            \"column\": 26,\n            \"row\": 30\n          }\n        }\n      ],\n      \"message\": \"Replace with `list`\"\n    },\n    \"location\": {\n      \"column\": 26,\n      \"row\": 30\n    },\n    \"message\": \"Use `list` instead of `List` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 30,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 24,\n      \"row\": 52\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"list\",\n          \"end_location\": {\n            \"column\": 24,\n            \"row\": 52\n          },\n          \"location\": {\n            \"column\": 20,\n            \"row\": 52\n          }\n        }\n      ],\n      \"message\": \"Replace with `list`\"\n    },\n    \"location\": {\n      \"column\": 20,\n      \"row\": 52\n    },\n    \"message\": \"Use `list` instead of `List` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 52,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 29,\n      \"row\": 52\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"list\",\n          \"end_location\": {\n            \"column\": 29,\n            \"row\": 52\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 52\n          }\n        }\n      ],\n      \"message\": \"Replace with `list`\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 52\n    },\n    \"message\": \"Use `list` instead of `List` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 52,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP045\",\n    \"end_location\": {\n      \"column\": 46,\n      \"row\": 57\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"Tuple[int, int] | None\",\n          \"end_location\": {\n            \"column\": 46,\n            \"row\": 57\n          },\n          \"location\": {\n            \"column\": 21,\n            \"row\": 57\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | None`\"\n    },\n    \"location\": {\n      \"column\": 21,\n      \"row\": 57\n    },\n    \"message\": \"Use `X | None` for type annotations\",\n    \"name\": \"non-pep604-annotation-optional\",\n    \"noqa_row\": 57,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 35,\n      \"row\": 57\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"tuple\",\n          \"end_location\": {\n            \"column\": 35,\n            \"row\": 57\n          },\n          \"location\": {\n            \"column\": 30,\n            \"row\": 57\n          }\n        }\n      ],\n      \"message\": \"Replace with `tuple`\"\n    },\n    \"location\": {\n      \"column\": 30,\n      \"row\": 57\n    },\n    \"message\": \"Use `tuple` instead of `Tuple` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 57,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 30,\n      \"row\": 58\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"list\",\n          \"end_location\": {\n            \"column\": 30,\n            \"row\": 58\n          },\n          \"location\": {\n            \"column\": 26,\n            \"row\": 58\n          }\n        }\n      ],\n      \"message\": \"Replace with `list`\"\n    },\n    \"location\": {\n      \"column\": 26,\n      \"row\": 58\n    },\n    \"message\": \"Use `list` instead of `List` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 58,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 36,\n      \"row\": 58\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"tuple\",\n          \"end_location\": {\n            \"column\": 36,\n            \"row\": 58\n          },\n          \"location\": {\n            \"column\": 31,\n            \"row\": 58\n          }\n        }\n      ],\n      \"message\": \"Replace with `tuple`\"\n    },\n    \"location\": {\n      \"column\": 31,\n      \"row\": 58\n    },\n    \"message\": \"Use `tuple` instead of `Tuple` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 58,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 27,\n      \"row\": 64\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"list\",\n          \"end_location\": {\n            \"column\": 27,\n            \"row\": 64\n          },\n          \"location\": {\n            \"column\": 23,\n            \"row\": 64\n          }\n        }\n      ],\n      \"message\": \"Replace with `list`\"\n    },\n    \"location\": {\n      \"column\": 23,\n      \"row\": 64\n    },\n    \"message\": \"Use `list` instead of `List` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 64,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP045\",\n    \"end_location\": {\n      \"column\": 53,\n      \"row\": 90\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"str | None\",\n          \"end_location\": {\n            \"column\": 53,\n            \"row\": 90\n          },\n          \"location\": {\n            \"column\": 40,\n            \"row\": 90\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | None`\"\n    },\n    \"location\": {\n      \"column\": 40,\n      \"row\": 90\n    },\n    \"message\": \"Use `X | None` for type annotations\",\n    \"name\": \"non-pep604-annotation-optional\",\n    \"noqa_row\": 90,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 34,\n      \"row\": 95\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"tuple\",\n          \"end_location\": {\n            \"column\": 34,\n            \"row\": 95\n          },\n          \"location\": {\n            \"column\": 29,\n            \"row\": 95\n          }\n        }\n      ],\n      \"message\": \"Replace with `tuple`\"\n    },\n    \"location\": {\n      \"column\": 29,\n      \"row\": 95\n    },\n    \"message\": \"Use `tuple` instead of `Tuple` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 95,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 35,\n      \"row\": 101\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"tuple\",\n          \"end_location\": {\n            \"column\": 35,\n            \"row\": 101\n          },\n          \"location\": {\n            \"column\": 30,\n            \"row\": 101\n          }\n        }\n      ],\n      \"message\": \"Replace with `tuple`\"\n    },\n    \"location\": {\n      \"column\": 30,\n      \"row\": 101\n    },\n    \"message\": \"Use `tuple` instead of `Tuple` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 101,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 55,\n      \"row\": 101\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"tuple\",\n          \"end_location\": {\n            \"column\": 55,\n            \"row\": 101\n          },\n          \"location\": {\n            \"column\": 50,\n            \"row\": 101\n          }\n        }\n      ],\n      \"message\": \"Replace with `tuple`\"\n    },\n    \"location\": {\n      \"column\": 50,\n      \"row\": 101\n    },\n    \"message\": \"Use `tuple` instead of `Tuple` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 101,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP045\",\n    \"end_location\": {\n      \"column\": 44,\n      \"row\": 111\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"str | None\",\n          \"end_location\": {\n            \"column\": 44,\n            \"row\": 111\n          },\n          \"location\": {\n            \"column\": 31,\n            \"row\": 111\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | None`\"\n    },\n    \"location\": {\n      \"column\": 31,\n      \"row\": 111\n    },\n    \"message\": \"Use `X | None` for type annotations\",\n    \"name\": \"non-pep604-annotation-optional\",\n    \"noqa_row\": 111,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 60,\n      \"row\": 111\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"dict\",\n          \"end_location\": {\n            \"column\": 60,\n            \"row\": 111\n          },\n          \"location\": {\n            \"column\": 56,\n            \"row\": 111\n          }\n        }\n      ],\n      \"message\": \"Replace with `dict`\"\n    },\n    \"location\": {\n      \"column\": 56,\n      \"row\": 111\n    },\n    \"message\": \"Use `dict` instead of `Dict` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 111,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP045\",\n    \"end_location\": {\n      \"column\": 47,\n      \"row\": 288\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"Union[List[str], str] | None\",\n          \"end_location\": {\n            \"column\": 47,\n            \"row\": 288\n          },\n          \"location\": {\n            \"column\": 16,\n            \"row\": 288\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | None`\"\n    },\n    \"location\": {\n      \"column\": 16,\n      \"row\": 288\n    },\n    \"message\": \"Use `X | None` for type annotations\",\n    \"name\": \"non-pep604-annotation-optional\",\n    \"noqa_row\": 288,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP007\",\n    \"end_location\": {\n      \"column\": 46,\n      \"row\": 288\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"List[str] | str\",\n          \"end_location\": {\n            \"column\": 46,\n            \"row\": 288\n          },\n          \"location\": {\n            \"column\": 25,\n            \"row\": 288\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | Y`\"\n    },\n    \"location\": {\n      \"column\": 25,\n      \"row\": 288\n    },\n    \"message\": \"Use `X | Y` for type annotations\",\n    \"name\": \"non-pep604-annotation-union\",\n    \"noqa_row\": 288,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-union\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP006\",\n    \"end_location\": {\n      \"column\": 35,\n      \"row\": 288\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"list\",\n          \"end_location\": {\n            \"column\": 35,\n            \"row\": 288\n          },\n          \"location\": {\n            \"column\": 31,\n            \"row\": 288\n          }\n        }\n      ],\n      \"message\": \"Replace with `list`\"\n    },\n    \"location\": {\n      \"column\": 31,\n      \"row\": 288\n    },\n    \"message\": \"Use `list` instead of `List` for type annotation\",\n    \"name\": \"non-pep585-annotation\",\n    \"noqa_row\": 288,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep585-annotation\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP045\",\n    \"end_location\": {\n      \"column\": 45,\n      \"row\": 289\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"Callable[[str], str] | None\",\n          \"end_location\": {\n            \"column\": 45,\n            \"row\": 289\n          },\n          \"location\": {\n            \"column\": 15,\n            \"row\": 289\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | None`\"\n    },\n    \"location\": {\n      \"column\": 15,\n      \"row\": 289\n    },\n    \"message\": \"Use `X | None` for type annotations\",\n    \"name\": \"non-pep604-annotation-optional\",\n    \"noqa_row\": 289,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional\"\n  },\n  {\n    \"cell\": null,\n    \"code\": \"UP045\",\n    \"end_location\": {\n      \"column\": 47,\n      \"row\": 290\n    },\n    \"filename\": \"/app/game.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"Callable[[str], None] | None\",\n          \"end_location\": {\n            \"column\": 47,\n            \"row\": 290\n          },\n          \"location\": {\n            \"column\": 16,\n            \"row\": 290\n          }\n        }\n      ],\n      \"message\": \"Convert to `X | None`\"\n    },\n    \"location\": {\n      \"column\": 16,\n      \"row\": 290\n    },\n    \"message\": \"Use `X | None` for type annotations\",\n    \"name\": \"non-pep604-annotation-optional\",\n    \"noqa_row\": 290,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/non-pep604-annotation-optional\"\n  }\n]\n=== MYPY ===\ngame.py:126:9: error: \"PacMan\" has no attribute \"prev_pos\"  [attr-defined]\n",
+      "stderr": "",
+      "metadata": {
+        "errors": 3,
+        "warnings": 0,
+        "warnings_ignored": 35
+      }
+    },
+    {
+      "name": "tests",
+      "passed": false,
+      "skipped": false,
+      "duration_sec": 1.6464,
+      "exit_code": 1,
+      "summary": "Tests failed: 9/13 passed, 4 failed, coverage=87.8%.",
+      "findings": [
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "tests/test_01_board_and_movement.py",
+          "line": 27,
+          "col": null,
+          "rule": "TEST_FAILED",
+          "severity": "high",
+          "message": "tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction: AssertionError: assert (1, 2) == (1, 3)\n  \n  At index 1 diff: 2 != 3\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    (\n        1,\n  -     3,...\n  \n  ...Full output truncated, use '-vv' to show",
+          "symbol": "test_stops_at_walls_and_validates_direction"
+        },
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "tests/test_01_board_and_movement.py",
+          "line": 46,
+          "col": null,
+          "rule": "TEST_FAILED",
+          "severity": "high",
+          "message": "tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens: AssertionError: assert (1, 1) == (1, 2)\n  \n  At index 1 diff: 1 != 2\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    (\n        1,\n  -     2,...\n  \n  ...Full output truncated, use '-vv' to show",
+          "symbol": "test_buffered_turn_keeps_moving_until_corridor_opens"
+        },
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "tests/test_02_pellets_scoring_and_win.py",
+          "line": 29,
+          "col": null,
+          "rule": "TEST_FAILED",
+          "severity": "high",
+          "message": "tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win: assert 10 == 20\n +  where 10 = <game.PacManGame object at 0x7bc62b13eb50>.score",
+          "symbol": "test_pellet_pickup_scores_once_and_triggers_win"
+        },
+        {
+          "tool": "pytest",
+          "category": "test",
+          "file": "tests/test_05_cli_playable.py",
+          "line": 65,
+          "col": null,
+          "rule": "TEST_FAILED",
+          "severity": "high",
+          "message": "tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly: assert 10 == 20\n +  where 10 = <game.PacManGame object at 0x7bc62ba636d0>.score",
+          "symbol": "test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly"
+        }
+      ],
+      "test_results": [
+        {
+          "nodeid": "tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+          "name": "test_stops_at_walls_and_validates_direction",
+          "file": "tests/test_01_board_and_movement.py",
+          "outcome": "failed",
+          "duration_sec": 0.0016,
+          "message": "AssertionError: assert (1, 2) == (1, 3)\n  \n  At index 1 diff: 2 != 3\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    (\n        1,\n  -     3,...\n  \n  ...Full output truncated, use '-vv' to show",
+          "traceback": "Test context (tests/test_01_board_and_movement.py:17-27):\n    17:     # Moving into left or top wall must keep Pac-Man stationary\n    18:     g.step(\"LEFT\")\n    19:     assert g.pacman.pos == (1, 1)\n    20:     g.step(\"UP\")\n    21:     assert g.pacman.pos == (1, 1)\n    22: \n    23:     # Moving right into open floor succeeds, then stops at right wall\n    24:     g.step(\"RIGHT\")\n    25:     assert g.pacman.pos == (1, 2)\n    26:     g.step(\"RIGHT\")\n>>> 27:     assert g.pacman.pos == (1, 3)\n\ntests/test_01_board_and_movement.py:27: in test_stops_at_walls_and_validates_direction\n    assert g.pacman.pos == (1, 3)\nE   AssertionError: assert (1, 2) == (1, 3)\nE     \nE     At index 1 diff: 2 != 3\nE     \nE     Full diff: (-: missing in left side, +: extra in left side)\nE       (\nE           1,\nE     -     3,...\nE     \nE     ...Full output truncated, use '-vv' to show"
+        },
+        {
+          "nodeid": "tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+          "name": "test_buffered_turn_keeps_moving_until_corridor_opens",
+          "file": "tests/test_01_board_and_movement.py",
+          "outcome": "failed",
+          "duration_sec": 0.0008,
+          "message": "AssertionError: assert (1, 1) == (1, 2)\n  \n  At index 1 diff: 1 != 2\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    (\n        1,\n  -     2,...\n  \n  ...Full output truncated, use '-vv' to show",
+          "traceback": "Test context (tests/test_01_board_and_movement.py:36-46):\n    36:     level = [\n    37:         \"#######\",\n    38:         \"#P   .#\",\n    39:         \"### ###\",\n    40:         \"###.###\",\n    41:         \"#######\",\n    42:     ]\n    43:     g = PacManGame(level)\n    44:     # Start moving RIGHT from (1, 1) -> (1, 2)\n    45:     g.step(\"RIGHT\")\n>>> 46:     assert g.pacman.pos == (1, 2)\n\ntests/test_01_board_and_movement.py:46: in test_buffered_turn_keeps_moving_until_corridor_opens\n    assert g.pacman.pos == (1, 2)\nE   AssertionError: assert (1, 1) == (1, 2)\nE     \nE     At index 1 diff: 1 != 2\nE     \nE     Full diff: (-: missing in left side, +: extra in left side)\nE       (\nE           1,\nE     -     2,...\nE     \nE     ...Full output truncated, use '-vv' to show"
+        },
+        {
+          "nodeid": "tests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked",
+          "name": "test_horizontal_wraparound_tunnel_open_and_blocked",
+          "file": "tests/test_01_board_and_movement.py",
+          "outcome": "passed",
+          "duration_sec": 0.0005,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+          "name": "test_pellet_pickup_scores_once_and_triggers_win",
+          "file": "tests/test_02_pellets_scoring_and_win.py",
+          "outcome": "failed",
+          "duration_sec": 0.0008,
+          "message": "assert 10 == 20\n +  where 10 = <game.PacManGame object at 0x7bc62b13eb50>.score",
+          "traceback": "Test context (tests/test_02_pellets_scoring_and_win.py:19-29):\n    19:     assert res1[\"score\"] == 10\n    20:     assert g.remaining_pellets == 2\n    21: \n    22:     # Walking back onto the already-eaten tile must NOT double-score\n    23:     g.step(\"LEFT\")\n    24:     g.step(\"RIGHT\")\n    25:     assert g.score == 10\n    26: \n    27:     # Eat second '.' (+10 -> 20)\n    28:     g.step(\"RIGHT\")\n>>> 29:     assert g.score == 20\n\ntests/test_02_pellets_scoring_and_win.py:29: in test_pellet_pickup_scores_once_and_triggers_win\n    assert g.score == 20\nE   assert 10 == 20\nE    +  where 10 = <game.PacManGame object at 0x7bc62b13eb50>.score"
+        },
+        {
+          "nodeid": "tests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move",
+          "name": "test_winning_on_final_pellet_takes_priority_over_ghost_move",
+          "file": "tests/test_02_pellets_scoring_and_win.py",
+          "outcome": "passed",
+          "duration_sec": 0.0004,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+          "name": "test_ghost_collision_decrements_lives_resets_positions_and_ends_game",
+          "file": "tests/test_03_ghost_collisions_and_swaps.py",
+          "outcome": "passed",
+          "duration_sec": 0.0004,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision",
+          "name": "test_head_on_tile_swap_counts_as_collision",
+          "file": "tests/test_03_ghost_collisions_and_swaps.py",
+          "outcome": "passed",
+          "duration_sec": 0.0007,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+          "name": "test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo",
+          "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+          "outcome": "passed",
+          "duration_sec": 0.0007,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+          "name": "test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless",
+          "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+          "outcome": "passed",
+          "duration_sec": 0.0004,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+          "name": "test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal",
+          "file": "tests/test_04_power_pellets_and_frightened_ai.py",
+          "outcome": "passed",
+          "duration_sec": 0.0003,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid",
+          "name": "test_default_level_is_playable_and_valid",
+          "file": "tests/test_05_cli_playable.py",
+          "outcome": "passed",
+          "duration_sec": 0.0006,
+          "message": "",
+          "traceback": ""
+        },
+        {
+          "nodeid": "tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+          "name": "test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+          "file": "tests/test_05_cli_playable.py",
+          "outcome": "failed",
+          "duration_sec": 0.0006,
+          "message": "assert 10 == 20\n +  where 10 = <game.PacManGame object at 0x7bc62ba636d0>.score",
+          "traceback": "Test context (tests/test_05_cli_playable.py:56-65):\n    56:     game = run_cli(\n    57:         level_map=level,\n    58:         input_fn=lambda _prompt=\"\": next(commands),\n    59:         output_fn=outputs.append,\n    60:         clear_screen=False,\n    61:     )\n    62: \n    63:     assert isinstance(game, PacManGame)\n    64:     # 'd' ate first pellet (+10), 'invalid_key' ignored, '' repeated RIGHT eating second pellet (+10 -> 20)\n>>> 65:     assert game.score == 20\n\ntests/test_05_cli_playable.py:65: in test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly\n    assert game.score == 20\nE   assert 10 == 20\nE    +  where 10 = <game.PacManGame object at 0x7bc62ba636d0>.score"
+        },
+        {
+          "nodeid": "tests/test_05_cli_playable.py::test_run_cli_quit_early_and_windows_bat_launcher_exists",
+          "name": "test_run_cli_quit_early_and_windows_bat_launcher_exists",
+          "file": "tests/test_05_cli_playable.py",
+          "outcome": "passed",
+          "duration_sec": 0.0004,
+          "message": "",
+          "traceback": ""
+        }
+      ],
+      "coverage_percent": 87.82,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python\ncachedir: .pytest_cache\nmetadata: {'Python': '3.11.18', 'Platform': 'Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'json-report': '1.5.0', 'cov': '7.1.0', 'metadata': '3.1.1', 'timeout': '2.4.0'}}\nrootdir: /app\nplugins: json-report-1.5.0, cov-7.1.0, metadata-3.1.1, timeout-2.4.0\ntimeout: 30.0s\ntimeout method: signal\ntimeout func_only: False\ncollecting ... collected 13 items\n\ntests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction FAILED [  7%]\ntests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens FAILED [ 15%]\ntests/test_01_board_and_movement.py::test_horizontal_wraparound_tunnel_open_and_blocked PASSED [ 23%]\ntests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win FAILED [ 30%]\ntests/test_02_pellets_scoring_and_win.py::test_winning_on_final_pellet_takes_priority_over_ghost_move PASSED [ 38%]\ntests/test_03_ghost_collisions_and_swaps.py::test_ghost_collision_decrements_lives_resets_positions_and_ends_game PASSED [ 46%]\ntests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision PASSED [ 53%]\ntests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo PASSED [ 61%]\ntests/test_04_power_pellets_and_frightened_ai.py::test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless PASSED [ 69%]\ntests/test_04_power_pellets_and_frightened_ai.py::test_ghost_ai_deterministic_chase_tiebreak_and_no_180_reversal PASSED [ 76%]\ntests/test_05_cli_playable.py::test_default_level_is_playable_and_valid PASSED [ 84%]\ntests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly FAILED [ 92%]\ntests/test_05_cli_playable.py::test_run_cli_quit_early_and_windows_bat_launcher_exists PASSED [100%]\n\n=================================== FAILURES ===================================\n_________________ test_stops_at_walls_and_validates_direction __________________\ntests/test_01_board_and_movement.py:27: in test_stops_at_walls_and_validates_direction\n    assert g.pacman.pos == (1, 3)\nE   AssertionError: assert (1, 2) == (1, 3)\nE     \nE     At index 1 diff: 2 != 3\nE     \nE     Full diff: (-: missing in left side, +: extra in left side)\nE       (\nE           1,\nE     -     3,...\nE     \nE     ...Full output truncated, use '-vv' to show\n_____________ test_buffered_turn_keeps_moving_until_corridor_opens _____________\ntests/test_01_board_and_movement.py:46: in test_buffered_turn_keeps_moving_until_corridor_opens\n    assert g.pacman.pos == (1, 2)\nE   AssertionError: assert (1, 1) == (1, 2)\nE     \nE     At index 1 diff: 1 != 2\nE     \nE     Full diff: (-: missing in left side, +: extra in left side)\nE       (\nE           1,\nE     -     2,...\nE     \nE     ...Full output truncated, use '-vv' to show\n_______________ test_pellet_pickup_scores_once_and_triggers_win ________________\ntests/test_02_pellets_scoring_and_win.py:29: in test_pellet_pickup_scores_once_and_triggers_win\n    assert g.score == 20\nE   assert 10 == 20\nE    +  where 10 = <game.PacManGame object at 0x7bc62b13eb50>.score\n______ test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly ______\ntests/test_05_cli_playable.py:65: in test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly\n    assert game.score == 20\nE   assert 10 == 20\nE    +  where 10 = <game.PacManGame object at 0x7bc62ba636d0>.score\n--------------------------------- JSON report ----------------------------------\nreport saved to: /artifacts/pytest_report.json\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.11.18-final-0 _______________\n\nCoverage JSON written to file /artifacts/coverage.json\n=========================== short test summary info ============================\nFAILED tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction\nFAILED tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens\nFAILED tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win\nFAILED tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly\n========================= 4 failed, 9 passed in 0.19s ==========================\n",
+      "stderr": "",
+      "metadata": {
+        "tests_total": 13,
+        "tests_passed": 9,
+        "tests_failed": 4,
+        "timed_out": false
+      }
+    },
+    {
+      "name": "security",
+      "passed": true,
+      "skipped": false,
+      "duration_sec": 1.0088,
+      "exit_code": 0,
+      "summary": "Security checks passed: 0 finding(s) (0 blocking at threshold 'high', 0 exploit(s) triggered).",
+      "findings": [],
+      "test_results": [],
+      "coverage_percent": null,
+      "stdout": "=== BANDIT ===\n{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-02T07:57:37Z\",\n  \"metrics\": {\n    \"./entities.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 16,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"./game.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 291,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 307,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": []\n}",
+      "stderr": "",
+      "metadata": {
+        "total_findings": 0,
+        "blocking_findings": 0,
+        "exploits_triggered": 0
+      }
+    }
+  ],
+  "tests_total": 13,
+  "tests_passed": 9,
+  "tests_failed": 4,
+  "coverage_percent": 87.82,
+  "failing_tests": [
+    {
+      "nodeid": "tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+      "name": "test_stops_at_walls_and_validates_direction",
+      "file": "tests/test_01_board_and_movement.py",
+      "outcome": "failed",
+      "duration_sec": 0.0016,
+      "message": "AssertionError: assert (1, 2) == (1, 3)\n  \n  At index 1 diff: 2 != 3\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    (\n        1,\n  -     3,...\n  \n  ...Full output truncated, use '-vv' to show",
+      "traceback": "Test context (tests/test_01_board_and_movement.py:17-27):\n    17:     # Moving into left or top wall must keep Pac-Man stationary\n    18:     g.step(\"LEFT\")\n    19:     assert g.pacman.pos == (1, 1)\n    20:     g.step(\"UP\")\n    21:     assert g.pacman.pos == (1, 1)\n    22: \n    23:     # Moving right into open floor succeeds, then stops at right wall\n    24:     g.step(\"RIGHT\")\n    25:     assert g.pacman.pos == (1, 2)\n    26:     g.step(\"RIGHT\")\n>>> 27:     assert g.pacman.pos == (1, 3)\n\ntests/test_01_board_and_movement.py:27: in test_stops_at_walls_and_validates_direction\n    assert g.pacman.pos == (1, 3)\nE   AssertionError: assert (1, 2) == (1, 3)\nE     \nE     At index 1 diff: 2 != 3\nE     \nE     Full diff: (-: missing in left side, +: extra in left side)\nE       (\nE           1,\nE     -     3,...\nE     \nE     ...Full output truncated, use '-vv' to show"
+    },
+    {
+      "nodeid": "tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+      "name": "test_buffered_turn_keeps_moving_until_corridor_opens",
+      "file": "tests/test_01_board_and_movement.py",
+      "outcome": "failed",
+      "duration_sec": 0.0008,
+      "message": "AssertionError: assert (1, 1) == (1, 2)\n  \n  At index 1 diff: 1 != 2\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    (\n        1,\n  -     2,...\n  \n  ...Full output truncated, use '-vv' to show",
+      "traceback": "Test context (tests/test_01_board_and_movement.py:36-46):\n    36:     level = [\n    37:         \"#######\",\n    38:         \"#P   .#\",\n    39:         \"### ###\",\n    40:         \"###.###\",\n    41:         \"#######\",\n    42:     ]\n    43:     g = PacManGame(level)\n    44:     # Start moving RIGHT from (1, 1) -> (1, 2)\n    45:     g.step(\"RIGHT\")\n>>> 46:     assert g.pacman.pos == (1, 2)\n\ntests/test_01_board_and_movement.py:46: in test_buffered_turn_keeps_moving_until_corridor_opens\n    assert g.pacman.pos == (1, 2)\nE   AssertionError: assert (1, 1) == (1, 2)\nE     \nE     At index 1 diff: 1 != 2\nE     \nE     Full diff: (-: missing in left side, +: extra in left side)\nE       (\nE           1,\nE     -     2,...\nE     \nE     ...Full output truncated, use '-vv' to show"
+    },
+    {
+      "nodeid": "tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+      "name": "test_pellet_pickup_scores_once_and_triggers_win",
+      "file": "tests/test_02_pellets_scoring_and_win.py",
+      "outcome": "failed",
+      "duration_sec": 0.0008,
+      "message": "assert 10 == 20\n +  where 10 = <game.PacManGame object at 0x7bc62b13eb50>.score",
+      "traceback": "Test context (tests/test_02_pellets_scoring_and_win.py:19-29):\n    19:     assert res1[\"score\"] == 10\n    20:     assert g.remaining_pellets == 2\n    21: \n    22:     # Walking back onto the already-eaten tile must NOT double-score\n    23:     g.step(\"LEFT\")\n    24:     g.step(\"RIGHT\")\n    25:     assert g.score == 10\n    26: \n    27:     # Eat second '.' (+10 -> 20)\n    28:     g.step(\"RIGHT\")\n>>> 29:     assert g.score == 20\n\ntests/test_02_pellets_scoring_and_win.py:29: in test_pellet_pickup_scores_once_and_triggers_win\n    assert g.score == 20\nE   assert 10 == 20\nE    +  where 10 = <game.PacManGame object at 0x7bc62b13eb50>.score"
+    },
+    {
+      "nodeid": "tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "name": "test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly",
+      "file": "tests/test_05_cli_playable.py",
+      "outcome": "failed",
+      "duration_sec": 0.0006,
+      "message": "assert 10 == 20\n +  where 10 = <game.PacManGame object at 0x7bc62ba636d0>.score",
+      "traceback": "Test context (tests/test_05_cli_playable.py:56-65):\n    56:     game = run_cli(\n    57:         level_map=level,\n    58:         input_fn=lambda _prompt=\"\": next(commands),\n    59:         output_fn=outputs.append,\n    60:         clear_screen=False,\n    61:     )\n    62: \n    63:     assert isinstance(game, PacManGame)\n    64:     # 'd' ate first pellet (+10), 'invalid_key' ignored, '' repeated RIGHT eating second pellet (+10 -> 20)\n>>> 65:     assert game.score == 20\n\ntests/test_05_cli_playable.py:65: in test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly\n    assert game.score == 20\nE   assert 10 == 20\nE    +  where 10 = <game.PacManGame object at 0x7bc62ba636d0>.score"
+    }
+  ],
+  "ranked_findings": [
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "tests/test_01_board_and_movement.py",
+      "line": 27,
+      "col": null,
+      "rule": "TEST_FAILED",
+      "severity": "high",
+      "message": "tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction: AssertionError: assert (1, 2) == (1, 3)\n  \n  At index 1 diff: 2 != 3\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    (\n        1,\n  -     3,...\n  \n  ...Full output truncated, use '-vv' to show",
+      "symbol": "test_stops_at_walls_and_validates_direction"
+    },
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "tests/test_01_board_and_movement.py",
+      "line": 46,
+      "col": null,
+      "rule": "TEST_FAILED",
+      "severity": "high",
+      "message": "tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens: AssertionError: assert (1, 1) == (1, 2)\n  \n  At index 1 diff: 1 != 2\n  \n  Full diff: (-: missing in left side, +: extra in left side)\n    (\n        1,\n  -     2,...\n  \n  ...Full output truncated, use '-vv' to show",
+      "symbol": "test_buffered_turn_keeps_moving_until_corridor_opens"
+    },
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "tests/test_02_pellets_scoring_and_win.py",
+      "line": 29,
+      "col": null,
+      "rule": "TEST_FAILED",
+      "severity": "high",
+      "message": "tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win: assert 10 == 20\n +  where 10 = <game.PacManGame object at 0x7bc62b13eb50>.score",
+      "symbol": "test_pellet_pickup_scores_once_and_triggers_win"
+    },
+    {
+      "tool": "pytest",
+      "category": "test",
+      "file": "tests/test_05_cli_playable.py",
+      "line": 65,
+      "col": null,
+      "rule": "TEST_FAILED",
+      "severity": "high",
+      "message": "tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly: assert 10 == 20\n +  where 10 = <game.PacManGame object at 0x7bc62ba636d0>.score",
+      "symbol": "test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly"
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "entities.py",
+      "line": 1,
+      "col": 36,
+      "rule": "F401",
+      "severity": "error",
+      "message": "`dataclasses.field` imported but unused",
+      "symbol": null
+    },
+    {
+      "tool": "ruff",
+      "category": "static",
+      "file": "game.py",
+      "line": 1,
+      "col": 8,
+      "rule": "F401",
+      "severity": "error",
+      "message": "`sys` imported but unused",
+      "symbol": null
+    },
+    {
+      "tool": "mypy",
+      "category": "static",
+      "file": "game.py",
+      "line": 126,
+      "col": 9,
+      "rule": "attr-defined",
+      "severity": "error",
+      "message": "\"PacMan\" has no attribute \"prev_pos\"",
+      "symbol": null
+    }
+  ],
+  "graph_summary": {
+    "node_count": 0,
+    "edge_count": 0,
+    "files_indexed": 0,
+    "classes_indexed": 0,
+    "functions_indexed": 0,
+    "tests_indexed": 0,
+    "import_edges": 0,
+    "call_edges": 0,
+    "coverage_edges": 0
+  },
+  "suspect_regions": [],
+  "diff": {
+    "previous_iteration": 6,
+    "newly_failing_tests": [],
+    "newly_passing_tests": [
+      "tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid"
+    ],
+    "persisting_failing_tests": [
+      "tests/test_01_board_and_movement.py::test_buffered_turn_keeps_moving_until_corridor_opens",
+      "tests/test_01_board_and_movement.py::test_stops_at_walls_and_validates_direction",
+      "tests/test_02_pellets_scoring_and_win.py::test_pellet_pickup_scores_once_and_triggers_win",
+      "tests/test_05_cli_playable.py::test_run_cli_accepts_wasd_moves_ignores_bad_keys_and_quits_cleanly"
+    ],
+    "newly_introduced_findings": [
+      "[mypy/attr-defined] game.py:126 - \"PacMan\" has no attribute \"prev_pos\""
+    ],
+    "resolved_findings": [
+      "[mypy/attr-defined] game.py:127 - \"PacMan\" has no attribute \"prev_pos\"",
+      "[pytest/TEST_FAILED] tests/test_05_cli_playable.py:24 - tests/test_05_cli_playable.py::test_default_level_is_playable_and_valid: AssertionError: DEFAULT_LEVEL must contain at least 2 'G' spawns, f"
+    ],
+    "coverage_delta": 1.74,
+    "progress_delta": 0.05,
+    "has_regressions": true
+  }
+}
