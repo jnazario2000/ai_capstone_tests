@@ -3,7 +3,7 @@
 from typing import List, Tuple, Callable, Any
 from board import Board
 from entities import PacMan, Ghost
-from ai import get_ghost_next_move
+from ai import get_ghost_next_move, OPPOSITE_DIRECTION
 
 DEFAULT_LEVEL = [
     "###########",
@@ -77,16 +77,20 @@ class PacManGame:
         ghost_prev_positions = {id(g): g.pos for g in self.ghosts}
         pacman_before_ghosts_pos = self.pacman.pos
 
+        # Decrement respawn timers for respawning ghosts first
+        for g in self.ghosts:
+            if g.respawn_timer > 0:
+                g.respawn_timer -= 1
+
         # Manage frightened ticking & counting (only if frightened and not activated this tick)
         if self.frightened_timer > 0 and not self._power_pellet_activated_this_tick:
             self.frightened_tick_counter += 1
 
-        # 4. Move ghosts
+        # 4. Move ghosts (active ghosts only, respecting frightened half-speed rules)
         for g in self.ghosts:
             if g.respawn_timer > 0:
-                g.respawn_timer -= 1
-            else:
-                get_ghost_next_move(g, self.pacman.pos, self.board, self.frightened_tick_counter)
+                continue
+            get_ghost_next_move(g, self.pacman.pos, self.board, self.frightened_tick_counter)
 
         # 5. Resolve collisions (same-tile AND head-on swap)
         self._resolve_collisions(pacman_before_ghosts_pos, ghost_prev_positions)
@@ -162,10 +166,10 @@ class PacManGame:
                 if g.respawn_timer == 0:
                     g.frightened = True
                     if g.direction is not None:
-                        from ai import OPPOSITE_DIRECTION
                         opp = OPPOSITE_DIRECTION.get(g.direction)
                         if opp and not self.board.is_wall(self.board.get_next_pos(g.pos, opp)):
                             g.direction = opp
+                            g.pos = self.board.get_next_pos(g.pos, opp)
 
     def power_pellets_set(self) -> set:
         return self.board.power_pellets

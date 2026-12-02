@@ -1,26 +1,22 @@
-# Verification Report - Iteration 04
+# Verification Report - Iteration 05
 
 - **Task**: `task_02`
 - **Run ID**: `gui_task_02_baseline_raw_s44_20261202_113416_7e5dd5` | **Condition**: `baseline_raw` | **Seed**: `44`
 - **Overall Status**: FAIL
 - **Progress Score**: `0.8500`
 - **Functional Tests**: `10/13` passed (`3` failed)
-- **Coverage**: `88.6%`
+- **Coverage**: `88.4%`
 - **Total Findings**: `3`
 
 ## 1. Verification Stages
-- **SYNTAX** [PASS] (0.84s): Syntax & import check passed (4 files checked).
-- **STATIC** [PASS] (2.09s): Static analysis passed: 0 error(s), 0 warning(s) across Ruff & mypy (43 warning(s) ignored).
-- **TESTS** [FAIL] (1.66s): Tests failed: 10/13 passed, 3 failed, coverage=88.6%.
-- **SECURITY** [PASS] (1.02s): Security checks passed: 0 finding(s) (0 blocking at threshold 'high', 0 exploit(s) triggered).
+- **SYNTAX** [PASS] (0.80s): Syntax & import check passed (4 files checked).
+- **STATIC** [PASS] (2.06s): Static analysis passed: 0 error(s), 0 warning(s) across Ruff & mypy (43 warning(s) ignored).
+- **TESTS** [FAIL] (1.67s): Tests failed: 10/13 passed, 3 failed, coverage=88.4%.
+- **SECURITY** [PASS] (0.99s): Security checks passed: 0 finding(s) (0 blocking at threshold 'high', 0 exploit(s) triggered).
 
-## 2. Diff vs. Iteration 03
-- **Has Regressions**: `True` | **Progress Delta**: `+0.0000`
-- **Coverage Delta**: `-1.15%`
-- **Newly Introduced Findings (2)**:
-  - [pytest/TEST_FAILED] tests/test_03_ghost_collisions_and_swaps.py:48 - tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision: assert 0 == 1
-  - [pytest/TEST_FAILED] tests/test_04_power_pellets_and_frightened_ai.py:19 - tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_co
-- **Resolved Findings**: `2`
+## 2. Diff vs. Iteration 04
+- **Has Regressions**: `False` | **Progress Delta**: `+0.0000`
+- **Coverage Delta**: `-0.17%`
 
 ## 3. Failing Tests & Tracebacks
 ### `tests/test_03_ghost_collisions_and_swaps.py::test_head_on_tile_swap_counts_as_collision` [FAILED] (0.00s)
@@ -42,7 +38,7 @@ Test context (tests/test_03_ghost_collisions_and_swaps.py:38-48):
 tests/test_03_ghost_collisions_and_swaps.py:48: in test_head_on_tile_swap_counts_as_collision
     assert g.lives == 1
 E   assert 0 == 1
-E    +  where 0 = <game.PacManGame object at 0x7006770c3b10>.lives
+E    +  where 0 = <game.PacManGame object at 0x77712d0f0dd0>.lives
 ```
 ### `tests/test_04_power_pellets_and_frightened_ai.py::test_power_pellet_frightens_reverses_slows_and_allows_eating_ghosts_with_combo` [FAILED] (0.00s)
 - Summary: AssertionError: assert (1, 6) == (1, 5)
@@ -92,7 +88,7 @@ Test context (tests/test_04_power_pellets_and_frightened_ai.py:40-50):
 tests/test_04_power_pellets_and_frightened_ai.py:50: in test_combo_resets_on_second_power_pellet_and_respawning_ghost_is_harmless
     assert g.score == 250
 E   assert 50 == 250
-E    +  where 50 = <game.PacManGame object at 0x7006771cb9d0>.score
+E    +  where 50 = <game.PacManGame object at 0x77712d955a50>.score
 ```
 
 ## 5. Ranked Findings (Syntax / Security / Static)
