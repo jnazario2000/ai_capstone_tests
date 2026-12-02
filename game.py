@@ -58,12 +58,6 @@ class PacManGame:
         # 1. Move Pac-Man (buffered turn + tunnel wrap)
         self._move_pacman()
 
-        # Store Pac-Man previous position for collision checks later if needed,
-        # but spec requires tracking prev positions. Let's record them.
-        pacman_prev_pos = self.pacman.pos # wait, Pac-Man already moved, so pacman_pos is current.
-        # To support head-on swap collision: "pacman_pos == ghost_prev_pos and ghost_pos == pacman_prev_pos"
-        # We need ghost previous positions before ghost moves.
-
         # 2. Resolve tile pickup
         self._resolve_pellet_pickup()
 
@@ -73,7 +67,7 @@ class PacManGame:
             return self._get_status_dict()
 
         # Store ghost and pacman positions before ghosts move
-        ghost_prev_positions = {g: g.pos for g in self.ghosts}
+        ghost_prev_positions = {id(g): g.pos for g in self.ghosts}
         pacman_before_ghosts_pos = self.pacman.pos
 
         # Manage frightened ticking & counting
@@ -105,9 +99,6 @@ class PacManGame:
         return self._get_status_dict()
 
     def _move_pacman(self) -> None:
-        # If pending_direction is set and walkable, turn into pending_direction and move 1 tile.
-        # Otherwise, if pending_direction is blocked by wall, keep moving in current_direction (if walkable).
-        # If both blocked, remain stationary.
         p = self.pacman
         if p.pending_direction is not None:
             next_pos = self.board.get_next_pos(p.pos, p.pending_direction)
@@ -116,14 +107,11 @@ class PacManGame:
                 p.pos = next_pos
                 return
 
-        # Try current direction
         if p.direction is not None:
             next_pos = self.board.get_next_pos(p.pos, p.direction)
             if not self.board.is_wall(next_pos):
                 p.pos = next_pos
                 return
-
-        # If blocked or direction is None, remain stationary (pending_direction is retained)
 
     def _resolve_pellet_pickup(self) -> None:
         pos = self.pacman.pos
@@ -131,9 +119,8 @@ class PacManGame:
             self.board.pellets.remove(pos)
             self.score += 10
         elif pos in self.power_pellets_set():
-            pass # handled below
+            pass
 
-        # Check power pellets
         if pos in self.board.power_pellets:
             self.board.power_pellets.remove(pos)
             self.score += 50
@@ -158,11 +145,10 @@ class PacManGame:
                 continue
 
             same_tile = (self.pacman.pos == g.pos)
-            head_on_swap = (self.pacman.pos == ghost_prev_positions[g] and g.pos == pacman_prev_pos)
+            head_on_swap = (self.pacman.pos == ghost_prev_positions[id(g)] and g.pos == pacman_prev_pos)
 
             if same_tile or head_on_swap:
                 if g.frightened:
-                    # Eat ghost
                     points = 200 * (2 ** self.combo_count)
                     self.score += points
                     self.combo_count += 1
@@ -171,7 +157,6 @@ class PacManGame:
                     g.pos = g.spawn
                     g.direction = None
                 else:
-                    # Lose life
                     self.lives -= 1
                     if self.lives <= 0:
                         self.status = "lost"
